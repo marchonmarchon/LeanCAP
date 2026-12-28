@@ -1,0 +1,768 @@
+LeanCAP 1.0.0 | local verification
+
+Dedicated to Mosche and Mitzie.
+
+Initial checkout from the RC1 archive, all 227 checksums validated. No project objects. Cached Mathlib, Linux, Lean 4.28.0.
+
+All 90 modules compiled from source plus the umbrella import. Compilation resumed after memory kills of Cells and B32Cells. All 90 object hashes match the separate replay input before and after replay. All 25 objects from an additional clean installation match.
+
+The following build ledger is sorted by module. Times are host wall clock times of successful completions, not performance estimates.
+
+PASS Adaptive 22:50:21
+PASS Atlas 23:13:05
+PASS Augmented 22:50:59
+PASS Auto 22:53:01
+PASS B32Cells 23:32:01
+PASS B32Data 22:55:44
+PASS B32Fold 23:32:35
+PASS B32Rows 23:27:37
+PASS B32Table 23:00:03
+PASS BPass 23:13:03
+PASS BPath 22:53:45
+PASS Backtrack 22:51:30
+PASS Banach 22:49:15
+PASS Bench 22:54:05
+PASS Benchmark 23:11:44
+PASS Both 23:28:45
+PASS Box 22:48:42
+PASS Bratu 22:48:34
+PASS Bratu16 22:53:08
+PASS BratuBounds 23:12:23
+PASS BratuModel 22:53:03
+PASS BratuRun 22:52:52
+PASS CPass 23:13:25
+PASS CPath 22:53:24
+PASS Cached 22:51:58
+PASS Cells 23:05:25
+PASS CertFold 22:52:29
+PASS Chain 22:49:03
+PASS CheckSystem 22:50:56
+PASS Checks 22:50:58
+PASS Columns 22:52:51
+PASS Concave 22:51:50
+PASS Consequences 22:51:15
+PASS Crossing 22:48:28
+PASS Cubic 22:50:33
+PASS Discovered 22:49:47
+PASS Dot 22:51:21
+PASS Enclosure 22:52:08
+PASS Engine 23:12:27
+PASS Example 22:48:54
+PASS Fixed 22:49:15
+PASS Fold 22:48:15
+PASS FoldData 22:49:19
+PASS Found3 22:50:12
+PASS Fredholm 22:50:40
+PASS FullFold 23:28:28
+PASS Generated 22:52:18
+PASS Geometry 22:51:06
+PASS GlobalBratu 23:27:55
+PASS Grid 22:51:24
+PASS GridCheck 23:28:06
+PASS Implicit 22:51:13
+PASS Interval 22:48:19
+PASS Inverse 22:48:28
+PASS Jet 22:49:38
+PASS JetTests 22:50:32
+PASS Located 22:54:24
+PASS Location 22:52:37
+PASS Maximum 23:29:02
+PASS Mixed 22:49:39
+PASS Models 22:52:40
+PASS Pack 22:51:54
+PASS Peak 22:52:20
+PASS Polynomial 22:51:29
+PASS RDCells 23:32:55
+PASS RDData 23:13:43
+PASS RDFold 23:39:11
+PASS RDRows 23:33:49
+PASS RDTable 23:32:41
+PASS Reaction 22:59:28
+PASS Rectangular 22:49:29
+PASS Regular 22:50:16
+PASS Rows 22:59:01
+PASS Run 22:52:16
+PASS Section 22:52:03
+PASS Shoot 22:50:47
+PASS SmallFold 23:12:33
+PASS Sparse 22:49:58
+PASS SparseTest 22:50:46
+PASS Stencil 22:49:46
+PASS Stitch 22:53:16
+PASS Strict 23:29:08
+PASS System 22:51:42
+PASS Table 22:52:32
+PASS Through 23:28:50
+PASS Track 22:52:52
+PASS Transport 22:51:05
+PASS Tube 22:48:16
+PASS Uniform 22:52:42
+PASS Witness 22:51:57
+
+Kernel replay of all 90 objects, excluding the target modules from the initial environment
+
+BEGIN ReplayLarge 22:53:54
+PASS: 2 modules, 138 theorem entries replayed.
+BEGIN ReplayEngine 23:12:04
+PASS: 1 modules, 2 theorem entries replayed.
+BEGIN ReplayAtlas 23:12:21
+PASS: 1 modules, 23 theorem entries replayed.
+DONE
+BEGIN Replay 23:13:40
+PASS: 62 modules, 784 theorem entries replayed.
+BEGIN ReplayCubic 23:26:43
+PASS: 3 modules, 20 theorem entries replayed.
+BEGIN ReplayMaximum 23:27:40
+PASS: 2 modules, 23 theorem entries replayed.
+BEGIN ReplayReaction 23:28:03
+PASS: 6 modules, 104 theorem entries replayed.
+DONE
+BEGIN ReplayPAL 23:29:34
+PASS: 7 modules, 59 theorem entries replayed.
+BEGIN ReplayCells 23:39:04
+PASS: 6 modules, 141 theorem entries replayed.
+DONE
+
+Fresh axiom and coverage audit of rebuilt objects
+
+Replay.lean 62 modules
+ReplayPAL.lean 7 modules
+ReplayCubic.lean 3 modules
+ReplayMaximum.lean 2 modules
+ReplayCells.lean 6 modules
+ReplayReaction.lean 6 modules
+ReplayLarge.lean 2 modules
+ReplayEngine.lean 1 modules
+ReplayAtlas.lean 1 modules
+PASS all 90 library modules built and replay-listed exactly once
+PASS Audit.lean imports all 90 modules transitively
+PASS Counts.lean imports all 90 modules transitively
+PASS LeanCAP.lean imports all 90 modules transitively
+repeated LeanCAP.Cert.check.eq_1 in LeanCAP.System and LeanCAP.Cached
+repeated LeanCAP.Cert.left.eq_1 in LeanCAP.Auto and LeanCAP.BratuModel
+repeated LeanCAP.Cert.sys.eq_1 in LeanCAP.Auto and LeanCAP.BratuModel
+repeated LeanCAP.PAL.chain.eq_1 in LeanCAP.Stitch and LeanCAP.BPass
+repeated LeanCAP.PAL.chain.eq_2 in LeanCAP.Stitch and LeanCAP.BPass
+repeated LeanCAP.PAL.chain.eq_def in LeanCAP.Stitch and LeanCAP.BPass
+repeated LeanCAP.Cert.border.eq_1 in LeanCAP.Maximum and LeanCAP.Through
+repeated LeanCAP.Cert.sys.eq_1 in LeanCAP.BratuModel and LeanCAP.Both
+repeated LeanCAP.Interval.times.eq_1 in LeanCAP.Fixed and LeanCAP.JetTests
+repeated LeanCAP.Formula.axis.eq_1 in LeanCAP.Sparse and LeanCAP.JetTests
+repeated LeanCAP.Interval.Has.eq_1 in LeanCAP.Fixed and LeanCAP.JetTests
+repeated LeanCAP.Interval.plus.eq_1 in LeanCAP.Fixed and LeanCAP.JetTests
+entries=1304 distinct names=1292 per-batch total=1294
+'LeanCAP.quantitativeFold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Tube.validate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.jacobianTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Branch.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Branch.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Example.parabola' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.localMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.simpleFold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Arc.attach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Branch.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Cubic.cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Cubic.throughBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.regularSection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Branch.jetsAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.inverseBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.SimpleData.border' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.fredholmFold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Arc.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Implicit.Check.tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Implicit.Check.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Implicit.halve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Implicit.adaptiveStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Implicit.polyCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Imported.validated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.FoldData.validated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Mixed.validated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Rectangular.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Turn.benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Formula.system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Formula.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Bratu.critical_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Bratu.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Bratu.peakBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Bratu.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Run.continueN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Discovered.validated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Found3.validated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Bratu.globalFold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.B16.fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Sparse.Code.jacobian' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: LeanCAP.B16.fold depends on LeanCAP.B16.centerCert
+PASS: LeanCAP.B16.fold depends on LeanCAP.B16.wideCert
+PASS: LeanCAP.B16.fold depends on LeanCAP.B16.transport
+PASS: LeanCAP.B16.fold depends on LeanCAP.B16.unique
+PASS: LeanCAP.B16.fold depends on LeanCAP.B16.derivatives
+PASS: LeanCAP.B16.fold depends on LeanCAP.Fixed.Holds.exp
+PASS: LeanCAP.Sparse.Code.jacobian depends on LeanCAP.Sparse.Code.omitted
+PASS: LeanCAP.Sparse.Code.jacobian depends on LeanCAP.Sparse.Code.sound
+PASS: LeanCAP.Bratu.globalFold depends on LeanCAP.Bratu.trap
+PASS: LeanCAP.Bratu.globalFold depends on LeanCAP.Bratu.symmetric
+PASS: LeanCAP.Bratu.globalFold depends on LeanCAP.quantitativeFold
+PASS: LeanCAP.Bratu.crossing depends on LeanCAP.Bratu.symmetric
+PASS: LeanCAP.Bratu.crossing depends on LeanCAP.quantitativeFold
+PASS: LeanCAP.Bratu.crossing depends on LeanCAP.Run.continueN
+PASS: LeanCAP.Bratu.crossing depends on LeanCAP.Arc.switch
+PASS: LeanCAP.Bratu.crossing depends on LeanCAP.Implicit.halve
+PASS: LeanCAP.Formula.system depends on LeanCAP.Formula.second
+PASS: LeanCAP.Formula.system depends on LeanCAP.Interval.Has.times
+PASS: LeanCAP.Discovered.validated depends on LeanCAP.Box.solve
+PASS: LeanCAP.Found3.validated depends on LeanCAP.Box.solve
+PASS: benchmark depends on LeanCAP.fredholmFold
+PASS: benchmark depends on LeanCAP.inverseBound
+PASS: benchmark depends on LeanCAP.Implicit.halve
+PASS: benchmark depends on LeanCAP.Arc.switch
+PASS: benchmark depends on LeanCAP.Tube.validate
+PASS: benchmark depends on LeanCAP.FoldData.row1
+PASS: checked transitive axioms of 1304 theorem entries.
+'LeanCAP.Cert.fullFold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Cert.small_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+fullFold uses LeanCAP.Cert.verify
+fullFold uses LeanCAP.Cert.regularZero
+fullFold uses LeanCAP.Cert.augmented
+fullFold uses LeanCAP.Cert.grid_matches
+fullFold uses LeanCAP.Cert.cells
+fullFold uses LeanCAP.Cert.rows
+fullFold uses LeanCAP.Cert.cached
+fullFold uses LeanCAP.Cert.location
+fullFold uses LeanCAP.simpleFold
+fullFold uses LeanCAP.Sparse.Code.omitted
+fullFold uses LeanCAP.Fixed.Holds.exp
+PASS no old Bratu namespace in fullFold proof
+'LeanCAP.PAL.CubicData.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.PAL.BratuData.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS LeanCAP.PAL.CubicData.through uses LeanCAP.PAL.CubicData.accepted
+PASS LeanCAP.PAL.CubicData.through uses LeanCAP.Cubic.throughBoth
+PASS LeanCAP.PAL.CubicData.through uses LeanCAP.PAL.stitch
+PASS LeanCAP.PAL.CubicData.through uses LeanCAP.PAL.uniform
+PASS LeanCAP.PAL.CubicData.through uses LeanCAP.PAL.estimates
+PASS LeanCAP.PAL.CubicData.through uses LeanCAP.PAL.joinBox
+PASS LeanCAP.PAL.CubicData.through uses LeanCAP.Cert.regularZero
+PASS LeanCAP.PAL.CubicData.through excludes old Bratu proofs
+PASS LeanCAP.PAL.BratuData.through uses LeanCAP.PAL.BratuData.accepted
+PASS LeanCAP.PAL.BratuData.through uses LeanCAP.Cert.fullFold
+PASS LeanCAP.PAL.BratuData.through uses LeanCAP.PAL.BratuData.contained
+PASS LeanCAP.PAL.BratuData.through uses LeanCAP.PAL.stitch
+PASS LeanCAP.PAL.BratuData.through uses LeanCAP.PAL.uniform
+PASS LeanCAP.PAL.BratuData.through uses LeanCAP.PAL.estimates
+PASS LeanCAP.PAL.BratuData.through uses LeanCAP.PAL.joinBox
+PASS LeanCAP.PAL.BratuData.through uses LeanCAP.Cert.regularZero
+PASS LeanCAP.PAL.BratuData.through excludes old Bratu proofs
+'LeanCAP.PAL.BratuData.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS maximum uses LeanCAP.PAL.BratuData.through
+PASS maximum uses LeanCAP.PAL.green
+PASS maximum uses LeanCAP.PAL.positive
+PASS maximum uses LeanCAP.PAL.top
+PASS maximum uses LeanCAP.PAL.null_eq
+PASS maximum uses LeanCAP.Cert.fullFold
+PASS maximum uses Real.add_one_lt_exp
+PASS maximum excludes both earlier Bratu proofs
+'LeanCAP.Scale.B32.fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Scale.RD.fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS LeanCAP.Scale.B32.fold uses LeanCAP.Scale.B32.pattern_ok
+PASS LeanCAP.Scale.B32.fold uses LeanCAP.Scale.B32.cells
+PASS LeanCAP.Scale.B32.fold uses LeanCAP.Scale.B32.rows
+PASS LeanCAP.Scale.B32.fold uses LeanCAP.Scale.B32.enclosure
+PASS LeanCAP.Scale.B32.fold uses LeanCAP.Scale.autoFold
+PASS LeanCAP.Scale.B32.fold uses LeanCAP.Scale.compress_eq
+PASS LeanCAP.Scale.B32.fold uses LeanCAP.Scale.sparseCheck
+PASS LeanCAP.Scale.B32.fold uses LeanCAP.Cert.matches_auto
+PASS LeanCAP.Scale.B32.fold uses LeanCAP.Cert.regularZero
+PASS LeanCAP.Scale.B32.fold uses LeanCAP.Cert.augmented
+PASS LeanCAP.Scale.B32.fold uses LeanCAP.simpleFold
+PASS LeanCAP.Scale.B32.fold excludes the old Bratu and continuation proofs
+PASS LeanCAP.Scale.RD.fold uses LeanCAP.Scale.RD.pattern_ok
+PASS LeanCAP.Scale.RD.fold uses LeanCAP.Scale.RD.cells
+PASS LeanCAP.Scale.RD.fold uses LeanCAP.Scale.RD.rows
+PASS LeanCAP.Scale.RD.fold uses LeanCAP.Scale.RD.enclosure
+PASS LeanCAP.Scale.RD.fold uses LeanCAP.Scale.autoFold
+PASS LeanCAP.Scale.RD.fold uses LeanCAP.Scale.compress_eq
+PASS LeanCAP.Scale.RD.fold uses LeanCAP.Scale.sparseCheck
+PASS LeanCAP.Scale.RD.fold uses LeanCAP.Cert.matches_auto
+PASS LeanCAP.Scale.RD.fold uses LeanCAP.Cert.regularZero
+PASS LeanCAP.Scale.RD.fold uses LeanCAP.Cert.augmented
+PASS LeanCAP.Scale.RD.fold uses LeanCAP.simpleFold
+PASS LeanCAP.Scale.RD.fold excludes the old Bratu and continuation proofs
+'LeanCAP.Engine.fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Atlas.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Atlas.traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Atlas.cachedTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Atlas.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LeanCAP.Atlas.seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+DONE
+
+Engine installation using prebuilt dependencies and hash-pinned wheels. Separate working directory and venv.
+
+Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+Looking in links: <workspace>/wheelsrc
+Processing <workspace>/wheelsrc/mpmath-1.3.0-py3-none-any.whl (from -r requirements.lock (line 1))
+Processing <workspace>/wheelsrc/sympy-1.14.0-py3-none-any.whl (from -r requirements.lock (line 2))
+Installing collected packages: mpmath, sympy
+
+Successfully installed mpmath-1.3.0 sympy-1.14.0
+No broken requirements found.
+PASS clean build Interval
+PASS clean build Fold
+PASS clean build Tube
+PASS clean build Crossing
+PASS clean build Banach
+PASS clean build Jet
+PASS clean build Fixed
+PASS clean build Sparse
+PASS clean build CheckSystem
+PASS clean build Box
+PASS clean build Dot
+PASS clean build Inverse
+PASS clean build Fredholm
+PASS clean build Augmented
+PASS clean build Pack
+PASS clean build Regular
+PASS clean build System
+PASS clean build CertFold
+PASS clean build Auto
+PASS clean build Engine
+PASS clean build Section
+PASS clean build Uniform
+PASS clean build Stitch
+PASS clean build Cached
+PASS clean build Atlas
+Generated.lean:14:72: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'LeanCAP.Input.M455c0c87b8880b090be3aa6484e6f26c7f0a1913c879163f0eb25da353aa0d1c.fold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS: 1 modules, 10 theorem entries replayed.
+PASS generated fold dependencies and axiom audit (10 entries)
+model 455c0c87b8880b090be3aa6484e6f26c7f0a1913c879163f0eb25da353aa0d1c pivot y augmented dimension 5
+independent arithmetic Y=4.664e-76 Q=3.877e-24 radius=8.272e-25
+PASS LeanCAP.Input.M455c0c87b8880b090be3aa6484e6f26c7f0a1913c879163f0eb25da353aa0d1c.fold
+LeanCAP 1.0.0
+PASS eight commands, three schemas, nine pinned dependencies, both exact rational enclosures
+LeanCAP.Cert.Model (n : ℕ) : Type
+LeanCAP.Cert.Data (n : ℕ) : Type
+LeanCAP.Cert.augment {n : ℕ} (f : LeanCAP.Cert.Model n) (k : Fin n) : LeanCAP.Cert.Sys (LeanCAP.Cert.size n)
+LeanCAP.Engine.fold {n : ℕ} {f : LeanCAP.Cert.Model n} {k : Fin n} {d : LeanCAP.Cert.Data (LeanCAP.Cert.size n)}
+  (ok : LeanCAP.Cert.check (LeanCAP.Cert.augment f k) d = true) :
+  ∃! z,
+    z ∈ Metric.closedBall (LeanCAP.Cert.center d) (LeanCAP.Cert.dec d.r) ∧
+      LeanCAP.Cert.sys (LeanCAP.Cert.augment f k) z = 0 ∧
+        (∀ (i : Fin (LeanCAP.Cert.size n)),
+            LeanCAP.Cert.dec (d.c i - d.r) ≤ z i ∧ z i ≤ LeanCAP.Cert.dec (d.c i + d.r)) ∧
+          Function.Bijective ⇑(fderiv ℝ (LeanCAP.Cert.sys (LeanCAP.Cert.augment f k)) z) ∧
+            LeanCAP.Cert.TurnAt (LeanCAP.Cert.border f k) (LeanCAP.Cert.par n) ((LeanCAP.Cert.base n) z)
+              ((LeanCAP.Cert.vel n) z)
+LeanCAP.Atlas.Chart (n : ℕ) : Type
+LeanCAP.Atlas.Valid {n : ℕ} (f : LeanCAP.Cert.Model n) (l : List (LeanCAP.Atlas.Chart n)) : Prop
+LeanCAP.Atlas.region {n : ℕ} (f : LeanCAP.Cert.Model n) (l : List (LeanCAP.Atlas.Chart n)) :
+  Set (LeanCAP.Cert.Vec (n + 1))
+LeanCAP.Atlas.traces {n : ℕ} {f : LeanCAP.Cert.Model n} {a : LeanCAP.Atlas.Chart n}
+  (h : LeanCAP.Atlas.good f a = true) :
+  ∃ u,
+    LeanCAP.PAL.Tracks (LeanCAP.Atlas.graph f a) a.p u ∧
+      Set.InjOn u (LeanCAP.PAL.span a.p) ∧ LeanCAP.Atlas.arc f a = u '' LeanCAP.PAL.span a.p
+LeanCAP.Atlas.seam {n : ℕ} {f : LeanCAP.Cert.Model n} {a b c : LeanCAP.Atlas.Chart n}
+  (h : LeanCAP.Atlas.good f c = true) (l : LeanCAP.Atlas.inside (LeanCAP.Cert.wide c.p.d) a = true)
+  (r : LeanCAP.Atlas.inside (LeanCAP.Cert.wide c.p.d) b = true) :
+  (LeanCAP.Atlas.arc f a ∩ LeanCAP.Atlas.arc f b).Nonempty
+LeanCAP.Atlas.step {n : ℕ} {f : LeanCAP.Cert.Model n} {a b : LeanCAP.Atlas.Chart n} {l : List (LeanCAP.Atlas.Chart n)}
+  (h : LeanCAP.Atlas.good f a = true) (e : (LeanCAP.Atlas.arc f a ∩ LeanCAP.Atlas.arc f b).Nonempty)
+  (t : LeanCAP.Atlas.Valid f (b :: l)) : LeanCAP.Atlas.Valid f (a :: b :: l)
+LeanCAP.Atlas.isolate {n : ℕ} {f : LeanCAP.Cert.Model n} {a : LeanCAP.Atlas.Chart n} {l : List (LeanCAP.Atlas.Chart n)}
+  (t : LeanCAP.Atlas.Valid f l) (ha : a ∈ l) {k : Fin n} {d : LeanCAP.Cert.Data (LeanCAP.Cert.size n)}
+  (ok : LeanCAP.Cert.check (LeanCAP.Cert.augment f k) d = true)
+  (fit : LeanCAP.Atlas.inside (LeanCAP.Atlas.projected d) a = true) :
+  ∃! z,
+    z ∈ Metric.closedBall (LeanCAP.Cert.center d) (LeanCAP.Cert.dec d.r) ∧
+      LeanCAP.Cert.sys (LeanCAP.Cert.augment f k) z = 0 ∧
+        (LeanCAP.Cert.base n) z ∈ LeanCAP.Atlas.region f l ∧
+          a.phase.real.eval ((LeanCAP.Cert.base n) z) ∈ Set.Ioo (LeanCAP.Cert.dec a.p.lo) (LeanCAP.Cert.dec a.p.hi) ∧
+            LeanCAP.Cert.TurnAt (LeanCAP.Cert.border f k) (LeanCAP.Cert.par n) ((LeanCAP.Cert.base n) z)
+                ((LeanCAP.Cert.vel n) z) ∧
+              ∃ u,
+                LeanCAP.PAL.Tracks (LeanCAP.Atlas.graph f a) a.p u ∧
+                  u (a.phase.real.eval ((LeanCAP.Cert.base n) z)) = (LeanCAP.Cert.base n) z
+model 1e82f3c54556f58de30db540238640a45e93b89c40cf25e0c1c5aa3198852557 pivot x augmented dimension 5
+independent arithmetic Y=8.636e-78 Q=4.963e-24 radius=8.272e-25
+Wrote fold.json (candidate only, use verify)
+charts 3 of 3 seams 2 candidate folds 1 unresolved samples []
+chart 2 near parameter 0.6666666666666666
+Candidate written. Use check-path for Lean verification.
+model 1e82f3c54556f58de30db540238640a45e93b89c40cf25e0c1c5aa3198852557 pivot x augmented dimension 5
+independent arithmetic Y=8.636e-78 Q=4.963e-24 radius=8.272e-25
+x [-95780971304118053647396689196894323976171195136475136, 95780971304118053647396689196894323976171195136475136] / 2^256 near 0
+y [-95780971304118053647396689196894323976171195136475136, 95780971304118053647396689196894323976171195136475136] / 2^256 near 0
+v_x [115792089237316195423570889227716603735216337268951367145133607836717993164800, 115792089237316195423571080789659211971323632062329760933781560179108266115072] / 2^256 near 1
+v_y [-115792089237316195423571080789659211971323632062329760933781560179108266115072, -115792089237316195423570889227716603735216337268951367145133607836717993164800] / 2^256 near -1
+p [77194726158210796949047227558153967784126342380404512465314413167413616618155, 77194726158210796949047419120096576020233637173782906253962365509803889568427] / 2^256 near 0.66666666666667
+charts 3 of 3 seams 2 candidate folds 1 unresolved samples []
+chart 2 near parameter 0.6666666666666666
+model 1e82f3c54556f58de30db540238640a45e93b89c40cf25e0c1c5aa3198852557 pivot x augmented dimension 5
+independent arithmetic Y=8.636e-78 Q=4.963e-24 radius=8.272e-25
+Wrote RationalFold.lean (candidate only, use verify)
+charts 3 of 3 seams 2 candidate folds 1 unresolved samples []
+chart 2 near parameter 0.6666666666666666
+Candidate written. Use check-path for Lean verification.
+PASS identical certificates and Lean sources from an unrelated working directory
+PASS mismatched model and overwrite rejected
+Generated.lean:14:72: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'LeanCAP.Input.M1e82f3c54556f58de30db540238640a45e93b89c40cf25e0c1c5aa3198852557.fold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS: 1 modules, 11 theorem entries replayed.
+PASS generated fold dependencies and axiom audit (11 entries)
+model 1e82f3c54556f58de30db540238640a45e93b89c40cf25e0c1c5aa3198852557 pivot x augmented dimension 5
+independent arithmetic Y=8.636e-78 Q=4.963e-24 radius=8.272e-25
+PASS LeanCAP.Input.M1e82f3c54556f58de30db540238640a45e93b89c40cf25e0c1c5aa3198852557.fold
+charts 3 of 3 seams 2 candidate folds 1 unresolved samples []
+chart 2 near parameter 0.6666666666666666
+Generated.lean:13:72: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'LeanCAP.Run.R7590b6546730dfd885fabc8d5aa74cb0c2b875115ab23b12debc662e7a9f39e1.branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCAP.Run.R7590b6546730dfd885fabc8d5aa74cb0c2b875115ab23b12debc662e7a9f39e1.isolated0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS: 1 modules, 36 theorem entries replayed.
+PASS connected branch, 1 fold proofs, 36 generated entries audited
+PASS LeanCAP.Run.R7590b6546730dfd885fabc8d5aa74cb0c2b875115ab23b12debc662e7a9f39e1.branch and 1 local fold boxes
+PASS fresh model discovery, trace, export, replay, dependencies and axiom checks
+DONE
+
+Local timings for overlapping stages with memory contention. No comparative speed claim.
+
+{"stage": "ReplayLarge", "wall_s": 1089.318, "cpu_s": 725.165, "peak_kib": 3171760, "status": 0}
+{"stage": "ReplayEngine", "wall_s": 16.765, "cpu_s": 13.264, "peak_kib": 2833480, "status": 0}
+{"stage": "ReplayAtlas", "wall_s": 19.253, "cpu_s": 16.248, "peak_kib": 2879260, "status": 0}
+{"stage": "Replay", "wall_s": 782.874, "cpu_s": 473.659, "peak_kib": 3073284, "status": 0}
+{"stage": "ReplayCubic", "wall_s": 56.91, "cpu_s": 36.195, "peak_kib": 2404896, "status": 0}
+{"stage": "ReplayMaximum", "wall_s": 22.155, "cpu_s": 21.73, "peak_kib": 2953568, "status": 0}
+{"stage": "ReplayReaction", "wall_s": 31.773, "cpu_s": 31.574, "peak_kib": 2995456, "status": 0}
+{"stage": "ReplayPAL", "wall_s": 569.932, "cpu_s": 439.453, "peak_kib": 3265388, "status": 0}
+{"stage": "Counts", "wall_s": 29.326, "cpu_s": 16.828, "peak_kib": 2862096, "status": 0}
+{"stage": "ReplayCells", "wall_s": 163.158, "cpu_s": 132.462, "peak_kib": 3080572, "status": 0}
+{"stage": "Audit", "wall_s": 178.176, "cpu_s": 170.031, "peak_kib": 2898992, "status": 0}
+
+Additional controls from this release
+
+PASS actionlint 1.7.12
+PASS shell syntax
+PASS eight commands, three schemas, nine pinned dependencies, both exact rational enclosures
+examples11/cubic 16 0.474964 0.109204
+examples11/coupled 9 0.050751 0.109266
+rc/rational 5 0.039035 0.060546
+PASS reject duplicate field duplicate JSON field
+PASS reject pivot residual exceeds radius/4
+PASS reject pivot out of range pivot
+PASS reject radius radius
+PASS reject oversized radius defect exceeds 1/2
+PASS reject center residual exceeds radius/4
+PASS reject matrix defect exceeds 1/2
+PASS reject shape witness shape or integer
+PASS reject boolean witness shape or integer
+PASS reject schema certificate schema or keys
+PASS reject fingerprint model fingerprint
+PASS reject unsupported field certificate schema or keys
+PASS reject zero denominator expected integer or exact numeric string
+PASS reject name collision invalid or repeated variable
+PASS reject unknown variable expected integer or exact numeric string
+PASS reject unsupported op expected binary + or * or unary exp
+PASS reject wrong dimension equations dimension
+PASS reject float expected integer or exact numeric string
+PASS reject bad arity expected binary + or * or unary exp
+PASS reject nonintegral exp exp requires an integral-coefficient argument
+PASS reject altered equation defect exceeds 1/2
+PASS reject exp domain exp argument outside [-2,2]
+PASS independent rational bracket, slope signs, state, normalized tangent and parameter
+PASS reject coupled removed chart chain length
+PASS reject coupled seam substitution gap after chart 0
+PASS reject coupled gap despite matching counts gap after chart 0
+PASS reject coupled zero normal invalid section interval
+PASS reject coupled inverse chart defect
+PASS reject coupled interval invalid section interval
+PASS reject coupled false completion incorrect completion status
+PASS reject coupled misplaced fold fold outside chart
+PASS reject coupled false fold center residual exceeds radius/4
+PASS reject coupled duplicate fold duplicate fold box
+PASS continuation recovered independent coupled witness
+PASS reject cubic removed chart chain length
+PASS reject cubic seam substitution gap after chart 0
+PASS reject cubic gap despite matching counts gap after chart 0
+PASS reject cubic zero normal invalid section interval
+PASS reject cubic inverse chart defect
+PASS reject cubic interval invalid section interval
+PASS reject cubic false completion incorrect completion status
+PASS reject cubic misplaced fold fold outside chart
+PASS reject cubic false fold center residual exceeds radius/4
+PASS reject cubic duplicate fold duplicate fold box
+PASS both cubic boxes enclose the exact signed roots
+PASS inconclusive 0 search inconclusive. x: matrix is numerically singular
+PASS inconclusive x search inconclusive. x: matrix is numerically singular
+PASS inconclusive ['+', ['*', 'x', 'x'], 1] search inconclusive. x: matrix is numerically singular
+PASS inconclusive ['+', ['exp', 'x'], 't'] search inconclusive. x: Newton did not converge
+PASS three-state numerical search and independent interval check
+PASS shrink, regrowth and regular segment
+PASS both orientations on parameter axis
+PASS adaptation near exponential limit
+PASS retained one chart, reported next unsupported exponential interval
+PASS independent rational bracket, slope signs, state, normalized tangent and parameter
+PASS reject coupled removed chart chain length
+PASS reject coupled seam substitution gap after chart 0
+PASS reject coupled gap despite matching counts gap after chart 0
+PASS reject coupled zero normal invalid section interval
+PASS reject coupled inverse chart defect
+PASS reject coupled interval invalid section interval
+PASS reject coupled false completion incorrect completion status
+PASS reject coupled misplaced fold fold outside chart
+PASS reject coupled false fold center residual exceeds radius/4
+PASS reject coupled duplicate fold duplicate fold box
+PASS continuation recovered independent coupled witness
+PASS reject cubic removed chart chain length
+PASS reject cubic seam substitution gap after chart 0
+PASS reject cubic gap despite matching counts gap after chart 0
+PASS reject cubic zero normal invalid section interval
+PASS reject cubic inverse chart defect
+PASS reject cubic interval invalid section interval
+PASS reject cubic false completion incorrect completion status
+PASS reject cubic misplaced fold fold outside chart
+PASS reject cubic false fold center residual exceeds radius/4
+PASS reject cubic duplicate fold duplicate fold box
+PASS both cubic boxes enclose the exact signed roots
+charts 5 of 5 seams 4 candidate folds 1 unresolved samples []
+chart 1 near parameter -0.7282833338677118
+Candidate written. Use check-path for Lean verification.
+charts 8 of 8 seams 7 candidate folds 2 unresolved samples []
+chart 0 near parameter -0.024056261216234408
+chart 6 near parameter 0.024056261216234408
+Candidate written. Use check-path for Lean verification.
+PASS cubic regenerated byte for byte
+PASS coupled regenerated byte for byte
+is false
+PASS Lean rejected a skipped chart with Python checks bypassed
+DONE
+
+Historical regression suite from RC1 for unchanged library and model sources. The v1.0 CLI version string differs. This section is prior evidence.
+
+No broken requirements found.
+PASS: regenerated exact witness and Lean source.
+PASS: Lean rejected underestimated contraction and oversized step.
+PASS: 256 exact brackets at width 1/64, endpoint in [1.01485130513396, 1.01485130513396] (rounded)
+PASS: 256 exact brackets at width 3/128, endpoint in [1.02173828401395, 1.02173828401395] (rounded)
+PASS: seam and 512 rational bisection checks.
+PASS: three sparse inputs regenerated byte for byte.
+PASS: rejected singular preconditioner.
+PASS: Lean rejected a false Lipschitz bound of 1/2.
+PASS: 256 rational brackets with d=0, last y approx 0.00024044153810
+PASS: 256 rational brackets with d=1/2, last y approx 0.00054954290430
+PASS: independent chart endpoint and contraction arithmetic.
+PASS: mixed system exact residual below 2^-90 at rounded iterate (1.0050989843376352, 0.005343120195771472, 0.01562484745961724)
+PASS: automatic discovery regenerated both Lean proofs and circle witness.
+PASS: no certificate returned for x²+1 or an identically singular Jacobian.
+PASS: Lean rejected a tampered discovered Lipschitz bound.
+PASS: independent three-equation fold solve 3.3109149705429808943597139314531
+PASS: two coupled roots for peak - 1/64 0.905860964289633 1.10044558619981
+PASS: two coupled roots for peak - 1/128 0.93282853815044 1.07032117374286
+PASS: two coupled roots for peak - 1/256 0.952193543761701 1.04938042340798
+PASS: two coupled roots for peak - 1/1024 0.975906515231145 1.02448681014027
+PASS: two coupled roots for peak - 1/4096 0.987904907774862 1.01219341317419
+PASS: nine numerical Jacobian and Hessian spot checks.
+PASS n=16 variables=33 nnz=141 Y~9.929e-57 Q~7.499e-24 radius=2^-80 check=0.00692s
+PASS rejected mutation: contraction
+PASS rejected mutation: contraction
+PASS rejected mutation: exp domain
+PASS n=16 variables=33 nnz=141 Y~9.929e-57 Q~7.499e-24 radius=2^-80 check=0.00790s
+PASS regenerated witness, interval table, negative tests and direct evaluation
+cubic 16 17 [(-16.0, 0.5), (-14.0, 0.5), (-12.0, 0.5), (-10.0, 0.5), (-8.0, 0.5), (-6.0, 0.5), (-4.0, 0.5), (-2.0, 0.5), (0.0, 0.5), (2.0, 0.5), (4.0, 0.5), (6.0, 0.5), (8.0, 0.5), (10.0, 0.5), (12.0, 0.5), (14.0, 0.5)]
+bratu 3 2 [(59.0002582943308, 0.0625), (60.0002582943308, 0.0625), (61.0002582943308, 0.0625)]
+cubic 16 charts, max Y/r and Q (rounded) 0.12580308010733177 0.22400251571596735
+bratu 3 charts, max Y/r and Q (rounded) 0.1602133893562003 0.3572395726775465
+PASS exact regeneration, independent rational validation, negative tests
+PASS n=32 variables=65 nnz=285 Y~1.911e-56 Q~1.275e-23 radius=2^-80 check=0.03904s
+reaction fold estimate 0.0275400694709735315883343236011013867035 residual 6.325e-81
+PASS B32 regenerated witness and four Lean modules
+PASS RD regenerated witness and four Lean modules
+PASS RD 21 variables Y~7.8277e-59 Q~6.0993e-23
+PASS RD positivity, enclosure and three rejection tests
+PASS n=32 variables=65 nnz=285 Y~1.911e-56 Q~1.275e-23 radius=2^-80 check=0.08961s
+PASS B32 positivity, enclosure and three rejection tests
+PASS sparse corruption tests
+PASS inconclusive 0 search inconclusive. x: matrix is numerically singular
+PASS inconclusive x search inconclusive. x: matrix is numerically singular
+PASS inconclusive ['+', ['*', 'x', 'x'], 1] search inconclusive. x: matrix is numerically singular
+PASS inconclusive ['+', ['exp', 'x'], 't'] search inconclusive. x: Newton did not converge
+PASS three-state numerical search and independent interval check
+PASS reject duplicate field duplicate JSON field
+PASS reject pivot residual exceeds radius/4
+PASS reject pivot out of range pivot
+PASS reject radius radius
+PASS reject oversized radius defect exceeds 1/2
+PASS reject center residual exceeds radius/4
+PASS reject matrix defect exceeds 1/2
+PASS reject shape witness shape or integer
+PASS reject boolean witness shape or integer
+PASS reject schema certificate schema or keys
+PASS reject fingerprint model fingerprint
+PASS reject unsupported field certificate schema or keys
+PASS reject zero denominator expected integer or exact numeric string
+PASS reject name collision invalid or repeated variable
+PASS reject unknown variable expected integer or exact numeric string
+PASS reject unsupported op expected binary + or * or unary exp
+PASS reject wrong dimension equations dimension
+PASS reject float expected integer or exact numeric string
+PASS reject bad arity expected binary + or * or unary exp
+PASS reject nonintegral exp exp requires an integral-coefficient argument
+PASS reject altered equation defect exceeds 1/2
+PASS reject exp domain exp argument outside [-2,2]
+PASS independent rational bracket, slope signs, state, normalized tangent and parameter
+model 455c0c87b8880b090be3aa6484e6f26c7f0a1913c879163f0eb25da353aa0d1c pivot y augmented dimension 5
+independent arithmetic Y=4.664e-76 Q=3.877e-24 radius=8.272e-25
+Wrote <temporary>/coupled.json (candidate only, use verify)
+model 455c0c87b8880b090be3aa6484e6f26c7f0a1913c879163f0eb25da353aa0d1c pivot y augmented dimension 5
+independent arithmetic Y=4.664e-76 Q=3.877e-24 radius=8.272e-25
+Wrote <temporary>/Coupled.lean (candidate only, use verify)
+PASS byte-identical coupled witness and Lean export
+Generated.lean:14:72: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'LeanCAP.Input.M455c0c87b8880b090be3aa6484e6f26c7f0a1913c879163f0eb25da353aa0d1c.fold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS: 1 modules, 10 theorem entries replayed.
+PASS generated fold dependencies and axiom audit (10 entries)
+model 455c0c87b8880b090be3aa6484e6f26c7f0a1913c879163f0eb25da353aa0d1c pivot y augmented dimension 5
+independent arithmetic Y=4.664e-76 Q=3.877e-24 radius=8.272e-25
+PASS LeanCAP.Input.M455c0c87b8880b090be3aa6484e6f26c7f0a1913c879163f0eb25da353aa0d1c.fold
+model 819e42c07eb013991824385806c3df7be700aaccbb1e1be28709ecf5ea8ef49f pivot a augmented dimension 3
+independent arithmetic Y=0 Q=4.963e-24 radius=8.272e-25
+Wrote <temporary>/sanity.json (candidate only, use verify)
+Generated.lean:14:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Generated.lean:14:72: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Generated.lean:18:48: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'LeanCAP.Input.M819e42c07eb013991824385806c3df7be700aaccbb1e1be28709ecf5ea8ef49f.fold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS: 1 modules, 10 theorem entries replayed.
+PASS generated fold dependencies and axiom audit (10 entries)
+model 819e42c07eb013991824385806c3df7be700aaccbb1e1be28709ecf5ea8ef49f pivot a augmented dimension 3
+independent arithmetic Y=0 Q=4.963e-24 radius=8.272e-25
+PASS LeanCAP.Input.M819e42c07eb013991824385806c3df7be700aaccbb1e1be28709ecf5ea8ef49f.fold
+is false
+PASS Lean rejected corrupted inverse without Python validation
+PASS shrink, regrowth and regular segment
+PASS both orientations on parameter axis
+PASS adaptation near exponential limit
+PASS retained one chart, reported next unsupported exponential interval
+PASS independent rational bracket, slope signs, state, normalized tangent and parameter
+PASS reject coupled removed chart chain length
+PASS reject coupled seam substitution gap after chart 0
+PASS reject coupled gap despite matching counts gap after chart 0
+PASS reject coupled zero normal invalid section interval
+PASS reject coupled inverse chart defect
+PASS reject coupled interval invalid section interval
+PASS reject coupled false completion incorrect completion status
+PASS reject coupled misplaced fold fold outside chart
+PASS reject coupled false fold center residual exceeds radius/4
+PASS reject coupled duplicate fold duplicate fold box
+PASS continuation recovered independent coupled witness
+PASS reject cubic removed chart chain length
+PASS reject cubic seam substitution gap after chart 0
+PASS reject cubic gap despite matching counts gap after chart 0
+PASS reject cubic zero normal invalid section interval
+PASS reject cubic inverse chart defect
+PASS reject cubic interval invalid section interval
+PASS reject cubic false completion incorrect completion status
+PASS reject cubic misplaced fold fold outside chart
+PASS reject cubic false fold center residual exceeds radius/4
+PASS reject cubic duplicate fold duplicate fold box
+PASS both cubic boxes enclose the exact signed roots
+charts 5 of 5 seams 4 candidate folds 1 unresolved samples []
+chart 1 near parameter -0.7282833338677118
+Candidate written. Use check-path for Lean verification.
+charts 8 of 8 seams 7 candidate folds 2 unresolved samples []
+chart 0 near parameter -0.024056261216234408
+chart 6 near parameter 0.024056261216234408
+Candidate written. Use check-path for Lean verification.
+PASS cubic regenerated byte for byte
+charts 8 of 8 seams 7 candidate folds 2 unresolved samples []
+chart 0 near parameter -0.024056261216234408
+chart 6 near parameter 0.024056261216234408
+Generated.lean:13:76: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Generated.lean:13:76: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Generated.lean:13:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Generated.lean:17:48: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'LeanCAP.Run.R385bf56d128bf4c64ddc0248de720e48f84fcf14c08b11fae0149211dbc69c2d.branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCAP.Run.R385bf56d128bf4c64ddc0248de720e48f84fcf14c08b11fae0149211dbc69c2d.isolated0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCAP.Run.R385bf56d128bf4c64ddc0248de720e48f84fcf14c08b11fae0149211dbc69c2d.isolated1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS: 1 modules, 84 theorem entries replayed.
+PASS connected branch, 2 fold proofs, 84 generated entries audited
+PASS LeanCAP.Run.R385bf56d128bf4c64ddc0248de720e48f84fcf14c08b11fae0149211dbc69c2d.branch and 2 local fold boxes
+PASS coupled regenerated byte for byte
+charts 5 of 5 seams 4 candidate folds 1 unresolved samples []
+chart 1 near parameter -0.7282833338677118
+Generated.lean:13:72: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'LeanCAP.Run.R73d5e254fe3bb4bb7780e41665bca25a25777c63e92f9e7abd12d91b770ff665.branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCAP.Run.R73d5e254fe3bb4bb7780e41665bca25a25777c63e92f9e7abd12d91b770ff665.isolated0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS: 1 modules, 53 theorem entries replayed.
+PASS connected branch, 1 fold proofs, 53 generated entries audited
+PASS LeanCAP.Run.R73d5e254fe3bb4bb7780e41665bca25a25777c63e92f9e7abd12d91b770ff665.branch and 1 local fold boxes
+is false
+PASS Lean rejected a skipped chart with Python checks bypassed
+charts 1 of 5 seams 0 candidate folds 0 unresolved samples []
+Only a prefix was obtained: {'index': 1, 'reason': 'exp argument outside [-2,2]'}
+Candidate written. Use check-path for Lean verification.
+charts 1 of 5 seams 0 candidate folds 0 unresolved samples []
+Generated.lean:13:76: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Generated.lean:13:76: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Generated.lean:13:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Generated.lean:17:48: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'LeanCAP.Run.R99f1fb94add59def797f6d87504948f621a707047a947d22ad3011a2fa2ea0f9.branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS: 1 modules, 11 theorem entries replayed.
+PASS connected branch, 0 fold proofs, 11 generated entries audited
+Only a prefix was obtained: {'index': 1, 'reason': 'exp argument outside [-2,2]'}
+PASS LeanCAP.Run.R99f1fb94add59def797f6d87504948f621a707047a947d22ad3011a2fa2ea0f9.branch and 0 local fold boxes
+PASS kernel-verified partial result and explicit non-completion status
+DONE

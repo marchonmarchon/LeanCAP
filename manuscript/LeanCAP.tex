@@ -1,0 +1,306 @@
+% Compile twice with XeLaTeX. All artwork and bibliography entries are inline.
+% The published build uses SOURCE_DATE_EPOCH=1798416000, job name LeanCAP.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.12in,top=1.08in,bottom=1.07in,headheight=15pt,headsep=19pt]{geometry}
+\usepackage{amsmath,amsthm,unicode-math,booktabs,xcolor,pict2e,fancyhdr,titlesec}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={LeanCAP: Certifying folds and connected solution arcs in Lean 4},pdfauthor={March Delfin}}
+\definecolor{ink}{HTML}{193149}
+\definecolor{jade}{HTML}{006861}
+\definecolor{rust}{HTML}{A33F21}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{jade}\textbf{LeanCAP}\quad\color{ink}1.0.0}
+\fancyhead[R]{\small\itshape Folds and connected solution arcs}
+\fancyfoot[L]{\small\color{ink}March Delfin}
+\fancyfoot[R]{\small\thepage}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{jade}}{\thesubsection}{.5em}{}
+\newtheorem{prop}{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\formal}[1]{\par\medskip\noindent{\small\color{jade}\textbf{Lean declarations.}\par\noindent\raggedright #1\par}}
+\newcommand{\next}{\clearpage}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\linespread{1.065}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}LeanCAP: Certifying folds and connected\\[4pt] solution arcs in Lean 4\par}
+\medskip
+{\large March Delfin}\par
+{\small December 2026}\par
+\smallskip
+{\itshape Dedicated to Mosche and Mitzie}
+\end{center}
+\begin{abstract}
+Numerical continuation can appear to pass through a turning point even when the computed samples have no certified connection. We give a finite-dimensional certificate that combines a local simple-fold proof with a connected family of validated solution arcs. A search program proposes interval boxes, approximate inverses and transverse directions. Lean checks a contraction over each full section interval. An auxiliary chart supplies a solution common to adjacent arcs, even when their transverse directions differ. A second certificate isolates a normalized augmented zero and places its projection on the connected set.
+
+We implement the construction for equations built from rational data, sums, products and exponentials on a bounded argument domain. A rescaled cubic exhibits two certified folds. A coupled exponential system and an exactly solvable rational system each exhibit one. At a certified turn the local graph has two solutions at nearby levels on one side and none on the other. The procedure can return a verified prefix and can miss additional turns between the isolated boxes.
+\end{abstract}
+\section{The question a certificate answers}
+Let \(F\colon\R^n\times\R\to\R^n\) depend on a state \(x\) and a parameter \(p\). Near a regular zero of \(F\), a transverse coordinate can parameterize a local arc. At a simple fold, \(p\) itself fails as a local coordinate. Changing the transverse coordinate remedies that problem but raises another question. Do solutions found on differently oriented sections belong to the same connected set?
+
+For a finite list of charts, LeanCAP exports a theorem identifying a nonempty connected subset of \(F^{-1}(0)\). It supplies continuous injective parameterizations for individual charts. Additional theorems locate particular turns on that subset. This conclusion requires neither a globally valid section nor a hypothesis that the numerical solver followed the intended branch.
+
+The proof has three stages. Section~\ref{sec:criterion} validates a zero in a box. Section~\ref{sec:fold} converts regularity of an augmented zero into local level counts. Section~\ref{sec:glue} proves connectivity and membership of the isolated turns.
+
+\next
+\section{A checkable local criterion}\label{sec:criterion}
+Use the maximum norm on vectors and the induced row-sum norm on matrices. Let \(G\colon\R^m\to\R^m\) be continuously differentiable on a neighborhood of \(C=\{z:\norm{z-c}\le r\}\), where \(r>0\). For a proposed inverse approximation \(B\in\R^{m\times m}\), the checker bounds
+\begin{equation}\label{eq:bounds}
+ Y=\norm{BG(c)}\le \frac r4,\qquad
+ Q=\sup_{z\in C}\norm{I-BDG(z)}\le\frac12 .
+\end{equation}
+\begin{prop}[Existence, uniqueness and regularity]\label{prop:local}
+Under \eqref{eq:bounds}, \(G\) has exactly one zero \(z_*\) in \(C\). Its derivative is invertible everywhere in \(C\), and \(\norm{z_*-c}\le r/2\).
+\end{prop}
+\begin{proof}
+Set \(T(z)=z-BG(z)\). The mean value estimate on the convex ball gives a Lipschitz constant at most \(Q\). Thus, for every \(z\in C\),
+\[
+ \norm{T(z)-c}\le Y+Q r\le 3r/4.
+\]
+The contraction theorem gives a unique fixed point \(z_*\). Since
+\((1-Q)\norm{z_*-c}\le Y\), the sharper bound follows.
+
+Fix \(z\in C\). If \(BDG(z)v=0\), then
+\(\norm v\le Q\norm v\), forcing \(v=0\). In equal finite dimensions, injectivity implies bijectivity. Both \(B\) and \(DG(z)\) are therefore invertible. At a fixed point, \(BG(z_*)=0\) implies \(G(z_*)=0\). Every zero is a fixed point, proving uniqueness.
+\end{proof}
+\subsection*{From expressions to bounds}
+A model consists of \(n\) expression trees in \(n+1\) ordered variables. The generator clears rational denominators using positive row factors. It also emits the original real expressions. Lean checks each row identity and proves equivalence of the two zero tests in \code{sameZeros}. A reviewer still needs to compare the rendered expressions with the intended model.
+
+Interval endpoints are signed integers in units of \(2^{-256}\). Multiplication encloses the lower and upper endpoints by outward rounding. For \(x\in[-2,2]\) the exponential evaluator encloses \(\exp(x/2^{128})\) and squares the enclosure 128 times. A separate Python check uses the degree-96 Taylor polynomial. Its absolute remainder on this domain satisfies
+\[
+ |R_{96}(x)|\le \frac{e^2\,2^{97}}{97!}<\frac{8\cdot 2^{97}}{97!}<2^{-256}.
+\]
+\formal{\code{LeanCAP.Cert.regularZero}, \code{LeanCAP.Cert.verify} and \code{LeanCAP.Fixed.Holds.exp}.}
+
+\next
+\section{From a regular zero to a simple fold}\label{sec:fold}
+Write \(z=(x,p)\), let \(P\) select the parameter, and fix a state coordinate \(k\). A tangent variable \(v\in\R^n\) lifts to \(V=(v,0)\). Define \(H(z)=(F(z),x_k)\). Up to a permutation of coordinates, the augmented map is
+\begin{equation}\label{eq:augmented}
+ A(z,v)=\bigl(F(z),DH(z)V-(0,1)\bigr)
+       =\bigl(F(z),D_xF(z)v,v_k-1\bigr).
+\end{equation}
+Both domain and codomain have dimension \(2n+1\).
+\begin{prop}[Normalized fold criterion]\label{prop:fold}
+Suppose \(F\) is twice continuously differentiable and \(A\) has a zero \((z,v)\) with invertible derivative. Locally the solutions form a \(C^2\) graph over \(x_k\). The parameter derivative along this graph vanishes at the certified point, and its second derivative is nonzero.
+\end{prop}
+\begin{proof}
+The first block of \(DA\) is \(DF\) acting on the base variation. Surjectivity of \(DA\) implies surjectivity of \(DF\). Its kernel has dimension one and contains \(V\ne0\), since \(v_k=1\). To solve \(DH(z)b=(y,t)\), choose \(b_0\) with \(DF(z)b_0=y\) and set
+\[
+ b=b_0+\bigl(t-(b_0)_k\bigr)V .
+\]
+Thus \(DH(z)\) is onto and hence invertible.
+
+The inverse function theorem gives a local curve \(u\) satisfying \(H(u(s))=(0,s)\) and \(u(s_0)=z\) for \(s_0=x_k\). Differentiation gives \(u'(s_0)=V\), so \(Pu'(s_0)=0\). Differentiating again yields
+\begin{equation}\label{eq:second}
+ DH(z)u''(s_0)+D^2H(z)[V,V]=0 .
+\end{equation}
+If \(Pu''(s_0)=0\), write \(u''(s_0)=(w,0)\). The first block of \(DA(z,v)[V,w]\) is \(DF(z)V=0\), and the second vanishes by \eqref{eq:second}. This contradicts injectivity because \(V\ne0\). Hence \(Pu''(s_0)\ne0\).
+\end{proof}
+\subsection*{Scope of uniqueness}
+On a sufficiently small closed interval around \(s_0\), the second derivative keeps a strict sign. Strict monotonicity on either side gives two local roots at nearby attainable levels, one at the extremum and none on the opposite side. Proposition~\ref{prop:local} isolates a normalized augmented zero inside its box. The graph neighborhood may differ from that box. A poor choice of \(k\) may prevent certification even at a genuine fold.
+
+\formal{\code{LeanCAP.Cert.augmented}, \code{LeanCAP.Cert.TurnAt} and \code{LeanCAP.Engine.fold}.}
+
+\next
+\section{Connecting rotating sections}\label{sec:glue}
+Fix a nonzero row vector \(w\), a closed interval \(I=[a,b]\) with \(a<b\), and the last coordinate vector \(e\). For each \(s\in I\) consider the square system
+\begin{equation}\label{eq:phase}
+ G_s(z)=(F(z),wz)-s e .
+\end{equation}
+A single box and a single inverse approximation \(B\) must satisfy \eqref{eq:bounds} uniformly on \(I\). In particular, the residual bound includes the variation in \(s\).
+\begin{prop}[Chart and union]\label{prop:union}
+The solutions in the box with section values in \(I\) are exactly the image of a continuous injection \(u\colon I\to\R^{n+1}\). Consider a nonempty finite chain of such charts. Suppose each adjacent pair admits a validated auxiliary chart whose box lies in both main boxes and whose projections onto both main phases lie strictly inside their respective intervals. Then the union of the main images is a nonempty connected subset of the solution set.
+\end{prop}
+\begin{proof}
+Let \(u(s)\) be the unique zero in the box. Subtract the fixed-point identities for \(s,t\in I\). The change at fixed phase is bounded by \(Q\), and the change at fixed base point is \(Be(s-t)\). Thus
+\begin{align*}
+ (1-Q)\norm{u(s)-u(t)}&\le \norm{Be}\,|s-t|,\\
+ \norm{u(s)-u(t)}&\le 2\norm{Be}\,|s-t|.
+\end{align*}
+The identity \(wu(s)=s\) gives injectivity. Conversely, any solution in the box with phase in \(I\) equals \(u\) at that phase by uniqueness. Its image is connected by continuity.
+
+Choose a solution from the auxiliary chart. Containment puts that same solution on both main images, even if their normals differ. Successively taking unions of intersecting connected sets proves the result.
+\end{proof}
+\subsection*{Attaching a fold}
+Project the augmented enclosure onto the base coordinates. Check containment in a main box and strict inclusion of the projected phase interval. By uniqueness, the fold occurs at an interior section value of that chart. Intersection of the bounding boxes alone would be insufficient.
+
+The construction allows overlapping and retraced arcs. It supplies no global ordering. The normal need not equal the exact tangent, so the phase need not measure Euclidean arclength.
+
+\formal{\code{LeanCAP.Atlas.traces}, \code{seam}, \code{step} and \code{isolate} in the same namespace. The exported \code{branch} theorem transfers the zero condition to the original equations.}
+
+\next
+\section{Two continuation tests}
+\subsection*{A cubic with both turning points}
+For \(x^3-x+16p=0\), elimination gives
+\[
+ p(x)=\frac{x-x^3}{16},\qquad p'(x)=\frac{1-3x^2}{16},\qquad p''(x)=-\frac{3x}{8}.
+\]
+The two turns have coordinates \((x,p)=(\pm 1/\sqrt{3},\pm1/\sqrt{1728})\) with matching signs. The second derivative identifies the left minimum and right maximum. These values check the two boxes independently of the search.
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(406,150)
+\color{ink!55}\linethickness{.45pt}
+\put(12,74){\vector(1,0){381}}\put(203,8){\vector(0,1){133}}
+\put(397,71){\small \(x\)}\put(209,134){\small \(p\)}
+\put(23,71){\line(0,1){6}}\put(23,62){\makebox(0,0){\footnotesize \(-0.75\)}}
+\put(83,71){\line(0,1){6}}\put(83,62){\makebox(0,0){\footnotesize \(-0.5\)}}
+\put(323,71){\line(0,1){6}}\put(323,62){\makebox(0,0){\footnotesize \(0.5\)}}
+\put(383,71){\line(0,1){6}}\put(383,62){\makebox(0,0){\footnotesize \(0.75\)}}
+\color{jade}\linethickness{1.2pt}
+% The affine map is (203 + 240x, 74 + 2100p).
+\cbezier(15.800000,33.909950)(140.600000,-22.409950)(265.400000,170.409950)(390.200000,114.090050)
+\color{ink}
+\put(47.00000,24.73203){\circle*{4}}
+\put(92.60945,26.40224){\circle*{4}}
+\put(138.18312,41.13868){\circle*{4}}
+\put(183.71254,63.52029){\circle*{4}}
+\put(229.22543,88.17078){\circle*{4}}
+\put(274.75975,109.73522){\circle*{4}}
+\put(320.33909,122.83093){\circle*{4}}
+\put(365.94773,122.03392){\circle*{4}}
+\color{rust}
+\put(64.436,23.482){\circle*{6}}\put(341.564,124.518){\circle*{6}}
+\put(64,10){\makebox(0,0){\small\(-0.0240563\)}}
+\put(342,137){\makebox(0,0){\small\(+0.0240563\)}}
+\end{picture}
+\caption{The analytic cubic in input coordinates. Dark dots denote the eight numerical chart centers. Orange dots mark the extrema, labeled by rounded \(p\) values. The proof covers the chart union. The unscaled parameter is \(16p\).}
+\end{figure}
+\subsection*{A coupled exponential system}
+Consider the pair
+\[
+ x+\tfrac12(y^2+1)=0,\qquad \exp(x)+y(1+x)+p=0.
+\]
+Write \(x(y)=-(y^2+1)/2\). Substitution and differentiation give
+\begin{align*}
+ p'(y)&=y\exp(x)-(1+x)+y^2,\\
+ p''(y)&=(1-y^2)\exp(x)+3y .
+\end{align*}
+For \(0<y<1\), the second derivative is positive. Since \(p'(0)=-1/2\) and \(p'(1)=1+\exp(-1)\), exactly one minimum occurs on this interval. A separate rational calculation checks the sign change in a tighter bracket. The five-chart certificate attaches the turn near \(p=-0.72828333\) to the connected region.
+
+The search uses the original equations. Uniqueness over the full \(y\) interval is an analytic cross-check outside the generated Lean theorem.
+
+\next
+\section{Reproduction and failure cases}
+\subsection*{An exact check on a new input}
+The new test uses the seed \((-0.02,0.02,0.666)\) in the order \((x,y,p)\). The following equations include a rational constant and a mixed product.
+\begin{equation}\label{eq:rational}
+ x+y=0,\qquad x^2+y(x+y)+p-\tfrac23=0 .
+\end{equation}
+Along the solution set \(y=-x\) and \(p=2/3-x^2\). The maximum occurs at \((0,0,2/3)\). Its normalized state tangent is \((1,-1)\) when the first coordinate is selected and \((-1,1)\) when the second is selected.
+
+The independent test compares each integer enclosure to these exact rational values in augmented order \((x,y,v_1,v_2,p)\). It checks both a standalone fold search and the fold discovered during continuation. The augmented box radius is \(2^{-80}\) in both cases.
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Input & Main charts & Seams & Folds & Status\\
+\midrule
+Cubic & 8 & 7 & 2 & Complete\\
+Coupled exponential & 5 & 4 & 1 & Complete\\
+Rational fixture & 3 & 2 & 1 & Complete\\
+Exponential boundary & 1 & 0 & 0 & Partial\\
+\bottomrule
+\end{tabular}
+\caption{Certificate sizes. Complete means that the requested chart count was reached. Each seam requires a further validated chart. No row asserts that all possible folds were found.}\label{tab:sizes}
+\end{table}
+\subsection*{What a stopped search returns}
+For \(\exp(a)=t\), the seed has \(a=1.99\). With a step of \(0.00325\) and no retries, a subsequent interval extends beyond the exponential evaluator's permitted range. Only one of five requested charts survives. The search and verifier both signal partial completion with status 2. The first chart retains its proof. The stopping reason is an arithmetic restriction and supplies no evidence of a singularity.
+
+A separate negative test removes an intermediate cubic chart and tries to reuse its seam. Lean rejects the join with the Python checks bypassed. Other tests alter models, inverses and interval data. These exercises probe the implementation and its error handling. The soundness argument for accepted data rests on the checked theorems.
+
+\next
+\section{Independent geometry checks}\label{sec:geometry}
+A plot cannot distinguish a genuine overlap from a narrow gap. We enumerated the corners of every auxiliary box and every projected fold box in the three completed examples of Table~\ref{tab:sizes}. This calculation uses integers and rational numbers. It reads the stored certificates directly, with no imports from the search program, Lean exporter or generic interval checker.
+\subsection*{Margins for one containment}
+Let \(X\) be the smaller box with corner set \(V_X\). Let the receiving chart have center \(c\), radius \(r\), phase \(w\) and interval \([a,b]\). For each inclusion compute an absolute box margin \(d\) and a dimensionless phase margin \(m\):
+\begin{align}
+ d &=r-\max_{q\in V_X}\norm{q-c},\label{eq:box}\\
+ m &=\frac{1}{b-a}\min_{q\in V_X}\min\{wq-a,b-wq\}.\label{eq:margin}
+\end{align}
+The box test requires \(d\ge0\) and strict phase inclusion requires \(m>0\). Every point in \(X\) is a convex combination of its corners. The coordinate inequalities and both linear phase bounds therefore hold on all of \(X\) if they hold at every corner. The cost grows exponentially with the number of coordinates, restricting this check to small examples.
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Example & Inclusions & Minimum \(d\) & Minimum \(m\)\\
+\midrule
+Cubic & 16 & 0.474964 & 0.109204\\
+Coupled exponential & 9 & 0.050751 & 0.109266\\
+Rational fixture & 5 & 0.039035 & 0.060546\\
+\bottomrule
+\end{tabular}
+\caption{Independent lower bounds, rounded down to six decimal places. Each seam contributes two inclusions and each projected fold contributes one. The scale of \(d\) depends on the model coordinates.}\label{tab:geometry}
+\end{table}
+
+All 30 inclusions have positive margins. The closest projected phase remains more than \(6\%\) of the receiving interval width from either endpoint. This measures geometric clearance for the recorded data. A perturbation of the equations would also have to satisfy the contraction estimates.
+
+Run \code{python3 -S rc/geometry.py} to reproduce Table~\ref{tab:geometry}. As a negative control, the script presents a box extending one fixed-point unit beyond the first chart of each example. All three controls are rejected.
+
+\next
+\section{Evidence and limitations}
+\subsection*{Verification protocol}
+The artifact pins Lean 4.28.0, Mathlib and the Python discovery dependencies. From the extracted root, the following commands target Linux with Python 3.12 and elan. The last command also rebuilds the historical examples.
+\begin{quote}\small
+\begin{verbatim}
+bash install.sh
+bash rc/reproduce.sh
+source .venv/bin/activate
+lake env bash verify.sh
+\end{verbatim}
+\end{quote}
+The fixture script works outside the project directory, compares regenerated certificates and Lean exports byte for byte and checks the resulting declarations. In each replay batch the target modules are absent from the starting environment. The transitive audit permits only \code{propext}, \code{Classical.choice} and \code{Quot.sound}. Replay uses Lean's own kernel. The independent arithmetic checks do not implement a second type checker.
+
+The local experiment begins without project binaries and uses cached Mathlib dependencies. A separate installation checks the 25-module engine. See \code{README.md} for the cached installation command and \code{verification.txt} for the recorded checks. These experiments use one Linux host. External replication remains open.
+\subsection*{Cost of checked tables}
+For the five-chart coupled example, a v0.11 microbenchmark compared direct reduction with checked interval tables. Times are in seconds.
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Method & Compile & Replay 1 & Replay 2 & Median & Bytes\\
+\midrule
+Direct & 20.138 & 25.815 & 23.115 & 24.465 & 13,717\\
+Checked table & 27.005 & 7.702 & 13.025 & 10.364 & 29,738\\
+\bottomrule
+\end{tabular}
+\caption{Historical observations. The replay timer excludes search, imports, stitching, fold proofs and the final dependency audit. Bytes measure generated source.}
+\end{table}
+
+The table shifts work between compilation and replay. Two replay samples and one compilation per method cannot establish a general speedup. Dense inverses and signed maximal minors remain substantial costs. The dedicated 32-node Bratu fold does not establish general continuation at that size.
+\subsection*{Trust boundary}
+Lean checks the rendered formulas. A digest can flag disagreement with a supplied model but cannot validate the renderer's interpretation. Review variable order, signs, denominators and parameter scaling in the exported \code{original} definition.
+
+\next
+\section{Context and artifact guide}
+\subsection*{Related work}
+Rigorous branch following already provides methods for validating global smooth solution curves~\cite{branch}. Rigorous verification of saddle-node bifurcations has also been developed for differential equations~\cite{lessard}. Here the target is the transfer from finite data to Lean declarations. The connected union of Proposition~\ref{prop:union} is a weaker conclusion than a single smooth global parameterization.
+
+Tomar~\cite{tomar} describes a Lean verification of a computer-assisted argument in celestial mechanics. LeanCert~\cite{leancert} provides interval certification tools in Lean. Our focus is the combination of a normalized fold enclosure, a chain of rotating sections and a proof of membership of the fold in their union. We make no priority claim for the underlying numerical methods.
+\subsection*{Reusable components}
+The API is specified in \code{rc/contract.json}. The fold proof is in \code{LeanCAP.Engine} and the chart proofs are in \code{LeanCAP.Atlas}. The \code{examples11} directory contains the cubic and coupled paths. The \code{rc} directory contains the rational fixture, certificates and generated proofs. The file \code{CONTINUATION.md} records step selection, stopping conditions and historical performance data.
+\subsection*{Open questions}
+Can sparse structure lower the cost of general continuation on larger systems? Can interval bounds on the oriented parameter derivative exclude further turns between isolated boxes? The second question would strengthen the interpretation of the counts in Table~\ref{tab:sizes}.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{branch} J.~B. van den Berg, J.-P. Lessard and K. Mischaikow.
+Global smooth solution curves using rigorous branch following.
+\emph{Mathematics of Computation} \textbf{79} (2010), 1565--1584.
+\href{https://doi.org/10.1090/S0025-5718-10-02325-2}{doi:10.1090/S0025-5718-10-02325-2}.
+\bibitem{lessard} J.-P. Lessard.
+Rigorous verification of saddle-node bifurcations in ODEs.
+\emph{Indagationes Mathematicae} \textbf{27} (2016), 1013--1026.
+\href{https://doi.org/10.1016/j.indag.2016.06.012}{doi:10.1016/j.indag.2016.06.012}.
+\bibitem{tomar} T.~S. Tomar.
+\href{https://www.mefyi.com/papers/lean4body-formal-verification/lean4body-formal-verification.pdf}{\emph{Formal Verification of a Computer-Assisted Proof in Celestial Mechanics}}. Author manuscript.
+\bibitem{leancert} LeanCert. Project documentation. \url{https://docs.leancert.io/}.
+\end{thebibliography}
+\noindent\textit{Disclosure.} AI tools assisted with implementation, mathematical exposition, test design and execution. This article accompanies LeanCAP 1.0.0. Machine checks do not imply peer review.
+\endgroup
+\end{document}

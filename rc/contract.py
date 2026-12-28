@@ -1,4 +1,4 @@
-"""RC1 contract tests. Run under Python 3.12 from any directory."""
+"""LeanCAP 1.0 contract tests. Run under Python 3.12 from any directory."""
 import hashlib,json,subprocess,sys,tomllib
 from pathlib import Path
 from fractions import Fraction

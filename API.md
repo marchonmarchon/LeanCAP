@@ -1,6 +1,6 @@
 # Public contract for the 1.0 series
 
-The compatibility target is the surface in rc/contract.json, rc/public.expected and this document. Keep existing invocations and accepted v1 inputs working. Introduce incompatible JSON changes under a new schema and incompatible library changes under a new major version. Report a necessary break before final release in the release notes and provide migration instructions.
+The compatibility target is the surface in rc/contract.json, rc/public.expected and this document. Keep existing invocations and accepted v1 inputs working. Introduce incompatible JSON changes under a new schema and incompatible library changes under a new major version. Document any breaking change in the release notes and provide migration instructions.
 
 ## Command lines
 

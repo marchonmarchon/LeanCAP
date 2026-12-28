@@ -2,7 +2,7 @@
 
 *Dedicated to Mosche and Mitzie.*
 
-Given a finite system F(x,p) = 0 and an approximate point, LeanCAP can isolate a simple fold or certify a connected union of solution arcs. Python proposes certificates. Lean checks the mathematics of each accepted certificate. See [the public contract](API.md).
+Given a finite system F(x,p) = 0 and an approximate point, LeanCAP can isolate a simple fold or certify a connected union of solution arcs. Python proposes certificates. Lean checks the mathematics of each accepted certificate. See [the methods manuscript](manuscript/LeanCAP-Manuscript.pdf) and [the public contract](API.md).
 
 ## Install and reproduce
 
@@ -19,7 +19,7 @@ For a preinstalled Lean 4.28.0 and cached Mathlib v4.28.0, set LEAN_PATH to abso
 
     PIP_NO_INDEX=1 PIP_FIND_LINKS="$WHEELS" bash install.sh --cached
 
-The cached route avoids direct GitHub dependency downloads. See the release evidence for tests and limitations.
+The cached route avoids direct GitHub dependency downloads. See RELEASE.md for test results and limitations.
 
 ## Try a continuation
 

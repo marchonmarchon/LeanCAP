@@ -1,4 +1,4 @@
-"""Reconstruct the RC source ZIP from a verified release tree. No Git required."""
+"""Reconstruct the release source ZIP from a verified release tree. No Git required."""
 from hashlib import sha256
 from pathlib import Path
 import sys
