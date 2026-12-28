@@ -1,0 +1,48 @@
+charts 1 of 1 seams 0 candidate folds 2 unresolved samples []
+chart 0 near parameter 2.4056261216234407e-11
+chart 0 near parameter -2.4056261216234407e-11
+Generated.lean:14:72: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'LeanCAP.Run.R36b32d92d29f8785ad5b27123a1352ddf1f5e9552400364aa370b295f938133a.branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCAP.Run.R36b32d92d29f8785ad5b27123a1352ddf1f5e9552400364aa370b295f938133a.isolated0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCAP.Run.R36b32d92d29f8785ad5b27123a1352ddf1f5e9552400364aa370b295f938133a.isolated1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Generated.lean:65:19: warning: This simp argument is unused:
+  basep
+
+Hint: Omit it from the simp argument list.
+  simp only [basel,̵b̵a̵s̵e̵p̵] at e
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Generated.lean:121:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Generated.lean:166:8: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Generated.lean:171:8: warning: 'norm_num' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Generated.lean:166:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Generated.lean:171:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'LeanCAP.Run.R36b32d92d29f8785ad5b27123a1352ddf1f5e9552400364aa370b295f938133a.graphExact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCAP.Run.R36b32d92d29f8785ad5b27123a1352ddf1f5e9552400364aa370b295f938133a.exactCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS: 1 modules, 36 theorem entries replayed.
+PASS connected branch, 2 fold proofs, 36 generated entries audited
+PASS LeanCAP.Run.R36b32d92d29f8785ad5b27123a1352ddf1f5e9552400364aa370b295f938133a.branch and 2 local fold boxes
+chart union verified | local fold boxes 2 | endpoint coverage unknown
+exact nondegenerate critical point count on chart union 2

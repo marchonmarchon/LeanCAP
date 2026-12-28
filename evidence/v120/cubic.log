@@ -1,0 +1,63 @@
+charts 8 of 8 seams 7 candidate folds 2 unresolved samples []
+chart 0 near parameter -0.024056261216234408
+chart 6 near parameter 0.024056261216234408
+Generated.lean:14:76: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Generated.lean:14:76: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Generated.lean:14:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Generated.lean:18:48: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'LeanCAP.Run.R385bf56d128bf4c64ddc0248de720e48f84fcf14c08b11fae0149211dbc69c2d.branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCAP.Run.R385bf56d128bf4c64ddc0248de720e48f84fcf14c08b11fae0149211dbc69c2d.isolated0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCAP.Run.R385bf56d128bf4c64ddc0248de720e48f84fcf14c08b11fae0149211dbc69c2d.isolated1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Generated.lean:149:19: warning: This simp argument is unused:
+  basep
+
+Hint: Omit it from the simp argument list.
+  simp only [basel,̵b̵a̵s̵e̵p̵] at e
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Generated.lean:172:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Generated.lean:172:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Generated.lean:198:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Generated.lean:243:8: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Generated.lean:248:8: warning: 'norm_num' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Generated.lean:243:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Generated.lean:248:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'LeanCAP.Run.R385bf56d128bf4c64ddc0248de720e48f84fcf14c08b11fae0149211dbc69c2d.graphExact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCAP.Run.R385bf56d128bf4c64ddc0248de720e48f84fcf14c08b11fae0149211dbc69c2d.exactCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS: 1 modules, 97 theorem entries replayed.
+PASS connected branch, 2 fold proofs, 97 generated entries audited
+PASS LeanCAP.Run.R385bf56d128bf4c64ddc0248de720e48f84fcf14c08b11fae0149211dbc69c2d.branch and 2 local fold boxes
+chart union verified | local fold boxes 2 | endpoint coverage unknown
+exact nondegenerate critical point count on chart union 2

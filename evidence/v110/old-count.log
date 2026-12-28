@@ -1,0 +1,24 @@
+charts 1 of 1 seams 0 candidate folds 0 unresolved samples []
+Generated.lean:13:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Generated.lean:13:72: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Generated.lean:17:48: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'LeanCAP.Run.R853f6fce092f2b5ec4306e5467d2bf38bd3e09e8090674f83efb8ee3d2ca68a5.branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCAP.Run.R853f6fce092f2b5ec4306e5467d2bf38bd3e09e8090674f83efb8ee3d2ca68a5.graphExact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCAP.Run.R853f6fce092f2b5ec4306e5467d2bf38bd3e09e8090674f83efb8ee3d2ca68a5.exactCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS: 1 modules, 40 theorem entries replayed.
+PASS connected branch, 0 fold proofs, 40 generated entries audited
+PASS LeanCAP.Run.R853f6fce092f2b5ec4306e5467d2bf38bd3e09e8090674f83efb8ee3d2ca68a5.branch and 0 local fold boxes
+chart union verified | local fold boxes 0 | endpoint coverage unknown
+exact nondegenerate critical point count on chart union 2

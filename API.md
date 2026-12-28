@@ -1,4 +1,4 @@
-# Public contract for the 1.0 series
+# Public contract for the 1.2 series
 
 The compatibility target is the surface in rc/contract.json, rc/public.expected and this document. Keep existing invocations and accepted v1 inputs working. Introduce incompatible JSON changes under a new schema and incompatible library changes under a new major version. Document any breaking change in the release notes and provide migration instructions.
 
@@ -16,8 +16,9 @@ Run leancap --version for the release identifier. Use --help after a subcommand.
 | inspect-path CERT | Report atlas diagnostics |
 | export-path CERT -o OUT | Emit a Lean atlas module |
 | check-path CERT | Check and replay a connected branch and its reported folds |
+| count-path CERT [-o OUT] | Replay the atlas and prove an exact critical point count for supported polynomial graphs. Optionally save the proof. |
 
-For commands on CERT, pass --model MODEL to compare with an independent input. For trace, --charts defaults to 5, --step to 0.02, --direction to 1 (or use -1), and --retries to 19 step halvings. Exit 0 signals command success. Only verify and check-path establish a Lean replay. Exit 1 signals failure. Exit 2 can indicate CLI misuse or a partial atlas. Check the diagnostic and the stop field. A prefix still requires check-path. Never interpret missing folds as certified absence.
+For commands on CERT, pass --model MODEL to compare with an independent input. For trace, --charts defaults to 5, --step to 0.02, --direction to 1 (or use -1), and --retries to 19 step halvings. Exit 0 signals command success. Only verify, check-path and count-path establish a Lean replay. Exit 1 signals failure. Exit 2 can indicate CLI misuse or a partial atlas. Check the diagnostic and the stop field. A prefix still requires check-path. Never interpret missing folds as certified absence.
 
 ## Data and proofs
 
@@ -27,4 +28,4 @@ Generated fold proofs expose LeanCAP.Input.M<model digest>.fold. A path exposes 
 
 ## Migration from v0.11
 
-No model or certificate conversion is required. Use the local launcher or activate the environment in place of calling the script through a system Python. Preserve the committed Lake manifest. Running lake update changes dependency resolution. All 90 library source files are unchanged from v0.11.0.
+No model or certificate conversion is required. Use the local launcher or activate the environment in place of calling the script through a system Python. Preserve the committed Lake manifest. Running lake update changes dependency resolution. Versions 1.1 and 1.2 add GridMaximum and GraphCount to the original 90 modules. See RELEASE.md for the diagnostics and counting contract.

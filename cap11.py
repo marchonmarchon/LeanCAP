@@ -60,6 +60,18 @@ def check(c):
     require(all(type(c[k]) is list for k in ('charts','seams','folds','unresolved')) and
             type(c['requested']) is int and 0<len(L)<=c['requested'] and len(S)+1==len(L),'chain length')
     require((c['stop'] is None)==(len(L)==c['requested']),'incorrect completion status')
+    if c['stop'] is not None:
+        stop = c['stop']
+        require(type(stop) is dict and set(stop)=={'index','reason'} and
+                type(stop['index']) is int and stop['index']==len(L) and
+                type(stop['reason']) is str and stop['reason'].strip(),'invalid stop diagnostics')
+    u = c['unresolved']
+    labels = [v for v in u if type(v) is str]
+    gaps = [v for v in u if type(v) is int]
+    require(labels in ([],['lo'],['hi'],['lo','hi']) and gaps==sorted(set(gaps)) and
+            all(0<=v<len(L)+1-len(labels) for v in gaps) and u==labels+gaps and
+            len(u)==len(labels)+len(gaps) and all(type(v) in (str,int) for v in u),
+            'invalid unresolved diagnostics')
     for a in L+S:
         check_chart(rows,names,a)
     for i,s in enumerate(S):
@@ -192,6 +204,8 @@ def trace(model,count,step,direction,retries=19):
                 c['folds'].append(dict(chart=j,certificate=d))
         except (ValueError,ZeroDivisionError,StopIteration,OverflowError) as exc:
             c['unresolved'].append(i)
+    from counting import supplement
+    supplement(c,box,inside)
     check(c)
     return c
 
@@ -303,28 +317,69 @@ theorem isolated{q} :
       ∃ u, Tracks (graph model {p}) {p}.p u ∧ u ({p}.phase.real.eval (base {n} z)) = base {n} z :=
   isolate (a := {p}) validPath (by simp [pieces]) checked{q} (by decide +kernel)
 #print axioms isolated{q}""")
+    # Prove disjointness in state-parameter coordinates, even across different pivots.
+    for j,entry in enumerate(c['folds']):
+        for i,prev in enumerate(c['folds'][:j]):
+            a,b = box(prev['certificate']),box(entry['certificate'])
+            k = next(t for t in [*range(n),2*n] if a[t].h<b[t].l or b[t].h<a[t].l)
+            lo,hi = ('x','y') if a[k].h<b[k].l else ('y','x')
+            coord = f'({k} : Fin {n}).castSucc' if k<n else f'(Fin.last {n})'
+            idx = f'(left ({k} : Fin {n}))' if k<n else f'(Fin.last {2*n})'
+            put(f"""theorem separate{i}_{j} (x y : Vec {2*n+1})
+    (hx : x ∈ closedBall (Cert.center w{i}) (dec w{i}.r))
+    (hy : y ∈ closedBall (Cert.center w{j}) (dec w{j}.r)) :
+    base {n} x ≠ base {n} y := by
+  intro eq
+  have e := congrFun eq {coord}
+  simp only [basel,basep] at e
+  have a := (wide_ok h{lo} {idx}).2
+  have b := (wide_ok h{hi} {idx}).1
+  norm_num [val,wide,w{i},w{j},D,left] at a b e
+  linarith""")
     return '\n'.join(out+[f'end {ns}',''])
 
 
-def verify(c):
+def verify(c,exact=False,output=None):
     with tempfile.TemporaryDirectory() as td:
         path=Path(td)
-        (path/'Generated.lean').write_text(emit(c))
+        source = emit(c)
+        if exact:
+            from counting import count_source
+            extension,total = count_source(c)
+            if 'GraphCount.exhaust' in extension:
+                source='import LeanCAP.GraphCount\n'+source
+            body,end = source.rsplit('\nend ',1)
+            source = body+'\n'+extension+'\nend '+end
+        (path/'Generated.lean').write_text(source)
         env=os.environ.copy()
         paths=[td,str(ROOT)]+[os.path.abspath(p) for p in env.get('LEAN_PATH','').split(os.pathsep) if p]
         env['LEAN_PATH']=os.pathsep.join(paths)
         env['ELAN_TOOLCHAIN']=(ROOT/'lean-toolchain').read_text().strip()
+        env['LEANCAP_EXPECTED'] = 'LeanCAP.Run.R'+digest(c)
+        env['LEANCAP_FOLDS'] = str(len(c['folds']))
+        env['LEANCAP_DEGREE'] = 'yes' if 'GraphCount.exhaust' in source else 'no'
+        env['LEANCAP_COUNT'] = 'yes' if exact else 'no'
         def run(*args):
             subprocess.run(['lean','-j1','-s','65536',*args],cwd=td,env=env,check=True)
         run('-o','Generated.olean','Generated.lean')
         run('--run',str(ROOT/'ReplayGenerated.lean'))
         run(str(ROOT/'AuditAtlas.lean'))
-        print('PASS LeanCAP.Run.R'+digest(c)+'.branch and',len(c['folds']),'local fold boxes')
+        if output:
+            with open(output,'x') as stream:
+                stream.write(source)
+        print('PASS LeanCAP.Run.R' +digest(c)+'.branch and',len(c['folds']),'local fold boxes')
+        print('chart union verified | local fold boxes',len(c['folds']),'| endpoint coverage unknown')
+        if exact:
+            print('exact nondegenerate critical point count on chart union',total)
+        else:
+            print('fold-count completeness unknown')
+            if not c['folds']:
+                print('No folds certified. Absence has not been proved.')
 
 
 def main():
     p=argparse.ArgumentParser(description='Validated continuation of a regular one-dimensional solution set')
-    p.add_argument('command',choices=['trace','check-path','export-path','inspect-path'])
+    p.add_argument('command',choices=['trace','check-path','export-path','inspect-path','count-path'])
     p.add_argument('input')
     p.add_argument('-o','--output')
     p.add_argument('--model')
@@ -344,14 +399,18 @@ def main():
               'candidate folds',len(c['folds']),'unresolved samples',c['unresolved'],flush=True)
         for item in c['folds']:
             print('chart',item['chart'],'near parameter',item['certificate']['center'][-1]/D,flush=True)
-        if a.command=='check-path':
-            verify(c)
+        if len({digest(t) for t in c['charts']}) < len(c['charts']):
+            print('WARNING repeated chart. Traversal progress is unproved.',file=sys.stderr)
+        if a.command in ('check-path','count-path'):
+            verify(c,a.command=='count-path',a.output if a.command=='count-path' else None)
         elif a.command in ('trace','export-path'):
             require(a.output,'supply -o output')
             text=emit(c) if a.command=='export-path' else json.dumps(c,indent=2)+'\n'
             with open(a.output,'x') as f:
                 f.write(text)
             print('Candidate written. Use check-path for Lean verification.')
+        if a.command not in ('check-path','count-path'):
+            print('Candidate only | chart union unverified | local boxes unverified | endpoint coverage unknown | fold-count completeness unknown')
         if c['stop'] is not None:
             p.exit(2,'Only a prefix was obtained: '+str(c['stop'])+'\n')
     except (ValueError,ArithmeticError,OSError,subprocess.CalledProcessError,ImportError,

@@ -1,0 +1,36 @@
+../WrongCount.lean:13:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../WrongCount.lean:13:72: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../WrongCount.lean:17:48: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'LeanCAP.Run.Rc7cadec91117b7c42f6d833652802acb6a70e7b0a4b23d734e95c2f579ff831c.branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCAP.Run.Rc7cadec91117b7c42f6d833652802acb6a70e7b0a4b23d734e95c2f579ff831c.isolated0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCAP.Run.Rc7cadec91117b7c42f6d833652802acb6a70e7b0a4b23d734e95c2f579ff831c.isolated1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+../WrongCount.lean:64:19: warning: This simp argument is unused:
+  basep
+
+Hint: Omit it from the simp argument list.
+  simp only [basel,̵b̵a̵s̵e̵p̵] at e
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+../WrongCount.lean:123:12: error: unsolved goals
+S : Finset ℝ := {1 / 200, 7 / 1000}
+back : ∀ t ∈ S, ![t, curve t] ∈ region model pieces ∧ deriv curve t = 0 ∧ deriv (deriv curve) t ≠ 0
+⊢ False
+'LeanCAP.Run.Rc7cadec91117b7c42f6d833652802acb6a70e7b0a4b23d734e95c2f579ff831c.graphExact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCAP.Run.Rc7cadec91117b7c42f6d833652802acb6a70e7b0a4b23d734e95c2f579ff831c.exactCount' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

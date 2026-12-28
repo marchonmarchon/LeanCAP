@@ -1,0 +1,47 @@
+charts 3 of 3 seams 2 candidate folds 1 unresolved samples []
+chart 2 near parameter 0.6666666666666666
+Generated.lean:14:72: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'LeanCAP.Run.R7590b6546730dfd885fabc8d5aa74cb0c2b875115ab23b12debc662e7a9f39e1.branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCAP.Run.R7590b6546730dfd885fabc8d5aa74cb0c2b875115ab23b12debc662e7a9f39e1.isolated0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Generated.lean:98:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Generated.lean:124:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Generated.lean:149:17: warning: This simp argument is unused:
+  Finset.mem_insert
+
+Hint: Omit it from the simp argument list.
+  simp only [̵S̵,̵F̵i̵n̵s̵e̵t̵.̵m̵e̵m̵_̵i̵n̵s̵e̵r̵t̵,̵F̵i̵n̵s̵e̵t̵.̵m̵e̵m̵_̵s̵i̵n̵g̵l̵e̵t̵o̵n̵]̵[̲S̲,̲ ̲F̲i̲n̲s̲e̲t̲.̲m̲e̲m̲_̲s̲i̲n̲g̲l̲e̲t̲o̲n̲]̲ at ht
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Generated.lean:158:8: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Generated.lean:163:8: warning: 'norm_num' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Generated.lean:158:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Generated.lean:163:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'LeanCAP.Run.R7590b6546730dfd885fabc8d5aa74cb0c2b875115ab23b12debc662e7a9f39e1.graphExact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCAP.Run.R7590b6546730dfd885fabc8d5aa74cb0c2b875115ab23b12debc662e7a9f39e1.exactCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS: 1 modules, 46 theorem entries replayed.
+PASS connected branch, 1 fold proofs, 46 generated entries audited
+PASS LeanCAP.Run.R7590b6546730dfd885fabc8d5aa74cb0c2b875115ab23b12debc662e7a9f39e1.branch and 1 local fold boxes
+chart union verified | local fold boxes 1 | endpoint coverage unknown
+exact nondegenerate critical point count on chart union 1

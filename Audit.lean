@@ -1,3 +1,5 @@
+import LeanCAP.GraphCount
+import LeanCAP.GridMaximum
 import LeanCAP.Atlas
 import LeanCAP.Engine
 import LeanCAP.B32Fold
@@ -176,3 +178,6 @@ run_cmd do
 #print axioms LeanCAP.Atlas.cachedTest
 #print axioms LeanCAP.Atlas.isolate
 #print axioms LeanCAP.Atlas.seam
+#print axioms LeanCAP.Scale.GridMaximum.maximum32
+#print axioms LeanCAP.GraphCount.critical_of_turn
+#print axioms LeanCAP.GraphCount.exhaust

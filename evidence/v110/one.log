@@ -1,0 +1,42 @@
+charts 1 of 1 seams 0 candidate folds 1 unresolved samples []
+chart 0 near parameter 0.0
+Candidate written. Use check-path for Lean verification.
+Candidate only | chart union unverified | local boxes unverified | endpoint coverage unknown | fold-count completeness unknown
+charts 1 of 1 seams 0 candidate folds 1 unresolved samples []
+chart 0 near parameter 0.0
+Generated.lean:13:76: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Generated.lean:13:76: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Generated.lean:13:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Generated.lean:17:48: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'LeanCAP.Run.R531bfb6857582d6db411bbf5ed9acd52ec3979aac82fba5fb0647fa448d75d02.branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCAP.Run.R531bfb6857582d6db411bbf5ed9acd52ec3979aac82fba5fb0647fa448d75d02.isolated0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Generated.lean:87:15: warning: This simp argument is unused:
+  Finset.mem_insert
+
+Hint: Omit it from the simp argument list.
+  simp only [̵F̵i̵n̵s̵e̵t̵.̵m̵e̵m̵_̵i̵n̵s̵e̵r̵t̵,̵F̵i̵n̵s̵e̵t̵.̵m̵e̵m̵_̵s̵i̵n̵g̵l̵e̵t̵o̵n̵]̵[̲F̲i̲n̲s̲e̲t̲.̲m̲e̲m̲_̲s̲i̲n̲g̲l̲e̲t̲o̲n̲]̲ at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'LeanCAP.Run.R531bfb6857582d6db411bbf5ed9acd52ec3979aac82fba5fb0647fa448d75d02.graphExact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCAP.Run.R531bfb6857582d6db411bbf5ed9acd52ec3979aac82fba5fb0647fa448d75d02.exactCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS: 1 modules, 34 theorem entries replayed.
+PASS connected branch, 1 fold proofs, 34 generated entries audited
+PASS LeanCAP.Run.R531bfb6857582d6db411bbf5ed9acd52ec3979aac82fba5fb0647fa448d75d02.branch and 1 local fold boxes
+chart union verified | local fold boxes 1 | endpoint coverage unknown
+exact nondegenerate critical point count on chart union 1

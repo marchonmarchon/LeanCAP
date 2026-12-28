@@ -1,0 +1,90 @@
+Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+Looking in links: /workspace/scratch/ba86fdf153f0/wheelsrc
+Processing /workspace/scratch/ba86fdf153f0/wheelsrc/mpmath-1.3.0-py3-none-any.whl (from -r requirements.lock (line 1))
+Processing /workspace/scratch/ba86fdf153f0/wheelsrc/sympy-1.14.0-py3-none-any.whl (from -r requirements.lock (line 2))
+Installing collected packages: mpmath, sympy
+
+Successfully installed mpmath-1.3.0 sympy-1.14.0
+No broken requirements found.
+PASS clean build Interval
+PASS clean build Fold
+PASS clean build Tube
+PASS clean build Crossing
+PASS clean build Banach
+PASS clean build Jet
+PASS clean build Fixed
+PASS clean build Sparse
+PASS clean build CheckSystem
+PASS clean build Box
+PASS clean build Dot
+PASS clean build Inverse
+PASS clean build Fredholm
+PASS clean build Augmented
+PASS clean build Pack
+PASS clean build Regular
+PASS clean build System
+PASS clean build CertFold
+PASS clean build Auto
+PASS clean build Engine
+PASS clean build Section
+PASS clean build Uniform
+PASS clean build Stitch
+PASS clean build Cached
+PASS clean build Atlas
+Generated.lean:14:72: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'LeanCAP.Input.M455c0c87b8880b090be3aa6484e6f26c7f0a1913c879163f0eb25da353aa0d1c.fold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS: 1 modules, 10 theorem entries replayed.
+PASS generated fold dependencies and axiom audit (10 entries)
+model 455c0c87b8880b090be3aa6484e6f26c7f0a1913c879163f0eb25da353aa0d1c pivot y augmented dimension 5
+independent arithmetic Y=4.664e-76 Q=3.877e-24 radius=8.272e-25
+PASS LeanCAP.Input.M455c0c87b8880b090be3aa6484e6f26c7f0a1913c879163f0eb25da353aa0d1c.fold
+LeanCAP 1.1.0
+charts 1 of 1 seams 0 candidate folds 2 unresolved samples []
+chart 0 near parameter 2e-09
+chart 0 near parameter -2e-09
+Candidate written. Use check-path for Lean verification.
+Candidate only | chart union unverified | local boxes unverified | endpoint coverage unknown | fold-count completeness unknown
+charts 1 of 1 seams 0 candidate folds 2 unresolved samples []
+chart 0 near parameter 2e-09
+chart 0 near parameter -2e-09
+Generated.lean:13:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Generated.lean:13:72: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Generated.lean:17:48: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'LeanCAP.Run.Rc7cadec91117b7c42f6d833652802acb6a70e7b0a4b23d734e95c2f579ff831c.branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCAP.Run.Rc7cadec91117b7c42f6d833652802acb6a70e7b0a4b23d734e95c2f579ff831c.isolated0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCAP.Run.Rc7cadec91117b7c42f6d833652802acb6a70e7b0a4b23d734e95c2f579ff831c.isolated1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Generated.lean:64:19: warning: This simp argument is unused:
+  basep
+
+Hint: Omit it from the simp argument list.
+  simp only [basel,̵b̵a̵s̵e̵p̵] at e
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'LeanCAP.Run.Rc7cadec91117b7c42f6d833652802acb6a70e7b0a4b23d734e95c2f579ff831c.graphExact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCAP.Run.Rc7cadec91117b7c42f6d833652802acb6a70e7b0a4b23d734e95c2f579ff831c.exactCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS: 1 modules, 51 theorem entries replayed.
+PASS connected branch, 2 fold proofs, 51 generated entries audited
+PASS LeanCAP.Run.Rc7cadec91117b7c42f6d833652802acb6a70e7b0a4b23d734e95c2f579ff831c.branch and 2 local fold boxes
+chart union verified | local fold boxes 2 | endpoint coverage unknown
+exact nondegenerate critical point count on chart union 2
+PASS-clean

@@ -139,4 +139,15 @@ theorem isolated1 :
       ∃ u, Tracks (graph model p6) p6.p u ∧ u (p6.phase.real.eval (base 1 z)) = base 1 z :=
   isolate (a := p6) validPath (by simp [pieces]) checked1 (by decide +kernel)
 #print axioms isolated1
+theorem separate0_1 (x y : Vec 3)
+    (hx : x ∈ closedBall (Cert.center w0) (dec w0.r))
+    (hy : y ∈ closedBall (Cert.center w1) (dec w1.r)) :
+    base 1 x ≠ base 1 y := by
+  intro eq
+  have e := congrFun eq (0 : Fin 1).castSucc
+  simp only [basel,basep] at e
+  have a := (wide_ok hx (left (0 : Fin 1))).2
+  have b := (wide_ok hy (left (0 : Fin 1))).1
+  norm_num [val,wide,w0,w1,D,left] at a b e
+  linarith
 end LeanCAP.Run.R385bf56d128bf4c64ddc0248de720e48f84fcf14c08b11fae0149211dbc69c2d

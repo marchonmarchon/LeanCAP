@@ -1,3 +1,5 @@
+import LeanCAP.GraphCount
+import LeanCAP.GridMaximum
 import LeanCAP.Atlas
 import LeanCAP.Engine
 import LeanCAP.B32Fold
@@ -29,7 +31,9 @@ run_cmd do
   let mut count := 0
   let mut batches : Std.HashSet (Nat × Name) := {}
   let batch (m : Name) : Nat :=
-    if m == `LeanCAP.Atlas then 8
+    if m == `LeanCAP.GraphCount then 10
+    else if m == `LeanCAP.GridMaximum then 9
+    else if m == `LeanCAP.Atlas then 8
     else if m == `LeanCAP.Engine then 7
     else if [`LeanCAP.Section,`LeanCAP.Uniform,`LeanCAP.Stitch,`LeanCAP.Models,`LeanCAP.BPath,
       `LeanCAP.BPass,`LeanCAP.Through].contains m then 1

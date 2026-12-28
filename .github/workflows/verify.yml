@@ -35,6 +35,8 @@ jobs:
           lake env bash test10.sh
           lake env bash test11.sh
           lake env bash test_prefix11.sh
+          bash test110.sh
+          bash test120.sh
           python3 -S rc/geometry.py
       - name: Rebuild and replay the entire library on tags or manual dispatch
         if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'

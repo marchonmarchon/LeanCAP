@@ -1,0 +1,118 @@
+PASS nine commands, three schemas, nine pinned dependencies, both exact rational enclosures
+examples11/cubic 16 0.474964 0.109204
+examples11/coupled 9 0.050751 0.109266
+rc/rational 5 0.039035 0.060546
+Replay.lean 62 modules
+ReplayPAL.lean 7 modules
+ReplayCubic.lean 3 modules
+ReplayMaximum.lean 2 modules
+ReplayCells.lean 6 modules
+ReplayReaction.lean 6 modules
+ReplayLarge.lean 2 modules
+ReplayGrid.lean 1 modules
+ReplayGraph.lean 1 modules
+ReplayEngine.lean 1 modules
+ReplayAtlas.lean 1 modules
+PASS all 92 library modules built and replay-listed exactly once
+PASS Audit.lean imports all 92 modules transitively
+PASS Counts.lean imports all 92 modules transitively
+PASS LeanCAP.lean imports all 92 modules transitively
+PASS exact comparison, empty-list independence, invalid diagnostics and unsupported counts
+PASS Cubic regenerated, partial list refused
+PASS Lift regenerated, partial list refused
+PASS Mixed regenerated, partial list refused
+PASS Quartic regenerated, partial list refused
+PASS Rational regenerated, partial list refused
+PASS unsupported systems unresolved
+LeanCAP/Adaptive.olean: OK
+LeanCAP/Atlas.olean: OK
+LeanCAP/Augmented.olean: OK
+LeanCAP/Auto.olean: OK
+LeanCAP/B32Cells.olean: OK
+LeanCAP/B32Data.olean: OK
+LeanCAP/B32Fold.olean: OK
+LeanCAP/B32Rows.olean: OK
+LeanCAP/B32Table.olean: OK
+LeanCAP/BPass.olean: OK
+LeanCAP/BPath.olean: OK
+LeanCAP/Backtrack.olean: OK
+LeanCAP/Banach.olean: OK
+LeanCAP/Bench.olean: OK
+LeanCAP/Benchmark.olean: OK
+LeanCAP/Both.olean: OK
+LeanCAP/Box.olean: OK
+LeanCAP/Bratu.olean: OK
+LeanCAP/Bratu16.olean: OK
+LeanCAP/BratuBounds.olean: OK
+LeanCAP/BratuModel.olean: OK
+LeanCAP/BratuRun.olean: OK
+LeanCAP/CPass.olean: OK
+LeanCAP/CPath.olean: OK
+LeanCAP/Cached.olean: OK
+LeanCAP/Cells.olean: OK
+LeanCAP/CertFold.olean: OK
+LeanCAP/Chain.olean: OK
+LeanCAP/CheckSystem.olean: OK
+LeanCAP/Checks.olean: OK
+LeanCAP/Columns.olean: OK
+LeanCAP/Concave.olean: OK
+LeanCAP/Consequences.olean: OK
+LeanCAP/Crossing.olean: OK
+LeanCAP/Cubic.olean: OK
+LeanCAP/Discovered.olean: OK
+LeanCAP/Dot.olean: OK
+LeanCAP/Enclosure.olean: OK
+LeanCAP/Engine.olean: OK
+LeanCAP/Example.olean: OK
+LeanCAP/Fixed.olean: OK
+LeanCAP/Fold.olean: OK
+LeanCAP/FoldData.olean: OK
+LeanCAP/Found3.olean: OK
+LeanCAP/Fredholm.olean: OK
+LeanCAP/FullFold.olean: OK
+LeanCAP/Generated.olean: OK
+LeanCAP/Geometry.olean: OK
+LeanCAP/GlobalBratu.olean: OK
+LeanCAP/Grid.olean: OK
+LeanCAP/GridCheck.olean: OK
+LeanCAP/Implicit.olean: OK
+LeanCAP/Interval.olean: OK
+LeanCAP/Inverse.olean: OK
+LeanCAP/Jet.olean: OK
+LeanCAP/JetTests.olean: OK
+LeanCAP/Located.olean: OK
+LeanCAP/Location.olean: OK
+LeanCAP/Maximum.olean: OK
+LeanCAP/Mixed.olean: OK
+LeanCAP/Models.olean: OK
+LeanCAP/Pack.olean: OK
+LeanCAP/Peak.olean: OK
+LeanCAP/Polynomial.olean: OK
+LeanCAP/RDCells.olean: OK
+LeanCAP/RDData.olean: OK
+LeanCAP/RDFold.olean: OK
+LeanCAP/RDRows.olean: OK
+LeanCAP/RDTable.olean: OK
+LeanCAP/Reaction.olean: OK
+LeanCAP/Rectangular.olean: OK
+LeanCAP/Regular.olean: OK
+LeanCAP/Rows.olean: OK
+LeanCAP/Run.olean: OK
+LeanCAP/Section.olean: OK
+LeanCAP/Shoot.olean: OK
+LeanCAP/SmallFold.olean: OK
+LeanCAP/Sparse.olean: OK
+LeanCAP/SparseTest.olean: OK
+LeanCAP/Stencil.olean: OK
+LeanCAP/Stitch.olean: OK
+LeanCAP/Strict.olean: OK
+LeanCAP/System.olean: OK
+LeanCAP/Table.olean: OK
+LeanCAP/Through.olean: OK
+LeanCAP/Track.olean: OK
+LeanCAP/Transport.olean: OK
+LeanCAP/Tube.olean: OK
+LeanCAP/Uniform.olean: OK
+LeanCAP/Witness.olean: OK
+LeanCAP/GridMaximum.olean: OK
+LeanCAP/GraphCount.olean: OK

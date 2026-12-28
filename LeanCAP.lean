@@ -1,3 +1,5 @@
+import LeanCAP.GraphCount
+import LeanCAP.GridMaximum
 import LeanCAP.Atlas
 import LeanCAP.Engine
 import LeanCAP.B32Fold

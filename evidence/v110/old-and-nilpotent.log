@@ -1,0 +1,33 @@
+charts 1 of 1 seams 0 candidate folds 0 unresolved samples []
+Generated.lean:13:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Generated.lean:13:72: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Generated.lean:17:48: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'LeanCAP.Run.R853f6fce092f2b5ec4306e5467d2bf38bd3e09e8090674f83efb8ee3d2ca68a5.branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS: 1 modules, 14 theorem entries replayed.
+PASS connected branch, 0 fold proofs, 14 generated entries audited
+PASS LeanCAP.Run.R853f6fce092f2b5ec4306e5467d2bf38bd3e09e8090674f83efb8ee3d2ca68a5.branch and 0 local fold boxes
+chart union verified | local fold boxes 0 | endpoint coverage unknown
+fold-count completeness unknown
+No folds certified. Absence has not been proved.
+Generated.lean:14:76: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Generated.lean:14:76: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'LeanCAP.Input.Mbbca2bddc1d10a6e6abb55e9356d5e65c25f93d3dd436a3212e8d1ca6608d1f1.fold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS: 1 modules, 9 theorem entries replayed.
+PASS generated fold dependencies and axiom audit (9 entries)
+model bbca2bddc1d10a6e6abb55e9356d5e65c25f93d3dd436a3212e8d1ca6608d1f1 pivot x augmented dimension 5
+independent arithmetic Y=0 Q=1.654e-24 radius=8.272e-25
+PASS LeanCAP.Input.Mbbca2bddc1d10a6e6abb55e9356d5e65c25f93d3dd436a3212e8d1ca6608d1f1.fold

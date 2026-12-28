@@ -1,0 +1,38 @@
+charts 3 of 3 seams 2 candidate folds 1 unresolved samples []
+chart 1 near parameter 2.25
+Generated.lean:13:76: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Generated.lean:13:76: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Generated.lean:13:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Generated.lean:17:48: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'LeanCAP.Run.R21ffadf1b4941fd800743b8a992c814661beb557e22b6f7357940b006c1a3be6.branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCAP.Run.R21ffadf1b4941fd800743b8a992c814661beb557e22b6f7357940b006c1a3be6.isolated0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Generated.lean:111:15: warning: This simp argument is unused:
+  Finset.mem_insert
+
+Hint: Omit it from the simp argument list.
+  simp only [̵F̵i̵n̵s̵e̵t̵.̵m̵e̵m̵_̵i̵n̵s̵e̵r̵t̵,̵F̵i̵n̵s̵e̵t̵.̵m̵e̵m̵_̵s̵i̵n̵g̵l̵e̵t̵o̵n̵]̵[̲F̲i̲n̲s̲e̲t̲.̲m̲e̲m̲_̲s̲i̲n̲g̲l̲e̲t̲o̲n̲]̲ at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'LeanCAP.Run.R21ffadf1b4941fd800743b8a992c814661beb557e22b6f7357940b006c1a3be6.graphExact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LeanCAP.Run.R21ffadf1b4941fd800743b8a992c814661beb557e22b6f7357940b006c1a3be6.exactCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PASS: 1 modules, 53 theorem entries replayed.
+PASS connected branch, 1 fold proofs, 53 generated entries audited
+PASS LeanCAP.Run.R21ffadf1b4941fd800743b8a992c814661beb557e22b6f7357940b006c1a3be6.branch and 1 local fold boxes
+chart union verified | local fold boxes 1 | endpoint coverage unknown
+exact nondegenerate critical point count on chart union 1

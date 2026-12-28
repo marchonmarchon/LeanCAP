@@ -14,6 +14,10 @@ For the scaled equations F and hyperplane w, let G(x) = (F(x), w·x). For every 
 
 Discovery samples the first and last section endpoints and the corrected centers. Opposite signs of oriented parameter tangents, or an exact sample zero, trigger the augmented Newton solve. Each accepted fold needs its own verified contraction, a normalization and an interior projected box. LeanCAP.Atlas.isolate proves membership in the connected set and equality to a local section value. Its uniqueness applies to the normalized augmented equation in that box. Orientation, sample ordering, search diagnostics and completeness of the list of folds are not certified theorems. In particular, two turns between samples can go undetected.
 
+Version 1.1 adds a polynomial root search and a separate exact counting mode. See RELEASE.md for the restrictions and examples110 for tests. A valid atlas can retrace earlier sections. Repetition warnings do not certify forward progress.
+
+Version 1.2 extends this command to polynomial graphs with enough verified turns to reach the derivative degree bound. See examples120 and RELEASE.md.
+
 ## Examples
 
 For the coupled model from v0.10, start at (−0.6, 0.4, −0.7). The two equations are x + (y²+1)/2 = 0 and exp(x) + y(1+x) + p = 0. The candidate center moves from y ≈ 0.4064 to y ≈ 0.4795 across five rotating charts. An independent rational check in test11.py eliminates x and checks the parameter derivative sign on a narrow bracket inside the new box.
