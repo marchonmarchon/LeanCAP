@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(cd "$(dirname "$0")/../.." && pwd)
+export LEAN_PATH="$root:$(cat "$root/.venv/lean-path")"
+export ELAN_TOOLCHAIN="$(cat "$root/lean-toolchain")"
+unset PYTHONPATH PYTHONHOME
+exec "$root/.venv/bin/python" "$root/leancap" "$@"

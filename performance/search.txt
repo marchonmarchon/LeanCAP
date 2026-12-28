@@ -1,0 +1,4 @@
+x86_64 3.12.16 Linux-6.18.64-x86_64-with-glibc2.41
+n=8 dim=17 search_s=0.0806 check_median_s=0.002489 witness_bytes=15852
+n=16 dim=33 search_s=0.4119 check_median_s=0.006618 witness_bytes=60538
+n=32 dim=65 search_s=9.3246 check_median_s=0.064193 witness_bytes=236123

@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+import sys
+if sys.argv[1:] == ["--version"]:
+    print("LeanCAP 1.0.0")
+    raise SystemExit(0)
+if sys.argv[1:2] and sys.argv[1] in ('trace','check-path','export-path','inspect-path'):
+    from cap11 import main
+else:
+    if len(sys.argv)==1 or sys.argv[1] in ('-h','--help'):
+        print('Continuation commands: trace, check-path, export-path, inspect-path. Use leancap trace --help.')
+    from cap10 import main
+main()

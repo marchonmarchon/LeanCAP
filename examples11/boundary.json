@@ -1,0 +1,1 @@
+{"schema":"leancap.model/1","states":["a"],"parameter":"t","equations":[["+",["exp","a"],["*",-1,"t"]]],"seed":["1.99","7.315533762309567"]}
