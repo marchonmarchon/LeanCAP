@@ -26,4 +26,4 @@ Local builds used a fresh project tree on a single Linux host with preinstalled 
 
 The matrix checks and the exact model-specific controls are independent computations. Kernel replay uses Lean's own checker in an environment that excludes the target modules. This is neither an independent type-checker implementation nor an external third-party replication. The axiom audit permits propext, Classical.choice and Quot.sound. Counts include generated auxiliary declarations, not only mathematical results.
 
-The original CI submission and its retry both ended before checkout. See verification.txt for the local run evidence and the repository Actions tab for subsequent status.
+[Hosted run 3](https://github.com/marchonmarchon/LeanCAP/actions/runs/52251798383) passed installation, fixture reproduction, regressions, full library rebuild, replay and lockfile checks at commit `cf22bf7`. This run predates the installer improvements and outbreak tutorial. For later commits, check the Actions tab for the corresponding run and whether the full suite ran.

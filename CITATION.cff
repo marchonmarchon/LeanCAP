@@ -7,3 +7,11 @@ authors:
     given-names: March
 type: software
 repository-code: "https://github.com/marchonmarchon/LeanCAP"
+abstract: >-
+  LeanCAP generates certificates for simple folds and connected solution arcs
+  in finite nonlinear systems and checks them in Lean 4.
+keywords:
+  - Lean 4
+  - validated numerics
+  - bifurcation theory
+  - pseudo-arclength continuation
