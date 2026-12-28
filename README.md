@@ -62,3 +62,7 @@ With the environment activated, run **lake env bash verify.sh** after normal ins
 ## Citation and verification
 
 Cite March Delfin, *LeanCAP*, version 1.0.0, and give the commit and model or certificate you used. See [CITATION.cff](CITATION.cff), [release notes](RELEASE.md) and [hosted checks](https://github.com/marchonmarchon/LeanCAP/actions/workflows/verify.yml).
+
+## License
+
+The original LeanCAP software is licensed under [Apache 2.0](LICENSE). This grant excludes the [manuscript](manuscript/LeanCAP.pdf). Third-party dependencies retain their own licenses. See [NOTICE](NOTICE).

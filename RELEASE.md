@@ -10,7 +10,7 @@ The release includes a rational downstream fixture, locked dependencies, Linux i
 
     SOURCE_DATE_EPOCH=1798416000 xelatex -halt-on-error LeanCAP.tex
 
-The original build used XeTeX from Debian TeX Live 2025/dev and Latin Modern. Other TeX distributions can produce different PDF bytes. Source and verification materials are supplied without a new license grant.
+The original build used XeTeX from Debian TeX Live 2025/dev and Latin Modern. Other TeX distributions can produce different PDF bytes. The original software is distributed under Apache 2.0. See LICENSE and NOTICE for scope. The manuscript and third-party dependencies are excluded from this grant.
 
 ## Reproducing the checks
 
