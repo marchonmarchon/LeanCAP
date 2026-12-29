@@ -47,7 +47,7 @@ theorem threePieces {f : ℝ → ℝ} {c : ℝ} (hc : 0 < c) (hf : Continuous f)
     apply singleCount
     · constructor
       · rintro ⟨x,hx,he⟩
-        exact he ▸ left hx.le le_rfl hx
+        exact he ▸ left hx.le (mem_Iic.mpr le_rfl) hx
       · intro h
         obtain ⟨a,ha,hp⟩ := high p
         obtain ⟨x,hx,he⟩ := intermediate_value_Icc' ha hf.continuousOn
@@ -69,7 +69,7 @@ theorem threePieces {f : ℝ → ℝ} {c : ℝ} (hc : 0 < c) (hf : Continuous f)
     · constructor
       · rintro ⟨x,hx,he⟩
         rw [← he]
-        exact right le_rfl hx.le hx
+        exact right (mem_Ici.mpr le_rfl) hx.le hx
       · intro h
         obtain ⟨a,ha,hp⟩ := low p
         obtain ⟨x,hx,he⟩ := intermediate_value_Icc' ha hf.continuousOn
@@ -108,9 +108,9 @@ variable {A b c x y : ℝ}
 def states (A b p : ℝ) : Set (ℝ × ℝ) :=
   {z | z.1 * (1 + |z.1 - z.2|) = A ∧ z.2 * (b + |z.1 - z.2|) = p}
 
-def temp (A q : ℝ) := A / (1 + |q|)
-def flow (A b q : ℝ) := (temp A q - q) * (b + |q|)
-def recover (A q : ℝ) := (temp A q, temp A q - q)
+noncomputable def temp (A q : ℝ) := A / (1 + |q|)
+noncomputable def flow (A b q : ℝ) := (temp A q - q) * (b + |q|)
+noncomputable def recover (A q : ℝ) := (temp A q, temp A q - q)
 def peakEq (b q : ℝ) := (b + 2*q)*(1+q)^2
 
 theorem difference (A q : ℝ) : (recover A q).1 - (recover A q).2 = q := by
@@ -144,7 +144,7 @@ theorem posDiff (A b : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) :
   unfold flow temp
   rw [abs_of_nonneg hx, abs_of_nonneg hy]
   field_simp
-  <;> ring
+  ring
 
 theorem negBranch (hk : 0 < A*(1-b)) (hb : 0 < b) :
     StrictAntiOn (flow A b) (Iic 0) := by
@@ -158,7 +158,7 @@ theorem negBranch (hk : 0 < A*(1-b)) (hb : 0 < b) :
     have u : 0 < 1-x := by linarith
     have v : 0 < 1-y := by linarith
     field_simp
-    <;> ring
+    ring
   have u : 0 < 1-x := by linarith
   have v : 0 < 1-y := by linarith
   have w : 0 < b-x-y := by linarith
@@ -248,7 +248,7 @@ theorem classify {lo hi : ℝ} (hA : 0 < A) (hb : 0 < b)
   refine ⟨q,⟨l,u⟩,he,fun r hr er => (peakMono hb).injOn hr h.le (er.trans he.symm),?_⟩
   have cont' : Continuous (flow A b) := by
     unfold flow temp
-    fun_prop (disch := positivity)
+    fun_prop (disch := intro x; positivity)
   have hk : 0 < A*(1-b) := by rw [← he]; unfold peakEq; positivity
   have t := threePieces h cont' (negBranch hk hb) (rising hb h he) (falling hb h he)
     (fun p => (extremes hA hb h p).1) (fun p => (extremes hA hb h p).2)
@@ -257,4 +257,31 @@ theorem classify {lo hi : ℝ} (hA : 0 < A) (hb : 0 < b)
   refine ⟨t.1,fun p => ?_⟩
   rw [countTransfer]
   exact t.2 p
+end LeanCAP.Classification
+
+namespace LeanCAP.Classification
+open Set
+
+noncomputable def height (A b l u : ℝ) := (A / (1+u) - u)*(b+l)
+
+theorem certified {A b lo hi : ℝ} (hA : 0 < A) (hb : 0 < b)
+    (hl : 0 ≤ lo) (hh : lo < hi)
+    (hlow : peakEq b lo < A*(1-b)) (hhigh : A*(1-b) < peakEq b hi)
+    (ht : hi ≤ A/(1+hi)) :
+    ∃ q ∈ Ioo lo hi, peakEq b q = A*(1-b) ∧
+      (∀ r ≥ 0, peakEq b r = A*(1-b) → r = q) ∧
+      flow A b q ∈ Icc (height A b lo hi) (height A b hi lo) ∧
+      regimes (states A b) (A*b) (flow A b q) := by
+  obtain ⟨q,hq,he,hu,hr⟩ := classify hA hb hl hh hlow hhigh
+  refine ⟨q,hq,he,hu,?_,hr⟩
+  have h := hl.trans hq.1.le
+  have l := sub_le_sub (div_le_div_of_nonneg_left hA.le
+    (by positivity : 0 < 1+q) (add_le_add (le_refl 1) hq.2.le)) hq.2.le
+  have u := sub_le_sub (div_le_div_of_nonneg_left hA.le
+    (by positivity : 0 < 1+lo) (add_le_add (le_refl 1) hq.1.le)) hq.1.le
+  unfold flow height temp
+  rw [abs_of_nonneg h]
+  exact ⟨mul_le_mul l (add_le_add (le_refl b) hq.1.le) (by positivity) ((sub_nonneg.mpr ht).trans l),
+    mul_le_mul u (add_le_add (le_refl b) hq.2.le) (by positivity) (((sub_nonneg.mpr ht).trans l).trans u)⟩
+
 end LeanCAP.Classification

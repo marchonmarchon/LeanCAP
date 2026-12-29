@@ -28,4 +28,4 @@ jobs:
       - name: Check classification
         run: |
           lake exe cache get $(sed -n 's/^import //p' LeanCAP/Classification.lean | xargs)
-          lake env bash -ec 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -o LeanCAP/Classification.olean LeanCAP/Classification.lean; lean --run ReplayClassification.lean'
+          lake env bash -ec 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -o LeanCAP/Classification.olean LeanCAP/Classification.lean; lean --run ReplayClassification.lean; python leancap classify examples130/stommel.json'
