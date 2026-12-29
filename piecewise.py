@@ -1,7 +1,7 @@
 """Fixed-level classification on compact piecewise rational graphs.
 Sturm predicts distinct counts. Lean checks separate algebraic witnesses.
 """
-from math import comb
+
 import sympy as sp
 from classify import rational
 
@@ -119,9 +119,9 @@ def solve(d):
             if not count:
                 lines += ["  apply emptyCell","  intro x l u"]
                 reduce("  ")
-                lines += ["  intro e",f"  have w : 0 < {proof} := by",
+                lines += ["  intro e",f"  have w : 0 < ({proof} : ℝ) := by",
                           "    have l' := sub_pos.mpr l","    have u' := sub_pos.mpr u",
-                          "    positivity",f"  have k : {proof} = {expr(h)} := by ring","  linarith"]
+                          "    positivity",f"  have k : ({proof} : ℝ) = {expr(h)} := by ring","  linarith"]
             else:
                 roots.append([str(a),str(b)])
                 lines += [f"  apply oneCell (a := {num(a)}) (b := {num(b)}) holds (fun x => {expr(h)}) (by norm_num) (by fun_prop) (by norm_num) (by norm_num)",

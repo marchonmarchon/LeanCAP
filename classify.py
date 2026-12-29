@@ -1,4 +1,4 @@
-"""Exact proposal and Lean verification for a fixed two-box equation family."""
+"""Exact proposals and Lean verification for global and compact counts."""
 import argparse, json, os, re, subprocess, tempfile
 from pathlib import Path
 from fractions import Fraction as Q

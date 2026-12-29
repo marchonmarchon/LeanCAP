@@ -28,11 +28,11 @@ theorem cell24 : (cell holds (0) (3/4)).encard = 0 := by
   unfold holds
   rw [if_neg (show ¬ x < (0) by linarith), eq1]
   intro e
-  have w : 0 < ((23/9)*(x-(0))^3 + (64/9)*(x-(0))^2*((3/4)-x)^1 + (32/9)*(x-(0))^1*((3/4)-x)^2) := by
+  have w : 0 < (((23/9)*(x-(0))^3 + (64/9)*(x-(0))^2*((3/4)-x)^1 + (32/9)*(x-(0))^1*((3/4)-x)^2) : ℝ) := by
     have l' := sub_pos.mpr l
     have u' := sub_pos.mpr u
     positivity
-  have k : ((23/9)*(x-(0))^3 + (64/9)*(x-(0))^2*((3/4)-x)^1 + (32/9)*(x-(0))^1*((3/4)-x)^2) = ((-1)*x^3 + (2)*x^1) := by ring
+  have k : (((23/9)*(x-(0))^3 + (64/9)*(x-(0))^2*((3/4)-x)^1 + (32/9)*(x-(0))^1*((3/4)-x)^2) : ℝ) = ((-1)*x^3 + (2)*x^1) := by ring
   linarith
 theorem cell36 : (cell holds (3/4) (9/8)).encard = 0 := by
   apply emptyCell
@@ -40,11 +40,11 @@ theorem cell36 : (cell holds (3/4) (9/8)).encard = 0 := by
   unfold holds
   rw [if_neg (show ¬ x < (0) by linarith), eq1]
   intro e
-  have w : 0 < ((47/3)*(x-(3/4))^3 + (538/9)*(x-(3/4))^2*((9/8)-x)^1 + (572/9)*(x-(3/4))^1*((9/8)-x)^2 + (184/9)*((9/8)-x)^3) := by
+  have w : 0 < (((47/3)*(x-(3/4))^3 + (538/9)*(x-(3/4))^2*((9/8)-x)^1 + (572/9)*(x-(3/4))^1*((9/8)-x)^2 + (184/9)*((9/8)-x)^3) : ℝ) := by
     have l' := sub_pos.mpr l
     have u' := sub_pos.mpr u
     positivity
-  have k : ((47/3)*(x-(3/4))^3 + (538/9)*(x-(3/4))^2*((9/8)-x)^1 + (572/9)*(x-(3/4))^1*((9/8)-x)^2 + (184/9)*((9/8)-x)^3) = ((-1)*x^3 + (2)*x^1) := by ring
+  have k : (((47/3)*(x-(3/4))^3 + (538/9)*(x-(3/4))^2*((9/8)-x)^1 + (572/9)*(x-(3/4))^1*((9/8)-x)^2 + (184/9)*((9/8)-x)^3) : ℝ) = ((-1)*x^3 + (2)*x^1) := by ring
   linarith
 theorem cell48 : (cell holds (9/8) (3/2)).encard = 1 := by
   apply oneCell (a := (9/8)) (b := (3/2)) holds (fun x => ((1)*x^3 + (-2)*x^1)) (by norm_num) (by fun_prop) (by norm_num) (by norm_num)
@@ -73,11 +73,11 @@ theorem cell69 : (cell holds (3/2) (3)).encard = 0 := by
   unfold holds
   rw [if_neg (show ¬ x < (0) by linarith), eq1]
   intro e
-  have w : 0 < ((56/9)*(x-(3/2))^3 + (68/9)*(x-(3/2))^2*((3)-x)^1 + (22/9)*(x-(3/2))^1*((3)-x)^2 + (1/9)*((3)-x)^3) := by
+  have w : 0 < (((56/9)*(x-(3/2))^3 + (68/9)*(x-(3/2))^2*((3)-x)^1 + (22/9)*(x-(3/2))^1*((3)-x)^2 + (1/9)*((3)-x)^3) : ℝ) := by
     have l' := sub_pos.mpr l
     have u' := sub_pos.mpr u
     positivity
-  have k : ((56/9)*(x-(3/2))^3 + (68/9)*(x-(3/2))^2*((3)-x)^1 + (22/9)*(x-(3/2))^1*((3)-x)^2 + (1/9)*((3)-x)^3) = ((1)*x^3 + (-2)*x^1) := by ring
+  have k : (((56/9)*(x-(3/2))^3 + (68/9)*(x-(3/2))^2*((3)-x)^1 + (22/9)*(x-(3/2))^1*((3)-x)^2 + (1/9)*((3)-x)^3) : ℝ) = ((1)*x^3 + (-2)*x^1) := by ring
   linarith
 theorem cell81 : (cell holds (0) (3)).encard = 1 := by
   classical
