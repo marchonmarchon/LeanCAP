@@ -100,3 +100,161 @@ theorem threePieces {f : ℝ → ℝ} {c : ℝ} (hc : 0 < c) (hf : Continuous f)
   · norm_num [h,order,order.le]
   · norm_num [h.not_ge,h.asymm,order.trans h]
 end LeanCAP.Classification
+
+namespace LeanCAP.Classification
+open Set
+variable {A b c x y : ℝ}
+
+def states (A b p : ℝ) : Set (ℝ × ℝ) :=
+  {z | z.1 * (1 + |z.1 - z.2|) = A ∧ z.2 * (b + |z.1 - z.2|) = p}
+
+def temp (A q : ℝ) := A / (1 + |q|)
+def flow (A b q : ℝ) := (temp A q - q) * (b + |q|)
+def recover (A q : ℝ) := (temp A q, temp A q - q)
+def peakEq (b q : ℝ) := (b + 2*q)*(1+q)^2
+
+theorem difference (A q : ℝ) : (recover A q).1 - (recover A q).2 = q := by
+  simp [recover]
+
+theorem reduction (A b p : ℝ) :
+    states A b p = recover A '' {q | flow A b q = p} := by
+  ext z
+  constructor
+  · rintro ⟨h,k⟩
+    have he : z.1 = temp A (z.1-z.2) := (eq_div_iff (by positivity : 1+|z.1-z.2| ≠ 0)).mpr h
+    refine ⟨z.1-z.2, ?_, ?_⟩
+    · change flow _ _ _ = _
+      simpa [flow, ← he] using k
+    · simp [recover, ← he]
+  · rintro ⟨q,h,rfl⟩
+    change _ * (1 + |(recover A q).1 - (recover A q).2|) = A ∧
+      _ * (b + |(recover A q).1 - (recover A q).2|) = p
+    rw [difference]
+    exact ⟨div_mul_cancel₀ A (by positivity : 1+|q| ≠ 0),h⟩
+
+theorem countTransfer (A b p : ℝ) :
+    (states A b p).encard = {q | flow A b q = p}.encard := by
+  have inj : Function.Injective (recover A) :=
+    Function.LeftInverse.injective (g := fun z : ℝ × ℝ => z.1-z.2) (difference A)
+  rw [reduction, inj.encard_image]
+
+theorem posDiff (A b : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) :
+    (flow A b y - flow A b x)*((1+x)*(1+y)) =
+    (y-x)*(A*(1-b)-(b+x+y)*(1+x)*(1+y)) := by
+  unfold flow temp
+  rw [abs_of_nonneg hx, abs_of_nonneg hy]
+  field_simp
+  <;> ring
+
+theorem negBranch (hk : 0 < A*(1-b)) (hb : 0 < b) :
+    StrictAntiOn (flow A b) (Iic 0) := by
+  intro x hx y hy h
+  change x ≤ 0 at hx
+  change y ≤ 0 at hy
+  have diff : (flow A b x-flow A b y)*((1-x)*(1-y)) =
+      (y-x)*(A*(1-b)+(b-x-y)*(1-x)*(1-y)) := by
+    unfold flow temp
+    simp only [abs_of_nonpos hx, abs_of_nonpos hy, ← sub_eq_add_neg]
+    have u : 0 < 1-x := by linarith
+    have v : 0 < 1-y := by linarith
+    field_simp
+    <;> ring
+  have u : 0 < 1-x := by linarith
+  have v : 0 < 1-y := by linarith
+  have w : 0 < b-x-y := by linarith
+  apply sub_pos.mp
+  apply pos_of_mul_pos_left _ (mul_pos u v).le
+  rw [diff]
+  exact mul_pos (sub_pos.mpr h) (add_pos hk (mul_pos (mul_pos w u) v))
+
+theorem bounds (hb : 0 < b) (hx : 0 ≤ x) (h : x < y) :
+    peakEq b x < (b+x+y)*(1+x)*(1+y) ∧
+    (b+x+y)*(1+x)*(1+y) < peakEq b y := by
+  have hy := hx.trans h.le
+  unfold peakEq
+  rw [sq,sq,← mul_assoc,← mul_assoc (b+2*y)]
+  constructor
+  · exact mul_lt_mul_of_lt_of_le_of_nonneg_of_pos
+      (mul_lt_mul_of_pos_right (by linarith) (by positivity)) (by linarith)
+      (by positivity) (by positivity)
+  · apply mul_lt_mul_of_pos_right _ (by positivity)
+    exact lt_of_lt_of_le (mul_lt_mul_of_pos_right (by linarith : b+x+y < b+2*y) (by positivity))
+      (mul_le_mul_of_nonneg_left (by linarith) (by positivity))
+
+theorem peakMono (hb : 0 < b) : StrictMonoOn (peakEq b) (Ici 0) := by
+  intro x hx y _ h
+  exact (bounds hb hx h).1.trans (bounds hb hx h).2
+
+theorem rising (hb : 0 < b) (hc : 0 < c) (he : peakEq b c = A*(1-b)) :
+    StrictMonoOn (flow A b) (Icc 0 c) := by
+  intro x hx y hy h
+  have u : 0 ≤ x := hx.1
+  have v : 0 ≤ y := hy.1
+  have w := (bounds hb u h).2.trans_le ((peakMono hb).monotoneOn v hc.le hy.2)
+  rw [he] at w
+  apply sub_pos.mp
+  apply pos_of_mul_pos_left _ (show 0 ≤ (1+x)*(1+y) by positivity)
+  rw [posDiff A b u v]
+  exact mul_pos (sub_pos.mpr h) (sub_pos.mpr w)
+
+theorem falling (hb : 0 < b) (hc : 0 < c) (he : peakEq b c = A*(1-b)) :
+    StrictAntiOn (flow A b) (Ici c) := by
+  intro x hx y _ h
+  have u : 0 ≤ x := hc.le.trans hx
+  have v := u.trans h.le
+  have w := lt_of_le_of_lt ((peakMono hb).monotoneOn hc.le u hx) (bounds hb u h).1
+  rw [he] at w
+  apply sub_pos.mp
+  apply pos_of_mul_pos_left _ (show 0 ≤ (1+x)*(1+y) by positivity)
+  rw [← neg_sub, neg_mul, posDiff A b u v, ← mul_neg, neg_sub]
+  exact mul_pos (sub_pos.mpr h) (sub_pos.mpr w)
+
+theorem extremes (hA : 0 < A) (hb : 0 < b) (hc : 0 < c) (p : ℝ) :
+    (∃ a, a ≤ 0 ∧ p ≤ flow A b a) ∧ (∃ a, c ≤ a ∧ flow A b a ≤ p) := by
+  have hp := abs_nonneg p
+  constructor
+  · let a := -(1+|p|)
+    have ha : a ≤ 0 := by unfold a; linarith
+    refine ⟨a,ha,?_⟩
+    have ht : 0 ≤ temp A a := by unfold temp; positivity
+    have h1 : |p| ≤ temp A a - a := by unfold a at *; linarith
+    have h2 : 1 ≤ b+|a| := by rw [abs_of_nonpos ha]; unfold a; linarith
+    exact (le_abs_self p).trans ((show |p| ≤ |p| * 1 by simp).trans
+      (mul_le_mul h1 h2 zero_le_one (hp.trans h1)))
+  · let a := c+A+1+|p|
+    have ha : c ≤ a := by unfold a; linarith
+    refine ⟨a,ha,?_⟩
+    have ht : temp A a ≤ A := div_le_self hA.le (by linarith [abs_nonneg a])
+    have h1 : |p| ≤ a - temp A a := by unfold a at *; linarith
+    have h2 : 1 ≤ b+|a| := by rw [abs_of_nonneg (hc.le.trans ha)]; unfold a; linarith
+    have h := (neg_le_abs p).trans ((show |p| ≤ |p| * 1 by simp).trans
+      (mul_le_mul h1 h2 zero_le_one (hp.trans h1)))
+    unfold flow
+    rw [← neg_sub, neg_mul]
+    linarith
+
+theorem classify {lo hi : ℝ} (hA : 0 < A) (hb : 0 < b)
+    (hl : 0 ≤ lo) (hh : lo < hi)
+    (hlow : peakEq b lo < A*(1-b)) (hhigh : A*(1-b) < peakEq b hi) :
+    ∃ q ∈ Ioo lo hi, peakEq b q = A*(1-b) ∧
+      (∀ r ≥ 0, peakEq b r = A*(1-b) → r = q) ∧
+      regimes (states A b) (A*b) (flow A b q) := by
+  have cont : Continuous (peakEq b) := by unfold peakEq; fun_prop
+  obtain ⟨q,hq,he⟩ := intermediate_value_Icc hh.le cont.continuousOn
+    (show A*(1-b) ∈ Icc (peakEq b lo) (peakEq b hi) from ⟨hlow.le,hhigh.le⟩)
+  have l : lo < q := lt_of_le_of_ne hq.1 (fun e => hlow.ne ((congrArg _ e).trans he))
+  have u : q < hi := lt_of_le_of_ne hq.2 (fun e => hhigh.ne (he.symm.trans (congrArg _ e)))
+  have h := hl.trans_lt l
+  refine ⟨q,⟨l,u⟩,he,fun r hr er => (peakMono hb).injOn hr h.le (er.trans he.symm),?_⟩
+  have cont' : Continuous (flow A b) := by
+    unfold flow temp
+    fun_prop (disch := positivity)
+  have hk : 0 < A*(1-b) := by rw [← he]; unfold peakEq; positivity
+  have t := threePieces h cont' (negBranch hk hb) (rising hb h he) (falling hb h he)
+    (fun p => (extremes hA hb h p).1) (fun p => (extremes hA hb h p).2)
+  have zero : flow A b 0 = A*b := by simp [flow,temp]
+  rw [zero] at t
+  refine ⟨t.1,fun p => ?_⟩
+  rw [countTransfer]
+  exact t.2 p
+end LeanCAP.Classification
