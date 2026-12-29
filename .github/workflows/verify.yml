@@ -25,5 +25,6 @@ jobs:
           test: "false"
           lint: "false"
           use-mathlib-cache: "false"
-      - name: Check printed lake equations and replay both fold proofs
-        run: bash install.sh && bash study/run.sh
+      - run: lake exe cache get
+      - name: Check exact fits
+        run: lake env lean study/Refits.lean
