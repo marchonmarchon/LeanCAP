@@ -41,3 +41,5 @@ The center, inverse and radius use the common denominator 2^256. Discovery curre
 Lean computes its own derivative expressions and interval bounds using its verified fixed-point arithmetic. It checks the inequalities by kernel reduction. The verify command then reads the newly compiled module, imports its dependencies at trust level zero with the target absent and replays the declarations. AuditGenerated.lean checks all generated theorem entries and requires the fold proof to use the translation, numeric check and general fold theory. Dependencies are restricted to propext, Classical.choice and Quot.sound. This uses Lean's kernel again, not a second proof assistant.
 
 For single folds use verify with --model. For atlases use check-path or count-path with --model. Export creates source and inspect checks the Python inequalities. A single fold proof establishes neither completeness nor traversal. Treat large inputs as resource intensive and review equations before spending time on kernel checks.
+
+For the additional classification inputs leancap.stommel/1 and leancap.pieces/1 see [GLOBAL.md](GLOBAL.md). These inputs belong to classify only.

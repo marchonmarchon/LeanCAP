@@ -1,4 +1,12 @@
-# LeanCAP 1.2.1
+# LeanCAP 1.3.0
+
+Dedicated to Mosche and Mitzie.
+
+This release adds a global equilibrium count theorem for the two-box Stommel family and fixed-level counts on compact piecewise rational graphs. Start with [GLOBAL.md](GLOBAL.md). The library now includes LeanCAP.Classification. Existing fold and atlas interfaces keep their 1.2.1 behavior. Historical numerical measurements and the methods paper refer to earlier versions.
+
+## Earlier releases
+
+## LeanCAP 1.2.1
 
 Dedicated to Mosche and Mitzie.
 

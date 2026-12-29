@@ -42,3 +42,5 @@ bash test11.sh
 bash test_prefix11.sh
 bash test110.sh
 bash test120.sh
+python3 test130.py --lean
+python3 test130_random.py

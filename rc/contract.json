@@ -1,6 +1,8 @@
 {
   "version": "1.3.0",
   "schemas": {
+    "leancap.stommel/1": ["schema","A","b"],
+    "leancap.pieces/1": ["schema","cuts","pieces","level"],
     "leancap.model/1": ["schema", "states", "parameter", "equations", "seed"],
     "leancap.fold/1": ["schema", "model", "sha256", "pivot", "center", "inverse", "radius"],
     "leancap.atlas/1": ["schema", "model", "sha256", "charts", "seams", "folds", "requested", "stop", "unresolved"]

@@ -41,3 +41,7 @@ With --json the three verification commands write a single leancap.verification/
 * exact_count is null without a count proof. Zero is a proved count only with count_scope chart_union and fold_completeness exact_on_chart_union. An exact count may exceed local_folds. The theorem field names the fold or branch entry point.
 * requested_charts and verified_charts describe the request. repeated_charts detects identical chart objects only. Endpoint coverage stays unknown and traversal_complete stays null even for a completed chart request.
 * inspect uses state[i](name), tangent[i](name) and parameter(name) in certificate order. Displayed decimal approximations carry no proof status.
+
+## Added in 1.3.0
+
+`leancap classify INPUT [--emit NEW.lean] [--preview]` accepts the two exact schemas described in [GLOBAL.md](GLOBAL.md). Default success means the generated theorem was checked and replayed. Preview returns status unverified. A nonzero exit supplies no positive result. Counts for the Stommel family use all real states. Piecewise counts cover only the declared closed interval at the requested level. Existing verification and continuation commands are unchanged.
