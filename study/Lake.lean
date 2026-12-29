@@ -31,10 +31,13 @@ lemma low (a r : ℝ) (A : a ∈ Icc 1.98575 2.09475) (R : r ∈ Icc 3.7 3.9) :
   have hd := ((((h.fun_pow 8).const_add 1).fun_pow 2).const_mul a).sub
     ((h.fun_pow 7).const_mul (8*r))
   unfold G
+  change deriv ((fun y : ℝ => a * (1 + y ^ 8) ^ 2) - fun y => 8 * r * y ^ 7) x < 0
   rw [hd.deriv]
   have b : a*(1+x^8)*x ≤ 2.09475*(1+0.8^8)*0.8 := by gcongr
   have n : 16*a*(1+x^8)*x-56*r < 0 := by linarith
-  convert mul_neg_of_pos_of_neg (pow_pos xp 6) n using 1 <;> norm_num <;> ring
+  have k := mul_neg_of_pos_of_neg (pow_pos xp 6) n
+  norm_num
+  linarith only [k]
 
 lemma rise : StrictMonoOn V (Icc 0 0.8) := by
   apply strictMonoOn_of_deriv_pos (convex_Icc _ _) (by unfold V; fun_prop)
@@ -43,6 +46,7 @@ lemma rise : StrictMonoOn V (Icc 0 0.8) := by
   obtain ⟨zp,zu⟩ := hz
   have h := hasDerivAt_id' z
   unfold V
+  change 0 < deriv ((fun y : ℝ => 7 * y) - fun x => x ^ 9) z
   rw [((h.const_mul 7).sub (h.fun_pow 9)).deriv]
   have k : z^8 ≤ (0.8:ℝ)^8 := by gcongr
   norm_num
@@ -140,5 +144,22 @@ theorem uniform {a r j : ℝ}
   exact ⟨rfl,mul_left_cancel₀ hj.ne' (by linarith only [ht,huv] : j*u=j*t)⟩
 
 #print axioms uniform
+
+theorem physical {s K c j : ℝ} (S : s ∈ Icc 0.845 0.855) (H : K ∈ Icc 2.35 2.45)
+    (C : c ∈ Icc 0.0185 0.0195) (J : j ∈ Icc 0.001145 0.001155) :
+    ∃ z t : ℝ, 0 < z ∧ 2529.54976 < t ∧ t < 3027.99225 ∧ Turn (s*K) (200*c) j z t ∧
+      ∀ y u : ℝ, 0 ≤ y → 0 ≤ u → Turn (s*K) (200*c) j y u → y=z ∧ u=t := by
+  apply uniform _ _ J
+  · obtain ⟨sl,su⟩ := S
+    obtain ⟨kl,ku⟩ := H
+    have sp : 0 < s := by linarith
+    have kp : 0 < K := by linarith
+    constructor
+    · linarith only [mul_le_mul sl kl (by norm_num) sp.le]
+    · linarith only [mul_le_mul su ku kp.le (by norm_num)]
+  · obtain ⟨cl,cu⟩ := C
+    constructor <;> linarith
+
+#print axioms physical
 end
 end Lake
