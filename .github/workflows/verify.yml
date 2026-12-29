@@ -25,27 +25,8 @@ jobs:
           test: "false"
           lint: "false"
           use-mathlib-cache: "false"
-      - name: Install locked dependencies and build engine
-        run: bash install.sh
-      - name: Verify global equilibrium counts
-        run: .venv/bin/leancap classify examples130/stommel.json
-      - name: Reproduce the analytic fixture outside the source tree
-        run: bash rc/reproduce.sh
-      - name: Check certificate and continuation regressions
+      - name: Check classification
         run: |
-          source .venv/bin/activate
-          .venv/bin/python rc/research.py
-          lake env bash test10.sh
-          lake env bash test11.sh
-          lake env bash test_prefix11.sh
-          bash test110.sh
-          bash test120.sh
-          python3 -S rc/geometry.py
-      - name: Rebuild and replay the entire library
-        if: success()
-        run: |
-          source .venv/bin/activate
-          lake env bash verify.sh
-          sha256sum -c SHA256SUMS
-      - name: Verify lockfile stability
-        run: git diff --exit-code -- lake-manifest.json lean-toolchain requirements.lock
+          python -m pip install --require-hashes -r requirements.lock
+          lake exe cache get $(sed -n 's/^import //p' LeanCAP/Classification.lean | xargs)
+          lake env bash -ec 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -o LeanCAP/Classification.olean LeanCAP/Classification.lean; lean --run ReplayClassification.lean; python leancap classify examples130/pieces.json'

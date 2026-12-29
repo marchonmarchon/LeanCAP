@@ -17,6 +17,9 @@ def rational(s):
 
 def proposal(data):
     d = json.loads(data, object_pairs_hook=strict)
+    if type(d) is dict and d.get("schema") == "leancap.pieces/1":
+        from piecewise import solve
+        return solve(d)
     if type(d) is not dict or set(d) != {"schema","A","b"} or d["schema"] != "leancap.stommel/1":
         raise ValueError("expected leancap.stommel/1 with A and b only")
     A, b = rational(d["A"]), rational(d["b"])
