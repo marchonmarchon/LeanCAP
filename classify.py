@@ -66,11 +66,14 @@ end GlobalCheck
 def verify(src):
     env = os.environ.copy()
     with tempfile.TemporaryDirectory() as tmp:
-        env["LEAN_PATH"] = os.pathsep.join([tmp,str(ROOT),env.get("LEAN_PATH","")])
+        paths = [os.path.abspath(p) for p in env.get("LEAN_PATH","").split(os.pathsep) if p]
+        env["LEAN_PATH"] = os.pathsep.join([tmp,str(ROOT),*paths])
+        env["ELAN_TOOLCHAIN"] = (ROOT/"lean-toolchain").read_text().strip()
         path = Path(tmp)
         (path/"GlobalCheck.lean").write_text(src)
         for args in (["-o","GlobalCheck.olean","GlobalCheck.lean"],
-                     ["--run",str(ROOT/"ReplayGlobal.lean")]):
+                     ["--run",str(ROOT/"ReplayGlobal.lean")],
+                     [str(ROOT/"AuditGlobal.lean")]):
             p = subprocess.run(["lean","-j1",*args],cwd=path,env=env,text=True,
                                stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
             if p.returncode:
@@ -79,8 +82,10 @@ def verify(src):
                 m = re.search(r"'GlobalCheck.result' depends on axioms: \[([^]]*)\]",p.stdout)
                 if not m or set(map(str.strip,m[1].split(","))) != {"propext","Classical.choice","Quot.sound"}:
                     raise ValueError("axiom audit failed " + p.stdout)
-            elif not re.search(r"PASS: 1 modules, [1-9][0-9]* theorem entries replayed",p.stdout):
+            elif args[0] == "--run" and not re.search(r"PASS: 1 modules, [1-9][0-9]* theorem entries replayed",p.stdout):
                 raise ValueError("empty replay")
+            elif len(args)==1 and "PASS generated classification dependencies and axiom audit" not in p.stdout:
+                raise ValueError("missing dependency audit")
 
 def main():
     ap = argparse.ArgumentParser(prog="leancap classify")
