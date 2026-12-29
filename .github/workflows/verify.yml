@@ -26,5 +26,7 @@ jobs:
           lint: "false"
           use-mathlib-cache: "false"
       - run: lake exe cache get
+      - name: Check lake global uniqueness
+        run: lake env lean study/Lake.lean
       - name: Check exact fits
         run: lake env lean study/Refits.lean
