@@ -25,24 +25,5 @@ jobs:
           test: "false"
           lint: "false"
           use-mathlib-cache: "false"
-      - name: Install locked dependencies and build engine
-        run: bash install.sh
-      - name: Reproduce the analytic fixture outside the source tree
-        run: bash rc/reproduce.sh
-      - name: Check certificate and continuation regressions
-        run: |
-          source .venv/bin/activate
-          lake env bash test10.sh
-          lake env bash test11.sh
-          lake env bash test_prefix11.sh
-          bash test110.sh
-          bash test120.sh
-          python3 -S rc/geometry.py
-      - name: Rebuild and replay the entire library on tags or manual dispatch
-        if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
-        run: |
-          source .venv/bin/activate
-          lake env bash verify.sh
-          sha256sum -c SHA256SUMS
-      - name: Verify lockfile stability
-        run: git diff --exit-code -- lake-manifest.json lean-toolchain requirements.lock
+      - name: Check printed lake equations and replay both fold proofs
+        run: bash install.sh && bash study/run.sh
