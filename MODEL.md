@@ -1,4 +1,4 @@
-# Model and certificate format for LeanCAP 1.2.1
+# Model and certificate format for LeanCAP 1.3.0
 
 Use examples10/coupled.json as the template. Every field is required and additional or duplicate fields are rejected.
 

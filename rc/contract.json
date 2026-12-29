@@ -1,11 +1,11 @@
 {
-  "version": "1.2.1",
+  "version": "1.3.0",
   "schemas": {
     "leancap.model/1": ["schema", "states", "parameter", "equations", "seed"],
     "leancap.fold/1": ["schema", "model", "sha256", "pivot", "center", "inverse", "radius"],
     "leancap.atlas/1": ["schema", "model", "sha256", "charts", "seams", "folds", "requested", "stop", "unresolved"]
   },
-  "commands": ["discover","inspect","export","verify","trace","inspect-path","export-path","check-path","count-path"],
+  "commands": ["discover","inspect","export","verify","trace","inspect-path","export-path","check-path","count-path","classify"],
   "imports": ["LeanCAP.Engine","LeanCAP.Atlas"],
   "public": ["LeanCAP.Cert.Model","LeanCAP.Cert.Data","LeanCAP.Cert.augment","LeanCAP.Engine.fold","LeanCAP.Atlas.Chart","LeanCAP.Atlas.Valid","LeanCAP.Atlas.region","LeanCAP.Atlas.traces","LeanCAP.Atlas.seam","LeanCAP.Atlas.step","LeanCAP.Atlas.isolate"],
   "scale_bits": 256,

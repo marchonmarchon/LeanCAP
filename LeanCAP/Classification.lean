@@ -285,3 +285,113 @@ theorem certified {A b lo hi : ℝ} (hA : 0 < A) (hb : 0 < b)
     mul_le_mul u (add_le_add (le_refl b) hq.2.le) (by positivity) (((sub_nonneg.mpr ht).trans l).trans u)⟩
 
 end LeanCAP.Classification
+
+namespace LeanCAP.Classification
+open Set
+variable {a b m : ℝ} {P : ℝ → Prop}
+
+def cell (P : ℝ → Prop) (a b : ℝ) := {x | a < x ∧ x < b ∧ P x}
+
+theorem splitCell (P : ℝ → Prop) (ha : a < m) (hb : m < b) :
+    (cell P a b).encard = (cell P a m).encard +
+      {x | x = m ∧ P x}.encard + (cell P m b).encard := by
+  have e : cell P a b = cell P a m ∪ {x | x = m ∧ P x} ∪ cell P m b := by
+    ext x
+    constructor
+    · rintro ⟨l,h,p⟩
+      rcases lt_trichotomy x m with u|u|u
+      · exact Or.inl (Or.inl ⟨l,u,p⟩)
+      · exact Or.inl (Or.inr ⟨u,p⟩)
+      exact Or.inr ⟨u,h,p⟩
+    · rintro ((⟨l,h,p⟩|⟨rfl,p⟩)|⟨l,h,p⟩)
+      · exact ⟨l,h.trans hb,p⟩
+      · exact ⟨ha,hb,p⟩
+      exact ⟨ha.trans l,h,p⟩
+  have h : Disjoint (cell P a m) {x | x = m ∧ P x} :=
+    disjoint_left.mpr fun _ u v => u.2.1.ne v.1
+  have k : Disjoint (cell P a m ∪ {x | x = m ∧ P x}) (cell P m b) := by
+    apply disjoint_left.mpr
+    rintro x (l|l) r
+    · exact l.2.1.asymm r.1
+    exact r.1.ne l.1.symm
+  rw [e, encard_union_eq k, encard_union_eq h]
+
+theorem atPoint (P : ℝ → Prop) (m : ℝ) [Decidable (P m)] :
+    {x | x = m ∧ P x}.encard = if P m then 1 else 0 := by
+  apply singleCount
+  · constructor
+    · rintro ⟨x,rfl,h⟩
+      exact h
+    exact fun h => ⟨_,rfl,h⟩
+  exact fun _ h _ k => h.1.trans k.1.symm
+
+theorem emptyCell (P : ℝ → Prop) (h : ∀ x, a < x → x < b → P x → False) :
+    (cell P a b).encard = 0 :=
+  encard_eq_zero.mpr (not_nonempty_iff_eq_empty.mp (fun ⟨x,l,u,p⟩ => h x l u p))
+
+theorem oneCell (P : ℝ → Prop) (f : ℝ → ℝ)
+    (hab : a < b) (hf : Continuous f) (ha : f a < 0) (hb : 0 < f b)
+    (he : ∀ x, a < x → x < b → (P x ↔ f x = 0))
+    (inc : ∀ x y, a < x → x < y → y < b → 0 < f y - f x) :
+    (cell P a b).encard = 1 := by
+  obtain ⟨x,hx,h⟩ := intermediate_value_Icc hab.le hf.continuousOn
+    (show (0:ℝ) ∈ Icc (f a) (f b) from ⟨ha.le,hb.le⟩)
+  have l := lt_of_le_of_ne hx.1 (fun e => ha.ne ((congrArg f e).trans h))
+  have u := lt_of_le_of_ne hx.2 (fun e => hb.ne (h.symm.trans (congrArg f e)))
+  apply encard_eq_one.mpr
+  refine ⟨x,?_⟩
+  ext y
+  rw [mem_singleton_iff]
+  constructor
+  · rintro ⟨i,j,k⟩
+    have hy := (he y i j).mp k
+    rcases lt_trichotomy y x with t|t|t
+    · linarith [inc y x i t u]
+    · exact t
+    linarith [inc x y l t j]
+  · rintro rfl
+    exact ⟨l,u,(he _ l u).mpr h⟩
+
+end LeanCAP.Classification
+namespace LeanCAP.Classification
+open Set
+theorem closedCount (P : ℝ → Prop) {a b : ℝ} (h : a < b) :
+    {x | a ≤ x ∧ x ≤ b ∧ P x}.encard =
+    {x | x = a ∧ P x}.encard + (cell P a b).encard + {x | x = b ∧ P x}.encard := by
+  have e : {x | a ≤ x ∧ x ≤ b ∧ P x} =
+      {x | x = a ∧ P x} ∪ cell P a b ∪ {x | x = b ∧ P x} := by
+    ext x
+    constructor
+    · rintro ⟨l,u,p⟩
+      rcases l.eq_or_lt with rfl|s
+      · exact Or.inl (Or.inl ⟨rfl,p⟩)
+      rcases u.eq_or_lt with rfl|t
+      · exact Or.inr ⟨rfl,p⟩
+      exact Or.inl (Or.inr ⟨s,t,p⟩)
+    · rintro ((⟨rfl,p⟩|⟨l,u,p⟩)|⟨rfl,p⟩)
+      · exact ⟨le_rfl,h.le,p⟩
+      · exact ⟨l.le,u.le,p⟩
+      exact ⟨h.le,le_rfl,p⟩
+  have d : Disjoint {x | x = a ∧ P x} (cell P a b) :=
+    disjoint_left.mpr fun _ u v => v.1.ne u.1.symm
+  have k : Disjoint ({x | x = a ∧ P x} ∪ cell P a b) {x | x = b ∧ P x} := by
+    apply disjoint_left.mpr
+    rintro x (l|l) r
+    · exact h.ne (l.1.symm.trans r.1)
+    exact l.2.1.ne r.1
+  rw [e, encard_union_eq k, encard_union_eq d]
+
+theorem reduceRational {n d p g v k s t : ℝ} {m : ℕ}
+    (factor : n-p*d = g*v) (powers : (g*d)^m = (n-p*d)*k)
+    (bez : g*s+d*t = 1) :
+    (d ≠ 0 ∧ n/d = p) ↔ g = 0 := by
+  constructor
+  · rintro ⟨hd,he⟩
+    rw [(div_eq_iff hd).mp he, sub_self, zero_mul] at powers
+    exact (mul_eq_zero.mp (eq_zero_of_pow_eq_zero powers)).resolve_right hd
+  · intro h
+    rw [h,zero_mul,zero_add] at bez
+    have hd : d ≠ 0 := fun e => by rw [e,zero_mul] at bez; exact zero_ne_one bez
+    rw [h,zero_mul] at factor
+    exact ⟨hd,(div_eq_iff hd).mpr (sub_eq_zero.mp factor)⟩
+end LeanCAP.Classification

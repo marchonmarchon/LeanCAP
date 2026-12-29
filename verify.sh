@@ -4,7 +4,7 @@ cd "$(dirname "$0")"
 export LEAN_PATH="$PWD:${LEAN_PATH:-}"
 lean -s 65536 --version
 python3 coverage.py
-for m in Fold Tube Crossing Example Chain Banach Cubic Inverse Fredholm Adaptive Implicit Polynomial Backtrack Generated Box FoldData Mixed Rectangular Geometry Enclosure Track Benchmark Interval Jet Bratu JetTests Run Discovered Found3 BratuRun BratuBounds GlobalBratu Fixed Stencil Checks Shoot Transport Concave Peak Bratu16 Sparse SparseTest Regular CheckSystem Dot System Augmented Consequences Pack CertFold Auto Engine SmallFold Grid BratuModel Witness Location Cached Table Cells Rows GridCheck FullFold Section Uniform Stitch Atlas Models CPath CPass Both BPath BPass Through Maximum Strict Bench Columns Located B32Data B32Table B32Cells B32Rows B32Fold Reaction RDData RDTable RDCells RDRows RDFold GridMaximum GraphCount; do
+for m in Fold Tube Crossing Example Chain Banach Cubic Inverse Fredholm Adaptive Implicit Polynomial Backtrack Generated Box FoldData Mixed Rectangular Geometry Enclosure Track Benchmark Interval Jet Bratu JetTests Run Discovered Found3 BratuRun BratuBounds GlobalBratu Fixed Stencil Checks Shoot Transport Concave Peak Bratu16 Sparse SparseTest Regular CheckSystem Dot System Augmented Consequences Pack CertFold Auto Engine SmallFold Grid BratuModel Witness Location Cached Table Cells Rows GridCheck FullFold Section Uniform Stitch Atlas Models CPath CPass Both BPath BPass Through Maximum Strict Bench Columns Located B32Data B32Table B32Cells B32Rows B32Fold Reaction RDData RDTable RDCells RDRows RDFold GridMaximum GraphCount Classification; do
   lean -j1 -s 65536 -o LeanCAP/$m.olean LeanCAP/$m.lean
 done
 lean -s 65536 LeanCAP.lean
@@ -20,6 +20,7 @@ lean -j1 -s 65536 --run ReplayReaction.lean
 lean -j1 -s 65536 --run ReplayLarge.lean
 lean -j1 -s 65536 --run ReplayGrid.lean
 lean -j1 -s 65536 --run ReplayGraph.lean
+lean -j1 -s 65536 --run ReplayClassification.lean
 lean -j1 -s 65536 --run ReplayEngine.lean
 lean -j1 -s 65536 --run ReplayAtlas.lean
 bash test_import.sh

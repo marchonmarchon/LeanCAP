@@ -38,4 +38,4 @@ for c in [read('rational.fold.json'),a['folds'][0]['certificate']]:
     assert c['radius']==2**176
     for v,x in zip(c['center'],exact,strict=True):
         assert abs(v-den*x)<c['radius']
-print('PASS nine commands, three schemas, nine pinned dependencies, both exact rational enclosures')
+print('PASS CLI commands, legacy fixtures, nine pinned dependencies, both exact rational enclosures')
