@@ -4,16 +4,87 @@
 
 Given a finite system F(x,p) = 0 and an approximate point, LeanCAP can isolate a simple fold or certify a connected union of solution arcs. Python proposes certificates. Lean checks the mathematics of each accepted certificate. See [the v1.0 methods manuscript](manuscript/LeanCAP.pdf) and [the public contract](API.md).
 
-## Install and reproduce
+## Quick start
 
-Use Linux x86-64 or Ubuntu under WSL. Start in the Linux home directory. You need Bash, Git, GNU coreutils, Python 3.12 with venv and pip, and [elan](https://github.com/leanprover/elan#installation). The installer downloads dependencies and the Mathlib cache.
+Use an **x86-64 Linux** machine. The commands below assume Ubuntu 24.04, Bash and internet access. The first build downloads Lean, Python packages and Mathlib, then builds the LeanCAP engine. You can leave your system Python unchanged.
 
-    unzip LeanCAP-v1.2.0.zip
-    cd LeanCAP
+### Windows with WSL
 
-If you already have the source, start in its root instead. If your default Python differs, install Python 3.12 alongside it using [uv](https://docs.astral.sh/uv/getting-started/installation/) and run `uv python install 3.12`. The installer checks python3, python3.12 and then uv. Leave the system Python unchanged.
+If you already have Ubuntu in WSL, open its terminal and continue below. Otherwise, run this once in **PowerShell as Administrator**, restart if prompted, then open Ubuntu and finish creating your Linux account.
 
-If Lean is missing, install elan from the link above and open a new terminal. From the project root run
+```powershell
+wsl --install -d Ubuntu-24.04
+```
+
+Run all remaining commands in **Ubuntu**, including the download. This avoids copying a ZIP from Windows Downloads or building under `/mnt/c`.
+
+### Install and verify on Ubuntu or WSL
+
+Paste this block into Bash. It uses the [v1.2.0 release asset](https://github.com/marchonmarchon/LeanCAP/releases/download/v1.2.0/LeanCAP-v1.2.0.zip) and checks its published SHA-256. GitHub's automatic “Source code” archives have different hashes. The block stops if the destination already exists. It leaves earlier installations alone.
+
+```bash
+(
+  set -euo pipefail
+  cd "$HOME"
+  mkdir LeanCAP-1.2.0
+  cd LeanCAP-1.2.0
+  sudo apt-get update
+  sudo apt-get install -y ca-certificates curl git unzip zstd python3.12 python3.12-venv
+  export PATH="$HOME/.elan/bin:$HOME/.local/bin:$PATH"
+  if ! command -v elan >/dev/null; then
+    curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+    sh elan-init.sh -y --default-toolchain none
+  fi
+  curl -fL https://github.com/marchonmarchon/LeanCAP/releases/download/v1.2.0/LeanCAP-v1.2.0.zip -o LeanCAP-v1.2.0.zip
+  echo 'c4c6dedca7daeea429864527325679eb96dff85f541b5dcb7373e2982812bfa1  LeanCAP-v1.2.0.zip' | sha256sum -c -
+  unzip -q LeanCAP-v1.2.0.zip
+  cd LeanCAP
+  sha256sum -c SHA256SUMS
+  elan toolchain install "$(cat lean-toolchain)"
+  lean --version
+  bash install.sh
+  source .venv/bin/activate
+  leancap --version
+  bash examples/outbreak/run.sh preview
+  bash examples/outbreak/run.sh verify
+)
+```
+
+Expect Lean **4.28.0** and **LeanCAP 1.2.0**. The [population model](examples/outbreak/README.md) has two starting guesses. Preview should print approximately
+
+```text
+Candidate x = 1.137805201614, r = 0.559525012446
+Candidate x = 4.781283795978, r = 0.383970731627
+```
+
+Preview only finds candidates. The verification run generates fresh certificates and checks them in Lean. Look for **both** `up verified` and `down verified`. These are local results. They do not establish that the model has exactly two folds.
+
+### Use LeanCAP again
+
+The setup block runs in a subshell. After it finishes, or whenever you open a new Ubuntu terminal, run
+
+```bash
+export PATH="$HOME/.elan/bin:$HOME/.local/bin:$PATH"
+cd "$HOME/LeanCAP-1.2.0/LeanCAP" &&
+  source .venv/bin/activate &&
+  leancap --version
+```
+
+Keep this directory in place. Reinstall after moving it.
+
+### Troubleshooting
+
+| Symptom | What to do |
+| --- | --- |
+| Directory already exists | For an existing installation, use the commands above. For an interrupted installation, resume at the failed step inside the existing directory. |
+| ZIP missing or checksum failed | Check that you downloaded `LeanCAP-v1.2.0.zip` from the release link above. Stop on a mismatch and download a fresh copy before continuing. |
+| Python 3.12 unavailable | On other Ubuntu versions, install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run `uv python install 3.12`. The installer checks `python3`, then `python3.12`, then uv. |
+| Lean or Lake missing | Check [elan](https://github.com/leanprover/elan#installation) and the PATH command above. From the project root, rerun `elan toolchain install "$(cat lean-toolchain)"` and check `lean --version`. |
+| No activation script or `leancap` command | Check the first error from `bash install.sh`. Once installation succeeds, activate the environment from the project root. |
+
+## Install from an existing checkout and reproduce
+
+If you already cloned the repository, skip the ZIP download. From the project root with the prerequisites above installed, run
 
     elan toolchain install "$(cat lean-toolchain)"
     lean --version
@@ -50,14 +121,6 @@ The two coupled equations have two irrational critical coordinates. Read [the wo
     leancap count-path two.json --model examples110/hidden.json -o Two.lean
 
 Expect two certified local boxes and an exact critical point count of two. This additional proof is available for [supported polynomial graphs](RELEASE.md). The ordinary check-path command makes no completeness claim. See [worked examples](examples110/README.md) for a harvesting model and an exclusion proof.
-
-## First experiment
-
-Find two folds of a [population model](examples/outbreak/README.md). The preview gives candidates. The verification step checks each proof in Lean.
-
-    source .venv/bin/activate
-    bash examples/outbreak/run.sh preview
-    bash examples/outbreak/run.sh verify
 
 ## Try a continuation
 
