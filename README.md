@@ -1,4 +1,4 @@
-# LeanCAP 1.2.0
+# LeanCAP 1.2.1
 
 *Dedicated to Mosche and Mitzie.*
 
@@ -8,7 +8,7 @@ Given a finite system F(x,p) = 0 and an approximate point, LeanCAP can isolate a
 
 Use Linux x86-64 or Ubuntu under WSL. Start in the Linux home directory. You need Bash, Git, GNU coreutils, Python 3.12 with venv and pip, and [elan](https://github.com/leanprover/elan#installation). The installer downloads dependencies and the Mathlib cache.
 
-    unzip LeanCAP-v1.2.0.zip
+    unzip LeanCAP-v1.2.1.zip
     cd LeanCAP
 
 If you already have the source, start in its root instead. If your default Python differs, install Python 3.12 alongside it using [uv](https://docs.astral.sh/uv/getting-started/installation/) and run `uv python install 3.12`. The installer checks python3, python3.12 and then uv. Leave the system Python unchanged.
@@ -25,7 +25,7 @@ Expect Lean 4.28.0. Then run
     source .venv/bin/activate &&
     leancap --version
 
-Expect LeanCAP 1.2.0. In a new shell, run `source .venv/bin/activate` from the project root. To check reproducibility run
+Expect LeanCAP 1.2.1. In a new shell, run `source .venv/bin/activate` from the project root. To check reproducibility run
 
     bash rc/reproduce.sh
 
@@ -36,6 +36,16 @@ For a preinstalled Lean 4.28.0 and cached Mathlib v4.28.0, set LEAN_PATH to abso
     PIP_NO_INDEX=1 PIP_FIND_LINKS="$WHEELS" bash install.sh --cached
 
 The cached route avoids direct GitHub dependency downloads. See RELEASE.md for test results and limitations.
+
+## Verification changes in 1.2.1
+
+All three verification commands now require --model. Keep a separate copy of your original input. Add --json to obtain machine-readable verification results. See [the output contract](API.md).
+
+    leancap verify rc/rational.fold.json --model rc/rational.json --json
+    leancap check-path examples110/hidden.path.json --model examples110/hidden.json --json
+    leancap count-path examples110/hidden.path.json --model examples110/hidden.json --json
+
+The last two commands use the same chart with zero attached boxes. Only the last proves a count of two on that chart.
 
 ## Irrational and coupled folds
 
@@ -75,7 +85,7 @@ With the environment activated, run **lake env bash verify.sh** after normal ins
 
 ## Citation and verification
 
-Cite March Delfin, *LeanCAP*, version 1.2.0, and give the commit and model or certificate you used. See [CITATION.cff](CITATION.cff), [release notes](RELEASE.md) and [hosted checks](https://github.com/marchonmarchon/LeanCAP/actions/workflows/verify.yml).
+Cite March Delfin, *LeanCAP*, version 1.2.1, and give the commit and model or certificate you used. See [CITATION.cff](CITATION.cff), [release notes](RELEASE.md) and [hosted checks](https://github.com/marchonmarchon/LeanCAP/actions/workflows/verify.yml).
 
 ## License
 

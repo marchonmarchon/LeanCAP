@@ -1,6 +1,12 @@
-# LeanCAP 1.2.0
+# LeanCAP 1.2.1
 
 Dedicated to Mosche and Mitzie.
+
+Breaking CLI change. Append --model MODEL to verify, check-path and count-path. Existing certificates remain valid. Inspection labels distinguish state and tangent coordinates even when a variable is named v_x. Optional --json separates local witnesses, branch verification and scoped counts. See API.md. The Lean library is unchanged.
+
+Run python rc/research.py in the release root after installation for negative tests and the naming regression. For positive replay examples see README.md. Earlier release evidence below belongs to 1.2.0.
+
+## Inherited from 1.2.0
 
 ## Exact counting beyond rational roots
 

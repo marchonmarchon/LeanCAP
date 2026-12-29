@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.2.1",
   "schemas": {
     "leancap.model/1": ["schema", "states", "parameter", "equations", "seed"],
     "leancap.fold/1": ["schema", "model", "sha256", "pivot", "center", "inverse", "radius"],

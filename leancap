@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import sys
 if sys.argv[1:] == ["--version"]:
-    print("LeanCAP 1.2.0")
+    print("LeanCAP 1.2.1")
     raise SystemExit(0)
 if sys.argv[1:2] and sys.argv[1] in ('trace','check-path','export-path','count-path','inspect-path'):
     from cap11 import main

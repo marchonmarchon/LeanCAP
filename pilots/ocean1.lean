@@ -1,0 +1,41 @@
+import LeanCAP.Engine
+-- Coordinates: x, y, p. Pivot: y.
+namespace LeanCAP.Input.M2e4c22daf8a7574bcf9c7645d532d80a2bd638880ac55ef88bf45b5213efbd7c
+open LeanCAP LeanCAP.Sparse LeanCAP.Sparse.Code LeanCAP.Cert Metric Function
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+def model : Model 2 := ![(plus (const (-3)) (times (var 1) (plus (const (1)) (var 0)))), (plus (times (const (10)) (times (const (-1)) (var 2))) (times (plus (const (3)) (times (const (10)) (var 0))) (plus (var 1) (times (const (-1)) (var 0)))))]
+noncomputable def original (x : Vec 3) : Vec 2 :=
+  ![(((-3 : ℝ) / 1)+((x 1)*(((1 : ℝ) / 1)+(x 0)))), ((((-1 : ℝ) / 1)*(x 2))+((((3 : ℝ) / 10)+(x 0))*((x 1)+(((-1 : ℝ) / 1)*(x 0)))))]
+def scale : Fin 2 → ℕ := ![1, 10]
+
+theorem translation (x : Vec 3) (i : Fin 2) :
+    (model i).real.eval x = (scale i : ℝ) * original x i := by
+  fin_cases i <;> norm_num [model, original, scale, real, Formula.eval] <;> ring
+
+theorem sameZeros (x : Vec 3) (i : Fin 2) :
+    (model i).real.eval x = 0 ↔ original x i = 0 := by
+  have hp : (scale i : ℝ) ≠ 0 := by fin_cases i <;> norm_num [scale]
+  rw [translation, mul_eq_zero, or_iff_right hp]
+
+def witness : Data 5 where
+  c := ![45383312745548374181922281359634695633937704134627488076249081817520106180821, 249563043088325360296624909222574393865575409079525872858482605393873241849345, -74782052255449586756162664880325083605692642886020633266273192613157961698305, 115792089237316195423570985008687907853269984665640564039457584007913129639936, 141279701688520505327426387249353287467793320677698975087696373506251544677684]
+  B := ![![11760047617258646914939834201446336865915391363059855031455512453445488039103, 0, -25054143824446795083103150702454548764076698864251827596446040881479300245247, 5040020407396562963545643229191287228249453441311366442052362480048066302473, 0], ![64978492566932476774836194815711185623487947406816108359095041438729290093414, 0, 38793688725940096030682711812631379687042198733976485990566141456163942942287, -7803937912503989996016617825062976713587366694153935397313925868240767367015, 0], ![14014513127451123335757045874532260767147926211678039521284247508058015110791, 0, 76974342864194062822748840277112434055689205327759899741020411447754268765759, -4676930410442316678413075322389757329178409178712359243202921441283416623705, -74782052255449586756162664880325083605692642886020633266273192613157961698305], ![0, 0, 0, 0, 115792089237316195423570985008687907853269984665640564039457584007913129639936], ![57560712516706944687691839523420549284635722547084527039144976082676039875089, -11579208923731619542357098500868790785326998466564056403945758400791312963994, 0, 0, 0]]
+  r := 95780971304118053647396689196894323976171195136475136
+
+theorem checked : check (augment model 1) witness = true := by decide +kernel
+
+theorem fold :
+    ∃! z : Vec 5, z ∈ closedBall (center witness) (dec witness.r) ∧
+      sys (augment model 1) z = 0 ∧
+      (∀ i, dec (witness.c i - witness.r) ≤ z i ∧ z i ≤ dec (witness.c i + witness.r)) ∧
+      Bijective (fderiv ℝ (sys (augment model 1)) z) ∧
+      TurnAt (border model 1) (par 2) (base 2 z) (vel 2 z) ∧ original (base 2 z) = 0 := by
+  obtain ⟨z,⟨hz,e,b,r,t⟩,u⟩ := Engine.fold (f := model) (k := 1) checked
+  refine ⟨z,⟨hz,e,b,r,t,?_⟩,fun y h => u y ⟨h.1,h.2.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2.1⟩⟩
+  funext i
+  apply (sameZeros _ i).mp
+  rw [← (matches_auto model 1).primal z i,e]
+  rfl
+#print axioms fold
+end LeanCAP.Input.M2e4c22daf8a7574bcf9c7645d532d80a2bd638880ac55ef88bf45b5213efbd7c

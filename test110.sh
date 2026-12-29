@@ -24,7 +24,7 @@ grep -F 'No folds certified. Absence has not been proved.' "$d/old"
 "$cli" count-path examples110/hidden.path.json --model examples110/hidden.json | tee "$d/count-old"
 grep -Fx "exact nondegenerate critical point count on chart union 2" "$d/count-old"
 "$cli" verify examples110/nilpotent.fold.json --model examples110/nilpotent.json
-if "$cli" count-path examples11/coupled.path.json >"$d/unsupported" 2>&1; then exit 1; fi
+if "$cli" count-path examples11/coupled.path.json --model examples11/coupled.json >"$d/unsupported" 2>&1; then exit 1; fi
 grep -F 'count unresolved' "$d/unsupported"
 sed 's/S.card = 2/S.card = 1/' examples110/Count.lean > "$d/WrongCount.lean"
 if lean -j1 -s 65536 "$d/WrongCount.lean" > "$d/wrong.log" 2>&1; then exit 1; fi
