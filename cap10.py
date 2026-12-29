@@ -304,33 +304,48 @@ def main():
     for action in ('discover','verify','export','inspect'):
         p = sub.add_parser(action)
         p.add_argument('input',type=Path)
+        if action=='verify':
+            p.add_argument('--json',action='store_true',help='machine-readable verification report')
         if action!='discover':
             p.add_argument('--model',type=Path,help='require an independently supplied model')
         if action in ('discover','export'):
             p.add_argument('-o','--output',type=Path,required=True)
     a = ap.parse_args()
     try:
-        c = load(a.input)
-        if a.action=='discover':
-            c = discover(c)
-        else:
-            if a.model:
-                require(digest(load(a.model))==digest(c['model']), 'different input model')
-        Y,Q = validate(c)
-        names = c['model']['states']
-        print('model',c['sha256'],'pivot',names[c['pivot']],'augmented dimension',len(c['center']))
-        print('independent arithmetic Y=%.4g Q=%.4g radius=%.4g'%(Y/D,Q/D,c['radius']/D))
-        if a.action=='verify':
-            replay(c)
-            print('PASS LeanCAP.Input.M'+c['sha256']+'.fold')
-        elif a.action in ('discover','export'):
-            data = json.dumps(c,indent=2)+'\n' if a.action=='discover' else render(c)
-            with a.output.open('x') as f:
-                f.write(data)
-            print('Wrote',a.output,'(candidate only, use verify)')
-        else:
-            for name,x in zip(names+['v_'+s for s in names]+[c['model']['parameter']],c['center']):
-                print(name, f'[{x-c["radius"]}, {x+c["radius"]}] / 2^256', 'near %.14g'%(x/D))
+        from results121 import report
+        with report(getattr(a,'json',False),a.action) as result:
+            if a.action=='verify':
+                require(bool(a.model),'--model is required for verification')
+            elif getattr(a,'json',False):
+                raise ValueError('--json requires a verification command')
+            c = load(a.input)
+            if a.action=='discover':
+                c = discover(c)
+            else:
+                if a.model:
+                    require(digest(load(a.model))==digest(c['model']), 'different input model')
+            Y,Q = validate(c)
+            if a.action=='verify':
+                result.update(model_bound=True,model_sha256=c['sha256'],certificate_sha256=digest(c))
+            names = c['model']['states']
+            print('model',c['sha256'],'pivot',names[c['pivot']],'augmented dimension',len(c['center']))
+            print('independent arithmetic Y=%.4g Q=%.4g radius=%.4g'%(Y/D,Q/D,c['radius']/D))
+            if a.action=='verify':
+                replay(c)
+                result.update(verified=True,local_folds=1,theorem="LeanCAP.Input.M"+c["sha256"]+".fold")
+                print('PASS LeanCAP.Input.M'+c['sha256']+'.fold')
+            elif a.action in ('discover','export'):
+                data = json.dumps(c,indent=2)+'\n' if a.action=='discover' else render(c)
+                with a.output.open('x') as f:
+                    f.write(data)
+                print('Wrote',a.output,'(candidate only, use verify)')
+            else:
+                print('Candidate only | use verify for Lean certification')
+                labels = ([f'state[{i}]({s})' for i,s in enumerate(names)]
+                          + [f'tangent[{i}]({s})' for i,s in enumerate(names)]
+                          + [f"parameter({c['model']['parameter']})"])
+                for name,x in zip(labels,c['center'],strict=True):
+                    print(name, f'[{x-c["radius"]}, {x+c["radius"]}] / 2^256', 'near %.14g'%(x/D))
     except (ValueError,ArithmeticError,OSError,subprocess.CalledProcessError,ImportError,
             RecursionError,TypeError,KeyError) as exc:
         ap.exit(1,f'UNVERIFIED: {exc}. No conclusion about existence.\n')

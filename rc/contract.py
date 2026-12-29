@@ -22,6 +22,7 @@ def read(s):
     d=json.loads((p/s).read_text())
     assert set(d)==set(cfg['schemas'][d['schema']])
     return d
+for ex in (root/"examples130").glob("*.json"): read(ex)
 m=read('rational.json')
 assert m['equations']==[["+", "x","y"],["+",["+",["*","x","x"],["*","y",["+","x","y"]]],["+","p","-2/3"]]]
 assert m['states']==['x','y'] and m['parameter']=='p'
@@ -38,4 +39,4 @@ for c in [read('rational.fold.json'),a['folds'][0]['certificate']]:
     assert c['radius']==2**176
     for v,x in zip(c['center'],exact,strict=True):
         assert abs(v-den*x)<c['radius']
-print('PASS nine commands, three schemas, nine pinned dependencies, both exact rational enclosures')
+print('PASS CLI commands, legacy fixtures, nine pinned dependencies, both exact rational enclosures')

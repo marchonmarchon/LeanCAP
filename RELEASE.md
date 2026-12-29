@@ -1,6 +1,20 @@
-# LeanCAP 1.2.0
+# LeanCAP 1.3.0
 
 Dedicated to Mosche and Mitzie.
+
+This release adds a global equilibrium count theorem for the two-box Stommel family and fixed-level counts on compact piecewise rational graphs. Start with [GLOBAL.md](GLOBAL.md). The library now includes LeanCAP.Classification. Existing fold and atlas interfaces keep their 1.2.1 behavior. Historical numerical measurements and the methods paper refer to earlier versions.
+
+## Earlier releases
+
+## LeanCAP 1.2.1
+
+Dedicated to Mosche and Mitzie.
+
+Breaking CLI change. Append --model MODEL to verify, check-path and count-path. Existing certificates remain valid. Inspection labels distinguish state and tangent coordinates even when a variable is named v_x. Optional --json separates local witnesses, branch verification and scoped counts. See API.md. The Lean library is unchanged.
+
+Run python rc/research.py in the release root after installation for negative tests and the naming regression. For positive replay examples see README.md. Earlier release evidence below belongs to 1.2.0.
+
+## Inherited from 1.2.0
 
 ## Exact counting beyond rational roots
 

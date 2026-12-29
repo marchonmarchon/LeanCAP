@@ -375,6 +375,7 @@ def verify(c,exact=False,output=None):
             print('fold-count completeness unknown')
             if not c['folds']:
                 print('No folds certified. Absence has not been proved.')
+        return total if exact else None
 
 
 def main():
@@ -383,34 +384,50 @@ def main():
     p.add_argument('input')
     p.add_argument('-o','--output')
     p.add_argument('--model')
+    p.add_argument('--json',action='store_true',help='report for check-path or count-path')
     p.add_argument('--charts',type=int,default=5)
     p.add_argument("--retries",type=int,default=19,help="maximum step halvings before returning a prefix")
     p.add_argument('--step',default='0.02')
     p.add_argument('--direction',type=int,choices=[-1,1],default=1)
     a=p.parse_args()
     try:
-        c=load(a.input)
-        if a.command=='trace':
-            c=trace(c,a.charts,a.step,a.direction,a.retries)
-        if a.model:
-            require(digest(load(a.model))==digest(c['model']),'model mismatch')
-        check(c)
-        print('charts',len(c['charts']),'of',c['requested'],'seams',len(c['seams']),
-              'candidate folds',len(c['folds']),'unresolved samples',c['unresolved'],flush=True)
-        for item in c['folds']:
-            print('chart',item['chart'],'near parameter',item['certificate']['center'][-1]/D,flush=True)
-        if len({digest(t) for t in c['charts']}) < len(c['charts']):
-            print('WARNING repeated chart. Traversal progress is unproved.',file=sys.stderr)
-        if a.command in ('check-path','count-path'):
-            verify(c,a.command=='count-path',a.output if a.command=='count-path' else None)
-        elif a.command in ('trace','export-path'):
-            require(a.output,'supply -o output')
-            text=emit(c) if a.command=='export-path' else json.dumps(c,indent=2)+'\n'
-            with open(a.output,'x') as f:
-                f.write(text)
-            print('Candidate written. Use check-path for Lean verification.')
-        if a.command not in ('check-path','count-path'):
-            print('Candidate only | chart union unverified | local boxes unverified | endpoint coverage unknown | fold-count completeness unknown')
+        from results121 import report
+        with report(getattr(a,'json',False),a.command) as result:
+            if a.command in ('check-path','count-path'):
+                require(bool(a.model),'--model is required for verification')
+            elif getattr(a,'json',False):
+                raise ValueError('--json requires a verification command')
+            c=load(a.input)
+            if a.command=='trace':
+                c=trace(c,a.charts,a.step,a.direction,a.retries)
+            if a.model:
+                require(digest(load(a.model))==digest(c['model']),'model mismatch')
+            check(c)
+            if a.command in ('check-path','count-path'):
+                result.update(model_bound=True,model_sha256=c['sha256'],certificate_sha256=digest(c))
+            print('charts',len(c['charts']),'of',c['requested'],'seams',len(c['seams']),
+                  'candidate folds',len(c['folds']),'unresolved samples',c['unresolved'],flush=True)
+            for item in c['folds']:
+                print('chart',item['chart'],'near parameter',item['certificate']['center'][-1]/D,flush=True)
+            if len({digest(t) for t in c['charts']}) < len(c['charts']):
+                print('WARNING repeated chart. Traversal progress is unproved.',file=sys.stderr)
+            if a.command in ('check-path','count-path'):
+                total=verify(c,a.command=='count-path',a.output if a.command=='count-path' else None)
+                result.update(verified=True,branch_verified=True,local_folds=len(c['folds']),
+                              requested_charts=c['requested'],verified_charts=len(c['charts']),
+                              chart_request_complete=c['stop'] is None,
+                              repeated_charts=len({digest(x) for x in c['charts']}) < len(c['charts']),
+                              theorem='LeanCAP.Run.R'+digest(c)+'.branch')
+                if total is not None:
+                    result.update(exact_count=total,count_scope='chart_union',fold_completeness='exact_on_chart_union')
+            elif a.command in ('trace','export-path'):
+                require(a.output,'supply -o output')
+                text=emit(c) if a.command=='export-path' else json.dumps(c,indent=2)+'\n'
+                with open(a.output,'x') as f:
+                    f.write(text)
+                print('Candidate written. Use check-path for Lean verification.')
+            if a.command not in ('check-path','count-path'):
+                print('Candidate only | chart union unverified | local boxes unverified | endpoint coverage unknown | fold-count completeness unknown')
         if c['stop'] is not None:
             p.exit(2,'Only a prefix was obtained: '+str(c['stop'])+'\n')
     except (ValueError,ArithmeticError,OSError,subprocess.CalledProcessError,ImportError,

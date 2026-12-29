@@ -27,19 +27,33 @@ jobs:
           use-mathlib-cache: "false"
       - name: Install locked dependencies and build engine
         run: bash install.sh
+      - name: Verify global equilibrium counts
+        run: |
+          source .venv/bin/activate
+          leancap classify examples130/stommel.json --emit /tmp/Stommel.lean
+          cmp /tmp/Stommel.lean examples130/stommel.lean
+          leancap classify examples130/pieces.json --emit /tmp/Pieces.lean
+          cmp /tmp/Pieces.lean examples130/pieces.lean
+          lake env python test130.py --lean
+          python test130_random.py
+          lake env bash -ec 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean --run ReplayClassification.lean'
+          python coverage.py
+          sha256sum -c SHA256SUMS
+          python rc/package.py /tmp/LeanCAP-v1.3.0.zip
       - name: Reproduce the analytic fixture outside the source tree
         run: bash rc/reproduce.sh
       - name: Check certificate and continuation regressions
         run: |
           source .venv/bin/activate
+          .venv/bin/python rc/research.py
           lake env bash test10.sh
           lake env bash test11.sh
           lake env bash test_prefix11.sh
           bash test110.sh
           bash test120.sh
           python3 -S rc/geometry.py
-      - name: Rebuild and replay the entire library on tags or manual dispatch
-        if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
+      - name: Rebuild and replay the entire library
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
         run: |
           source .venv/bin/activate
           lake env bash verify.sh
