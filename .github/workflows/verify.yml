@@ -28,8 +28,10 @@ jobs:
       - name: Install locked dependencies and build engine
         run: bash install.sh
       - name: Replay flow proofs
+        shell: bash
         run: |
           source .venv/bin/activate
+          lake env python -c "from reconcile180 import replay; print(replay(open('studio/Shoot.lean').read()))"
           lake env python test200proof.py
           lake env python test200.py --lean
       - name: Exercise all workflows in Chrome against the installed engine
