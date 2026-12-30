@@ -168,4 +168,68 @@ theorem trap (a b k : ℝ) (hb : 0 < b) (g w X Y : ℝ → ℝ)
         -(4*b*s t*g (s t)*(s t-k)^2) by ring]
       exact neg_nonpos.mpr (by positivity)
 
+
+/-- Local scalar root test for a reduced equation. It also applies to a
+return-map displacement, provided the return map has been justified. -/
+theorem isolated {F : ℝ → ℝ} {l u : ℝ} (lu : l < u)
+    (ct : ContinuousOn F (Set.Icc l u)) (anti : StrictAntiOn F (Set.Icc l u))
+    (hl : 0 < F l) (hu : F u < 0) :
+    ∃! x : ℝ, x ∈ Set.Ioo l u ∧ F x = 0 := by
+  obtain ⟨x,hx,h⟩ := intermediate_value_Icc' lu.le ct (show (0:ℝ) ∈ Set.Icc (F u) (F l) from ⟨hu.le,hl.le⟩)
+  have hx' : x ∈ Set.Ioo l u := by
+    exact ⟨lt_of_le_of_ne hx.1 (by rintro rfl; linarith),
+      lt_of_le_of_ne hx.2 (by rintro rfl; linarith)⟩
+  exact ⟨x,⟨hx',h⟩,fun y hy => anti.injOn (Set.Ioo_subset_Icc_self hy.1) hx (hy.2.trans h.symm)⟩
+
+/-- Scalar transcritical reduction with arbitrary strictly decreasing quotient. -/
+theorem reducedExchange {H : ℝ → ℝ} {c l u : ℝ} (hc : c ∈ Set.Ioo l u)
+    (ct : ContinuousOn H (Set.Icc l u)) (anti : StrictAntiOn H (Set.Icc l u))
+    (hl : 0 < H l) (hu : H u < 0) :
+    ∃ z ∈ Set.Ioo l u, (∀ x ∈ Set.Icc l u, (x-c)*H x = 0 ↔ x=c ∨ x=z) ∧
+      (z = c ↔ H c = 0) ∧ (c < z ↔ 0 < H c) := by
+  obtain ⟨z,⟨hz,e⟩,_⟩ := isolated (hc.1.trans hc.2) ct anti hl hu
+  have hzc := Set.Ioo_subset_Icc_self hz
+  have hcc := Set.Ioo_subset_Icc_self hc
+  refine ⟨z,hz,?_,?_,?_⟩
+  · intro x hx
+    rw [mul_eq_zero,sub_eq_zero]
+    exact or_congr Iff.rfl ⟨fun h => anti.injOn hx hzc (h.trans e.symm),by rintro rfl; exact e⟩
+  · exact ⟨by rintro rfl; exact e,fun h => anti.injOn hzc hcc (e.trans h.symm)⟩
+  · constructor
+    · intro h; have t := anti hcc hzc h; linarith
+    · intro h
+      by_contra! le
+      have a := anti.antitoneOn hzc hcc le
+      linarith
+
+/-- The radial equation changes sign across the cycle. -/
+theorem crossingRadius {H : ℝ → ℝ} {u : ℝ} (hu : 0 < u)
+    (ct : ContinuousOn H (Set.Icc 0 u)) (anti : StrictAntiOn H (Set.Icc 0 u))
+    (endNeg : H u < 0) :
+    (0 < H 0 ↔ ∃! r : ℝ, r ∈ Set.Ioo 0 u ∧ H r = 0) := by
+  refine ⟨fun hp => isolated hu ct anti hp endNeg,?_⟩
+  rintro ⟨r,⟨hr,e⟩,_⟩
+  have a := anti (show (0:ℝ) ∈ Set.Icc 0 u from ⟨le_rfl,hu.le⟩)
+    (Set.Ioo_subset_Icc_self hr) hr.1
+  linarith
+
+/-- Squared amplitude reduction for an arbitrary decreasing nonlinear feedback. -/
+theorem reducedFork {H : ℝ → ℝ} {u : ℝ} (hu : 0 < u)
+    (ct : ContinuousOn H (Set.Icc 0 u)) (anti : StrictAntiOn H (Set.Icc 0 u))
+    (endNeg : H u < 0) (h : 0 < H 0) :
+    ∃ r : ℝ, 0 < r ∧ r^2 < u ∧
+      ∀ x : ℝ, x^2 ≤ u → (x*H (x^2) = 0 ↔ x=0 ∨ x=r ∨ x= -r) := by
+  obtain ⟨s,⟨hs,e⟩,_⟩ := (crossingRadius hu ct anti endNeg).mp h
+  have he := Real.sq_sqrt hs.1.le
+  refine ⟨√s,Real.sqrt_pos.2 hs.1,by rw [he]; exact hs.2,?_⟩
+  intro x hx
+  rw [mul_eq_zero]
+  refine or_congr Iff.rfl ?_
+  constructor
+  · intro z
+    have eq := anti.injOn (show x^2 ∈ Set.Icc 0 u from ⟨sq_nonneg _,hx⟩)
+      (Set.Ioo_subset_Icc_self hs) (z.trans e.symm)
+    exact eq_or_eq_neg_of_sq_eq_sq _ _ (eq.trans he.symm)
+  · rintro (rfl|rfl) <;> simp [he,e]
+
 end LeanCAP.Dynamics

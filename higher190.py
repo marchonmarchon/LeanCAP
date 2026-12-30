@@ -56,7 +56,12 @@ def count(d):
         '  rw [e,inj.encard_image]',
         '  have z : {x | scalar x=0} = ({'+', '.join(lit(a) for a in roots)+'} : Set ℝ) := by',
         '    ext x','    simp only [Set.mem_setOf_eq, factor, Set.mem_insert_iff, Set.mem_singleton_iff]',
-        '    norm_num [mul_eq_zero,sub_eq_zero] <;> tauto','  rw [z]','  norm_num [Set.encard_insert_of_notMem]',
+        '    simp only [mul_eq_zero, sub_eq_zero, pow_eq_zero_iff (by decide : (1:ℕ) ≠ 0)'+''.join(f', pow_eq_zero_iff (by decide : ({m}:ℕ) ≠ 0)' for m in set(roots.values()))+'] <;> norm_num <;> tauto','  rw [z]']
+    rr=list(roots)
+    for j,x in enumerate(rr[:-1]):
+        tail='{'+', '.join(lit(a) for a in rr[j+1:])+'}'
+        L.append('  rw [Set.encard_insert_of_notMem (show '+lit(x)+' ∉ ('+tail+' : Set ℝ) by norm_num)]')
+    L+=['  rw [Set.encard_singleton] <;> norm_num <;> rfl',
         '#print axioms result','end','end GlobalCheck','']
     return '\n'.join(L),dict(real_equilibria=len(roots),points=points)
 
@@ -103,13 +108,13 @@ def spectrum(d):
     for k,z in enumerate(dict.fromkeys(diag)):
         m=diag.count(z)
         starts=[i for i in range(n) if diag[i]==z and (i==0 or J[i-1,i]==0)]
+        component='re' if s.expand_complex(s.prod(z-w for w in diag if w!=z)).as_real_imag()[0] else 'im'
         co=' * '.join(f'(X - C {zlit(w)})' for w in diag if w!=z) or '(1 : Polynomial ℂ)'
         L += [f'theorem multiplicity{k} : A.charpoly = (X-C {zlit(z)})^{m} * ({co}) ∧',
               f'    Polynomial.eval {zlit(z)} ({co}) ≠ 0 := by',
               '  constructor','  · rw [result]; ring',
               '  · simp only [Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C, Polynomial.eval_one]',
-              '    intro h','    have r := congrArg Complex.re h','    have i := congrArg Complex.im h',
-              '    norm_num [Complex.mul_re,Complex.mul_im] at r i']
+              '    intro h',f'    have r := congrArg Complex.{component} h','    norm_num [Complex.mul_re,Complex.mul_im] at r']
         # A coordinate description of the eigenspace in the verified basis.
         forced=[i for i in range(n) if i not in starts]
         cond=' ∧ '.join(f'v {i}=0' for i in forced) or 'True'
@@ -122,12 +127,13 @@ def spectrum(d):
             L += [f'    have e{i} : v {i} = 0 := by',f'      have r := h {j}']
             if diag[i]!=z:
                 L += [f'      have nz : {zlit(diag[i])} - {zlit(z)} ≠ 0 := by',
-                      '        intro eq','        have u := congrArg Complex.re eq',
-                      '        have w := congrArg Complex.im eq','        norm_num at u w',
+                      '        intro eq','        have u := congrArg Complex.'+('re' if (diag[i]-z).as_real_imag()[0] else 'im')+' eq','        norm_num at u',
                       '      apply (mul_eq_zero.mp (show ('+zlit(diag[i])+' - '+zlit(z)+') * v '+str(i)+' = 0 from ?_)).resolve_left nz']
             simpl=', e'+str(i+1) if i+1<n and J[i,i+1] and diag[i]!=z else ''
-            L+=['      simp [J,Fin.sum_univ_succ'+simpl+'] at r ⊢ <;>',
-                '        linear_combination r']
+            if diag[i]==z:
+                L.append('      simpa [J,Fin.sum_univ_succ,add_comm] using r')
+            else:
+                L += ['      rw [sub_mul, sub_eq_zero]', '      simpa [J,Fin.sum_univ_succ'+simpl+'] using r']
         L.append('    exact '+('⟨'+','.join(f'e{i}' for i in forced)+'⟩' if len(forced)>1 else f'e{forced[0]}' if forced else 'trivial'))
         L.append('  · intro h i')
         if len(forced)>1: L.append('    obtain ⟨'+','.join(f'e{i}' for i in forced)+'⟩ := h')

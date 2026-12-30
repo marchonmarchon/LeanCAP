@@ -168,8 +168,48 @@ def search(box,base,obj,guards,depth):
     if usable and not points:
         raise ValueError('inconclusive subdivision; no witness or complete exclusion')
     best=min(points,key=lambda x:(value(obj,x),x)) if points else None
+    if best is not None:
+        goal=tuple(max(l,min(h,v)) for (l,h),v in zip(box,base))
+        start=best
+        for _ in range(20):
+            mid=tuple((a+b)/2 for a,b in zip(goal,best))
+            if all(value(g,mid)>=0 for g in guards): best=mid
+            else: goal=mid
+        points.add(start)
     lower=min((value(obj,[max(l,min(h,v)) for (l,h),v in zip(b,base)]) for b in usable),default=None)
     return leaves,tree,best,lower,interiors,next((x for x in sorted(points) if x!=best),None)
+
+
+def dual_bound(obj,guards,n,lb):
+    """Complete squares in cost minus a nonnegative multiplier times a guard."""
+    def power(i,j=None):
+        return tuple(int(i==h)+int(j==h) for h in range(n))
+    zero=(0,)*n
+    winner=None
+    for index,g in enumerate(guards):
+        if any(sum(k)>2 for k in g): continue
+        factors={Q(j,4) for j in range(1,33)}
+        factors.update(obj.get(k,0)/c for k,c in g.items() if sum(k)==2 and c>0)
+        for factor in sorted(factors):
+            if factor<=0: continue
+            work=plus(obj,g,-factor)
+            squares=[]
+            for i in range(n):
+                a=work.get(power(i,i),Q())
+                if a<=0: continue
+                line={power(i):Q(1),zero:work.get(power(i),Q())/(2*a)}
+                for j in range(i+1,n):
+                    line[power(j)]=work.get(power(i,j),Q())/(2*a)
+                for u,c in line.items():
+                    for v,e in line.items():
+                        k=tuple(x+y for x,y in zip(u,v))
+                        work[k]=work.get(k,Q())-a*c*e
+                squares.append(line)
+            b=work.get(zero,Q())
+            if all(k==zero or not v for k,v in work.items()) and b>lb:
+                lb=b
+                winner=(index,factor,squares,b)
+    return winner
 
 
 def subdivision(d):
@@ -252,6 +292,22 @@ def subdivision(d):
                 L.append(indent+'·')
                 split(child,indent+'  ')
     split(tree)
+    if best is not None:
+        dual=dual_bound(obj,guards,n,lb)
+        if dual:
+            idx,factor,squares,bound=dual
+            require(bound<=ub,'invalid dual bound')
+            L += [f'theorem sharpened {decl} (h : fits {names}) : {lit(bound)} ≤ cost {names} := by',
+                  '  unfold fits at h','  '+unpack,'  unfold cost']
+            for i,line in enumerate(squares):
+                L.append(f'  have s{i} := sq_nonneg ({expr(line)})')
+            L.append('  ring_nf at * <;> linarith only ['+', '.join([f'h{2*n+idx}']+[f's{i}' for i in range(len(squares))])+']')
+            r.update(lower=str(bound),gap=str(ub-bound),dual_multiplier=str(factor))
+            lb=bound
+        if lb==ub:
+            lemma='sharpened' if dual else 'result'
+            L.extend([f'theorem minimal {decl} (h : fits {names}) : cost {vector(best)} ≤ cost {names} := by',
+                      f'  rw [attained]; exact {lemma} {names} h'])
     L+=['#print axioms result','end','end GlobalCheck','']
     return '\n'.join(L),r
 
@@ -276,7 +332,7 @@ def square(d):
        '  constructor <;> nlinarith [sqr,pos]',
        f'theorem feasible : fits {pick} := by unfold fits; simp [sqr,pos.le]',
        'theorem complete (x : ℝ) (h : fits x) : x=r ∨ x= -r := by',
-       '  exact eq_or_eq_neg_of_sq_eq_sq (Eq.trans '+('h' if both else 'h.1')+' sqr.symm)']
+       '  exact eq_or_eq_neg_of_sq_eq_sq _ _ (Eq.trans '+('h' if both else 'h.1')+' sqr.symm)']
     if both:
         L+=['theorem multiple : fits r ∧ fits (-r) ∧ r ≠ -r := by',
             '  unfold fits; refine ⟨sqr,by rw [neg_sq,sqr],by linarith [pos]⟩']
