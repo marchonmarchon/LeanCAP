@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from reconcile180 import certificate,replay
 
-cases=[('bautin','> 1 := by','< 1 := by')]
+cases=[('ricker','f (1/2:ℝ)=(3/2:ℝ) ∧','f (1/2:ℝ)=(1/2:ℝ) ∧'),('cusp','x=(-3:ℝ) ∨','x=(-4:ℝ) ∨'),('bautin','> 1 := by','< 1 := by')]
 fail=[]
 for name,old,new in cases:
     d=json.loads(Path('examples203',name+'.json').read_text())
