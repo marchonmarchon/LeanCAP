@@ -31,6 +31,12 @@ jobs:
         run: |
           source .venv/bin/activate
           lake env python test200proof.py
+          lake env python test200.py --lean
+      - name: Exercise all workflows in Chrome against the installed engine
+        run: |
+          source .venv/bin/activate
+          python -m pip install --target=/tmp/browser-test playwright==1.56.0
+          PYTHONPATH=/tmp/browser-test lake env python test200browser.py --lean
       - name: Verify polynomial systems and periodic orbits
         run: |
           source .venv/bin/activate
@@ -88,7 +94,7 @@ jobs:
           lake env bash -ec 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean --run ReplayClassification.lean; lean --run ReplayElimination.lean'
           python coverage.py
           sha256sum -c SHA256SUMS
-          python rc/package.py /tmp/LeanCAP-v1.11.0.zip
+          python rc/package.py /tmp/LeanCAP-v2.0.0-alpha.1.zip
       - name: Reproduce the analytic fixture outside the source tree
         run: bash rc/reproduce.sh
       - name: Check certificate and continuation regressions
@@ -102,7 +108,7 @@ jobs:
           bash test120.sh
           python3 -S rc/geometry.py
       - name: Rebuild and replay the entire library
-        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
+        if: github.ref == 'refs/heads/development/v2.0' || github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
         run: |
           source .venv/bin/activate
           lake env bash verify.sh
@@ -124,30 +130,3 @@ jobs:
           python3 -c 'import json; assert json.load(open("/tmp/fresh.json")) == json.load(open("study1100/matched.json"))'
           python3 study1100/report.py /tmp/fresh.csv
           cmp /tmp/fresh.csv study1100/comparisons.csv
-
-  publish1110:
-    needs: [verify, replicate]
-    if: >-
-      github.repository == 'marchonmarchon/LeanCAP' &&
-      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
-      github.event.before == '812379fa46f3ce5847a1d95865f1364e210171ac' &&
-      github.event.head_commit.message == 'Release LeanCAP v1.11.0 with return maps and reproducibility studies'
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          persist-credentials: false
-      - name: Reconstruct the tested archive
-        run: |
-          sha256sum -c SHA256SUMS
-          python3 rc/package.py LeanCAP-v1.11.0.zip
-          sha256sum LeanCAP-v1.11.0.zip > LeanCAP-v1.11.0.zip.sha256
-          sed '/^## LeanCAP 1.10.0/,$d' RELEASE.md > notes.md
-      - name: Publish v1.11.0 at the tested commit
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
-          gh release create v1.11.0 --target "$GITHUB_SHA" --title "LeanCAP v1.11.0" --notes-file notes.md LeanCAP-v1.11.0.zip LeanCAP-v1.11.0.zip.sha256

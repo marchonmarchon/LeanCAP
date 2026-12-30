@@ -1,5 +1,5 @@
 {
-  "version": "1.11.0",
+  "version": "2.0.0-alpha.1",
   "schemas": {
     "leancap.reconcile/1": [
       "schema",
@@ -206,7 +206,11 @@
     "audit",
     "reconcile",
     "certify",
-    "investigate"
+    "investigate",
+    "studio",
+    "integrate",
+    "review",
+    "survey"
   ],
   "imports": [
     "LeanCAP.Engine",
