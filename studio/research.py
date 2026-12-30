@@ -30,7 +30,7 @@ def parse(b):
 
 def load_example(key):
     options={'structural':'180/chem-repair','cycle':'200/stuart','flip':'200/flip','circle':'200/circle','section':'200/section',
-             'strong':'200/vdp1','vdp':'200/vdp0.5','search':'200/search','gray':'170/gray-scott','chem':'170/chemotaxis',
+             'picard':'200/picard','strong':'200/vdp1','vdp':'200/vdp0.5','search':'200/search','gray':'170/gray-scott','chem':'170/chemotaxis',
              'tube':'1110/tube','grid':'1110/nearest','hopf':'1100/focus','repair':'180/gray-band',
              'coupled':'1100/quartic','amplitude':'1110/radial','orbit':'1100/invariant'}
     return parse((ROOT/('examples'+options[key]+'.json')).read_bytes())

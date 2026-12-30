@@ -145,13 +145,14 @@ function editCase(title,note,more='',buttons=''){
  bind('publish',()=>go(5))
 }
 function certPage(){
- const from=card('From the applied model',formula()+'<label for="method">Claim or computation</label><select id="method"><option value="stuart">Stuart–Landau cycle</option><option value="flow">Validated trajectory</option><option value="section">Planar return and stability</option><option value="spectrum">Equilibrium spectrum</option><option value="system">Equilibrium count</option></select>'+actions(btn('prepare','Build input')));
+ const from=card('From the applied model',formula()+'<label for="method">Claim or computation</label><select id="method"><option value="stuart">Stuart–Landau cycle</option><option value="picard">Lean solution box</option><option value="flow">Validated trajectory</option><option value="section">Planar return and stability</option><option value="spectrum">Equilibrium spectrum</option><option value="system">Equilibrium count</option></select>'+actions(btn('prepare','Build input')));
  if(data.schema==='leancap.model/2'){
    $('page').innerHTML='<div class="grid">'+from+card('Scope','<p>Check the generated input before running it. Edit the equilibrium point or section window for your system. Interval bounds use Python arithmetic. The Stuart–Landau check requires a rotating cubic in canonical coordinates.</p>')+'</div>'
  }else editCase('Active input · '+active(),'The model above is a shortcut for creating a new input. Checks use only the JSON below.',from);
  bind('prepare',async()=>{
    const field=await api('field',model),m=$('method').value;
    const d={schema:'leancap.'+m+(['system','spectrum'].includes(m)?'/1':'/2'),field};
+   if(m==='picard')Object.assign(d,{initial:model.initial,time:'1/100',radius:'1/4'});
    if(m==='flow')Object.assign(d,{initial:model.initial,time:'1',steps:40,order:9,bits:96});
    if(m==='section')Object.assign(d,{interval:['0.99','1.01'],window:['6.2','6.4'],steps:256,order:9,bits:96});
    if(m==='spectrum')d.point=model.states.map(()=> '0');

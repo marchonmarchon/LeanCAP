@@ -116,3 +116,54 @@ theorem result :
     return prefix+body+suffix,dict(scope='Stuart–Landau cycle and transverse linear response',
         squared_radius=str(a/b),period_pi=str(2/(w+k*a/b)),exponent=str(-2*a),
         angular_speed=[str(w),str(k)])
+
+
+def picard(d):
+    from nonlinear190 import poly
+    require(set(d)=={'schema','field','initial','radius','time'},'expected field, initial, radius, time')
+    n=len(d['field'])
+    require(1<=n<=8 and len(d['initial'])==n,'dimension mismatch')
+    t,r=map(q,[d['time'],d['radius']])
+    require(r>0 and t>0,'positive radius and time required')
+    c=list(map(q,d['initial']))
+    directory=Path(__file__).parent
+    code=[(directory/'Flow.lean').read_text(),(directory/'Picard.lean').read_text(),
+          'namespace GlobalCheck','open LeanCAP.Flow Set Metric','noncomputable section',
+          'set_option maxHeartbeats 3000000',
+          f'def center : Fin {n} → ℝ := !['+', '.join(map(lit,c))+']']
+    bounds=[]
+    rows=[]
+    for row in d['field']:
+        p=poly(row,n)
+        B=K=0
+        proof=f'(constantBound center {lit(r)} 0)'
+        terms=['0']
+        for powers,v in p.items():
+            b,k=abs(v),0
+            term=lit(v)
+            mul=f'(constantBound center {lit(r)} {term})'
+            for j,m in enumerate(powers):
+                for _ in range(m):
+                    x=abs(c[j])+r
+                    b,k=b*x,b+x*k
+                    term+=f' * z {j}'
+                    mul=f'({mul}.times (stateBound center {lit(r)} {j}))'
+            B+=b
+            K+=k
+            proof=f'({proof}.plus {mul})'
+            terms.append(term)
+        rows.append(' + '.join(terms))
+        bounds.append((B,K,proof))
+    L=max(b for b,k,p in bounds)
+    K=max(k for b,k,p in bounds)
+    require(t*L<=r,'reduce time until speed bound times time fits the radius')
+    code.extend([f'def F (z : Fin {n} → ℝ) : Fin {n} → ℝ := !['+', '.join(rows)+']',
+                 f'theorem result : ∃ y : ℝ → Fin {n} → ℝ, y 0 = center ∧ ∀ t ∈ Icc 0 {lit(t)},',
+                 f'    y t ∈ closedBall center {lit(r)} ∧ HasDerivWithinAt y (F (y t)) (Icc 0 {lit(t)}) t := by',
+                 f'  apply step F center {lit(r)} {lit(L)} {lit(K)} {lit(t)} (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)',
+                 '  intro i','  fin_cases i'])
+    for _,_,p in bounds:
+        code.append(f'  · exact {p}.relax (by norm_num [center]) (by norm_num [center])')
+    code.extend(['end','end GlobalCheck',''])
+    return '\n'.join(code),dict(scope='solution exists on the closed time interval inside the sup-norm ball',
+        radius=str(r),time=str(t),speed=str(L),lipschitz=str(K))

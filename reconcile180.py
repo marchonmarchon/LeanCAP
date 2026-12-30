@@ -216,6 +216,9 @@ def audit_bridge(d,xs,rows):
 
 
 def certificate(d):
+    if type(d) is dict and d.get("schema")=="leancap.picard/2":
+        from studio.proofs import picard
+        return picard(d)
     if type(d) is dict and d.get("schema") in ("leancap.map/2","leancap.stuart/2"):
         from studio.proofs import generate
         return generate(d)
