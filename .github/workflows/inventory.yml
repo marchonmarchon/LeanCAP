@@ -65,7 +65,7 @@ jobs:
                   def git(*args): return subprocess.check_output(['git','-C',td,*args])
                   git('init','-q')
                   git('fetch','--filter=blob:none','--depth=1','https://github.com/rjournal/rjournal.github.io.git',rev)
-                  paths=git('ls-tree','-r','-z','--name-only',rev,'articles').decode().split('\\0')
+                  paths=git('ls-tree','-r','-z','--name-only',rev,'articles').decode().split(chr(0))
               index=defaultdict(lambda:[[],[]])
               for path in paths:
                   if not re.fullmatch(r'articles/RJ-20\d\d-\d{3}/[^/]+\.(?:tex|R)',path):continue
@@ -101,4 +101,5 @@ jobs:
               print('TOTAL',count)
           
           screen()
+          assert len(inventory())>0
           PY
