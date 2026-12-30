@@ -74,7 +74,7 @@ theorem basin (a b : ℝ) (w X Y : ℝ → ℝ) (D : Set ℝ) (conv : Convex ℝ
     have h := (pos t ht).ne'
     have ds := ((dx t ht).pow 2).add ((dy t ht).pow 2)
     unfold defect
-    convert ((ds.const_div a h).sub_const b).mul
+    convert (((hasDerivAt_const t a).div ds h).sub_const b).mul
       (((hasDerivAt_id' t).const_mul (2*a)).exp) using 1 <;>
       simp [Dynamics.fx,Dynamics.fy] <;> field_simp <;> ring
   have hc : ContinuousOn (defect a b X Y) D :=

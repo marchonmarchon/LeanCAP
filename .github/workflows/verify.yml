@@ -30,7 +30,7 @@ jobs:
       - name: Replay flow proofs
         run: |
           source .venv/bin/activate
-          lake env python -c "from reconcile180 import replay; print(replay(open('studio/Flow.lean').read()))"
+          lake env python test200proof.py
       - name: Verify polynomial systems and periodic orbits
         run: |
           source .venv/bin/activate

@@ -1,0 +1,225 @@
+"""Outward-rounded fixed-point Taylor integration of autonomous polynomial systems.
+
+All interval endpoints are integers in units of 2^-bits. Picard inclusion
+precedes each step. A Taylor coefficient evaluated over the entire tube
+bounds the Taylor remainder, including for non-point initial data.
+"""
+from fractions import Fraction as Q
+from audit170 import require
+from nonlinear190 import q, poly
+
+
+class Taylor:
+    def __init__(self, field, bits=96, order=9):
+        require(type(bits) is int and 48 <= bits <= 256 and type(order) is int
+                and 2 <= order <= 18, 'precision or order outside limits')
+        self.S = 1 << bits
+        self.order = order
+        n = len(field)
+        require(1 <= n <= 8, 'one to eight equations')
+        self.rows = [[(self.point(c), tuple(i for i, e in enumerate(k) for _ in range(e)))
+                      for k, c in poly(row, n).items() if c] for row in field]
+
+    def point(self, v):
+        z = v*self.S
+        return z//1, -(-z//1)
+
+    def times(self, a, b):
+        x,y = a
+        u,v = b
+        p = (x*u, x*v, y*u, y*v)
+        return min(p)//self.S, -(-max(p)//self.S)
+
+    def coeff(self, initial, degree):
+        # Lazily share monomial jets across all coordinates.
+        jets = [[v] for v in initial]
+        cache = {(): [(self.S,self.S)] + [(0,0)]*degree}
+        def term(idx,k):
+            if len(idx) == 1:
+                return jets[idx[0]][k]
+            row = cache.setdefault(idx, [])
+            while len(row) <= k:
+                m = len(row)
+                l = h = 0
+                for j in range(m+1):
+                    a,b = self.times(jets[idx[0]][j], term(idx[1:],m-j))
+                    l += a
+                    h += b
+                row.append((l,h))
+            return row[k]
+        for k in range(degree):
+            for row, jet in zip(self.rows,jets):
+                l = h = 0
+                for c,idx in row:
+                    a,b = self.times(c, term(idx,k))
+                    l += a
+                    h += b
+                jet.append((l//(k+1), -(-h//(k+1))))
+        return jets
+
+    def advance(self, box, dt):
+        step = self.point(dt)
+        tube = box
+        for _ in range(12):
+            nxt = []
+            for (l,h),j in zip(box,self.coeff(tube,1)):
+                a,b = self.times((0,step[1]),j[1])
+                nxt.append((l+a,h+b))
+            if all(c<a and b<d for (c,d),(a,b) in zip(tube,nxt)):
+                break
+            tube = []
+            for (l,h),(a,b) in zip(box,nxt):
+                pad = max(4,(b-a)//8)
+                require(max(abs(a),abs(b)) < self.S*10**10,'tube too large')
+                tube.append((a-pad,b+pad))
+        else:
+            raise ValueError('Picard inclusion failed')
+        jets = self.coeff(box,self.order-1)
+        bounds = self.coeff(tube,self.order)
+        def evaluate(z):
+            out = []
+            for jet,rem in zip(jets,bounds):
+                v = rem[-1]
+                for l,h in reversed(jet):
+                    a,b = self.times(v,z)
+                    v = l+a,h+b
+                out.append(v)
+            return out
+        # Center the Euler part. Preserve cancellations between x and h*f(x).
+        center = [((a+b)//2,)*2 for a,b in box]
+        drift = self.coeff(center,1)
+        endpoint = []
+        for i,(jet,rem,row) in enumerate(zip(jets,bounds,self.rows)):
+            v = rem[-1]
+            for l,h in reversed(jet[2:]):
+                a,b = self.times(v,step)
+                v = l+a,h+b
+            a,b = self.times(v,step)
+            l,h = drift[i][1]
+            a,b = self.times((a+l,b+h),step)
+            a += center[i][0]
+            b += center[i][0]
+            for j,(l,h) in enumerate(box):
+                dl = dh = 0
+                for c,idx in row:
+                    if j not in idx:
+                        continue
+                    seq = list(idx)
+                    seq.remove(j)
+                    for m in seq:
+                        c = self.times(c,box[m])
+                    dl += idx.count(j)*c[0]
+                    dh += idx.count(j)*c[1]
+                u,v = self.times(step,(dl,dh))
+                eye = self.S if i==j else 0
+                x,y = self.times((u+eye,v+eye),(l-center[j][0],h-center[j][0]))
+                a += x
+                b += y
+            endpoint.append((a,b))
+        return endpoint, evaluate((0,step[1])), [b[1] for b in bounds]
+
+    def run(self, initial, duration, count):
+        require(type(count) is int and 1<=count<=512 and 0<duration<=100,
+                'use 1–512 steps over (0,100]')
+        require(len(initial)==len(self.rows),'initial dimension')
+        box = [self.point(x) for x in initial]
+        t, h = Q(0), duration/count
+        yield t,box,None,None
+        for _ in range(2048):
+            try:
+                new,tube,speeds = self.advance(box,min(h,duration-t))
+            except ValueError:
+                h /= 2
+                require(h>=duration/2048,'inclusion failed after subdivision')
+                continue
+            t = min(t+h,duration)
+            box = new
+            yield t,box,tube,speeds
+            if t==duration:
+                return
+        raise ValueError('step budget exceeded')
+
+    def bounds(self,box):
+        return [[str(Q(l,self.S)),str(Q(h,self.S))] for l,h in box]
+
+
+def integrate(d):
+    require(set(d)=={'schema','field','initial','time','steps','bits','order'}
+            and d['schema']=='leancap.flow/2','invalid flow input')
+    engine = Taylor(d['field'],d['bits'],d['order'])
+    path = []
+    for t,box,tube,_ in engine.run(list(map(q,d['initial'])),q(d['time']),d['steps']):
+        path.append(dict(t=str(t),box=engine.bounds(box),
+                         tube=engine.bounds(tube) if tube else None))
+    return dict(status='interval enclosure · Python arithmetic',path=path)
+
+
+def shoot(d):
+    """All initial x in the bracket must cross y=0 in the same time window.
+    Endpoint signs imply a periodic trajectory by the intermediate value theorem.
+    A negative integral of divergence gives the planar transverse multiplier < 1.
+    """
+    require(set(d)=={'schema','field','interval','window','steps','order','bits'}
+            and d['schema']=='leancap.section/2' and len(d['field'])==2,'planar section')
+    l,r = map(q,d['interval'])
+    start,end = map(q,d['window'])
+    n = d['steps']
+    require(0<l<r and 0<start<end<=100 and type(n) is int and 2<=n<=1024,
+            'positive bracket and window required')
+    f = Taylor(d['field'],d['bits'],d['order'])
+    dt = end/n
+    require((start/dt).denominator==1,'window must align with steps')
+    def divergence(box):
+        a=b=0
+        for i,row in enumerate(f.rows):
+            for c,p in row:
+                if i not in p:
+                    continue
+                indices=list(p)
+                indices.remove(i)
+                for j in indices:
+                    c=f.times(c,box[j])
+                a+=p.count(i)*c[0]
+                b+=p.count(i)*c[1]
+        return a,b
+    def passage(u,v):
+        box = [(f.point(u)[0],f.point(v)[1]),(0,0)]
+        require(f.coeff(box,1)[1][1][0]>0,'initial section not transverse')
+        hits=[]
+        acc=0
+        for i in range(n):
+            if i*dt==start:
+                require(box[1][1]<0,'window begins too late or enclosure too wide')
+            box,tube,speeds=f.advance(box,dt)
+            div=f.times(f.point(dt),divergence(tube))[1]
+            if i*dt>=start:
+                require(speeds[1][0]>0,'window lacks upward transversality')
+                if tube[1][0]<=0<=tube[1][1]:
+                    hits.append((tube[0],acc+max(0,div),i))
+            acc+=div
+        require(box[1][0]>0 and hits,'crossing not enclosed')
+        return (min(x[0] for x,_,_ in hits),max(x[1] for x,_,_ in hits)),max(
+            b for _,b,_ in hits),[str(hits[0][2]*dt),str((hits[-1][2]+1)*dt)]
+    a,_,_=passage(l,l)
+    b,_,_=passage(r,r)
+    require((a[0]>l*f.S and b[1]<r*f.S) or (a[1]<l*f.S and b[0]>r*f.S),
+            'no strict displacement sign change')
+    # Cover the entire section, never infer continuity from just the endpoints.
+    todo=[(l,r)]
+    pieces=[]
+    for _ in range(127):
+        u,v=todo.pop()
+        try:
+            image,bound,window=passage(u,v)
+        except ValueError:
+            mid=(u+v)/2
+            todo.extend([(u,mid),(mid,v)])
+            continue
+        pieces.append(dict(interval=[str(u),str(v)],window=window,
+                           image=f.bounds([image])[0],divUpper=str(Q(bound,f.S))))
+        if not todo:
+            return dict(status='interval shooting · Python arithmetic',
+                        endpoints=f.bounds([a,b]),cover=pieces,
+                        stability='attracting' if all(Q(p['divUpper'])<0 for p in pieces)
+                        else 'unresolved',period='return time, possibly a multiple')
+    raise ValueError('incomplete section cover')

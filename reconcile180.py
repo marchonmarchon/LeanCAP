@@ -216,6 +216,12 @@ def audit_bridge(d,xs,rows):
 
 
 def certificate(d):
+    if type(d) is dict and d.get("schema") in ("leancap.map/2","leancap.stuart/2"):
+        from studio.proofs import generate
+        return generate(d)
+    if type(d) is dict and d.get("schema")=="leancap.search/2":
+        from studio.proofs import discover
+        return discover(d)
     if type(d) is dict and d.get('schema')=='leancap.tube/1':
         from tube1110 import tube
         return tube(d)
