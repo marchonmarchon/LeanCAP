@@ -216,6 +216,12 @@ def audit_bridge(d,xs,rows):
 
 
 def certificate(d):
+    if type(d) is dict and d.get('schema') in ('leancap.square/1','leancap.nonlinear/1'):
+        from nonlinear190 import certificate as nonlinear
+        return nonlinear(d)
+    if type(d) is dict and d.get('schema') in ('leancap.jordan/1','leancap.triangular/1'):
+        from higher190 import count,spectrum
+        return (count if d['schema']=='leancap.triangular/1' else spectrum)(d)
     xs,base,weights,rows,matrix=constraints(d)
     result=project(xs,base,weights,rows)
     n=len(xs)

@@ -1,7 +1,7 @@
 import LeanChecker.Replay
 open Lean
 unsafe def main : IO Unit := do
-  let names := [`LeanCAP.Enclose, `LeanCAP.NormalForms, `LeanCAP.Robust]
+  let names := [`LeanCAP.Enclose, `LeanCAP.NormalForms, `LeanCAP.Robust, `LeanCAP.Dynamics]
   let mut deps : Array Import := #[]
   let mut cs : Std.HashMap Name ConstantInfo := {}
   for n in names do

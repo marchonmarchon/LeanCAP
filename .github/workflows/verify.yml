@@ -27,6 +27,10 @@ jobs:
           use-mathlib-cache: "false"
       - name: Install locked dependencies and build engine
         run: bash install.sh
+      - name: Check nonlinear and algebraic certificates
+        run: |
+          source .venv/bin/activate
+          lake env python test190.py --lean
       - name: Verify parameter reconciliation
         run: |
           source .venv/bin/activate
