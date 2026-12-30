@@ -11,9 +11,8 @@ def case(k):
 def controls():
     from fractions import Fraction as F
     from random import Random
-    from polynomial1100 import s,read
     rng=Random(110)
-    # Known inverse images on translated boxes. Both weights and coordinates vary.
+    # Known inverse images on two-dimensional boxes. Both weights and coordinates vary.
     for i in range(1000):
         a,b=rng.sample(range(1,20),2)
         w=rng.randint(1,4)
@@ -69,7 +68,13 @@ def run():
             src,r=certificate(case(k))
             print(r,flush=True)
             if 'real_equilibria' in r:
-                assert r['real_equilibria']=={'quartic':2,'empty':0,'multiple':1}[k]
+                assert r['real_equilibria']=={'coupled3':1,'quartic':2,'empty':0,'multiple':1}[k]
+            if k in ('quadratic','focus'):
+                assert r['critical']=='0' and r['crossing_rate']=='1'
+                assert (r['frequency_squared'],r['quartic_focus'])=={
+                    'focus':('2','-3/4'),'quadratic':('1','1/4')}[k]
+            if k in ('invariant','space','shear'):
+                assert r['period_pi']==('1' if k=='space' else '2')
             if '--lean' in sys.argv: print(replay(src)[-320:],flush=True)
         except Exception:
             traceback.print_exc()

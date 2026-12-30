@@ -232,4 +232,58 @@ theorem reducedFork {H : ℝ → ℝ} {u : ℝ} (hu : 0 < u)
     exact eq_or_eq_neg_of_sq_eq_sq _ _ (eq.trans he.symm)
   · rintro (rfl|rfl) <;> simp [he,e]
 
+
+/-- A circle need only be invariant after mapping into state space.
+The vector field away from this image is unrestricted. -/
+theorem mappedOrbit {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (F : E → E) (P : ℝ × ℝ → E) (D : ℝ × ℝ → (ℝ × ℝ →L[ℝ] E))
+    (a w : ℝ) (ha : 0 < a) (hw : 0 < w)
+    (sep : P (√a,0) ≠ P (-√a,0))
+    (tangent : ∀ u v : ℝ, u^2+v^2=a →
+      HasFDerivAt P (D (u,v)) (u,v) ∧
+      D (u,v) (-w*v,w*u) = F (P (u,v))) :
+    ∃ T : ℝ, 0<T ∧ T*w=2*π ∧ ∃ X : ℝ → E,
+      X 0 ≠ X (T/2) ∧ Function.Periodic X T ∧
+      ∀ t, HasDerivAt X (F (X t)) t := by
+  let T := 2*π/w
+  let U := fun t => √a*cos (t*w)
+  let V := fun t => √a*sin (t*w)
+  have ht : T*w=2*π := div_mul_cancel₀ _ hw.ne'
+  refine ⟨T,by unfold T; positivity,ht,fun t => P (U t,V t),?_,?_,?_⟩
+  · have half : T/2*w=π := by linarith
+    simpa [U,V,half] using sep
+  · intro t
+    dsimp only [U,V]
+    rw [add_mul,ht,cos_add_two_pi,sin_add_two_pi]
+  · intro t
+    have e : U t^2+V t^2=a := by
+      unfold U V
+      rw [mul_pow,mul_pow,← mul_add,Real.cos_sq_add_sin_sq,mul_one,Real.sq_sqrt ha.le]
+    have d := (hasDerivAt_id' t).mul_const w
+    have du : HasDerivAt U (-w*V t) t := by
+      convert ((Real.hasDerivAt_cos (t*w)).comp t d).const_mul (√a) using 1 <;>
+        simp [U,V,Function.comp_def] <;> ring
+    have dv : HasDerivAt V (w*U t) t := by
+      convert ((Real.hasDerivAt_sin (t*w)).comp t d).const_mul (√a) using 1 <;>
+        simp [U,V,Function.comp_def] <;> ring
+    obtain ⟨hp,hf⟩ := tangent _ _ e
+    change HasDerivAt (P ∘ (fun t => (U t,V t))) (F (P (U t,V t))) t
+    rw [← hf]
+    exact hp.comp_hasDerivAt t (du.prodMk dv)
+
+/-- At fixed bootstrap draws, a change of transition input propagates through
+a nonzero scalar coefficient. The additive term is held fixed. -/
+theorem gateEffect (a b gamma center u v : ℝ)
+    (hb : b ≠ 0) (hg : gamma ≠ 0) (hne : u ≠ v) :
+    a + b * (1 + Real.exp (-gamma*(u-center)))⁻¹ ≠
+    a + b * (1 + Real.exp (-gamma*(v-center)))⁻¹ := by
+  intro h
+  have hh := mul_left_cancel₀ hb (add_left_cancel h)
+  have eq := Real.exp_injective (add_left_cancel (inv_injective hh))
+  exact hne (sub_left_inj.mp (mul_left_cancel₀ (neg_ne_zero.mpr hg) eq))
+
+theorem publishedInputs :
+    (3508982/1000000 : ℝ) - 1794161/1000000 = 1714821/1000000 ∧
+    (3508982/1000000 : ℝ) ≠ 1794161/1000000 := by norm_num
+
 end LeanCAP.Dynamics

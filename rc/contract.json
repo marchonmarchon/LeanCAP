@@ -1,5 +1,5 @@
 {
-  "version": "1.9.0",
+  "version": "1.10.0",
   "schemas": {
     "leancap.reconcile/1": [
       "schema",
@@ -114,6 +114,29 @@
       "interval",
       "coefficients",
       "rounds"
+    ],
+    "leancap.system/1": [
+      "schema",
+      "equations"
+    ],
+    "leancap.orbit/1": [
+      "schema",
+      "frequency",
+      "curve",
+      "field"
+    ],
+    "leancap.hopf/1": [
+      "schema",
+      "field"
+    ],
+    "leancap.investigation/1": [
+      "schema",
+      "doi",
+      "states",
+      "point",
+      "bounds",
+      "paper",
+      "code"
     ]
   },
   "optional_fields": {
@@ -146,7 +169,8 @@
     "batch",
     "audit",
     "reconcile",
-    "certify"
+    "certify",
+    "investigate"
   ],
   "imports": [
     "LeanCAP.Engine",

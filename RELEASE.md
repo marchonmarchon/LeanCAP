@@ -1,4 +1,12 @@
-# LeanCAP 1.9.0
+# LeanCAP 1.10.0
+
+Dedicated to Mosche and Mitzie.
+
+## Investigations and dynamical certificates in 1.10
+
+Run `leancap investigate investigations1100 reports` after installation. The [guide](MATH1100.md) explains source extraction, automatic generation of reconciliation problems, global counts for coupled polynomial systems, planar crossing and focus tests, and exact periodic trajectories. See the [research manuscript](manuscript/Study1100.md) and [343 recorded comparisons across 105 journal papers](study1100/comparisons.csv). These are static parameter comparisons. The two reduced dynamical cases are separate. Consult the guide for mathematical limits and independent reproduction commands.
+
+## LeanCAP 1.9.0
 
 Dedicated to Mosche and Mitzie.
 
