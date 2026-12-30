@@ -36,10 +36,19 @@ jobs:
           cmp /tmp/Pieces.lean examples130/pieces.lean
           lake env python test130.py --lean
           python test130_random.py
-          lake env bash -ec 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean --run ReplayClassification.lean'
+          lake env python test140.py --lean
+          lake env python test150.py --lean
+          lake env python test160.py --lean
+          lake env bash -ec 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean AuditEngine160.lean; lean --run Replay160.lean'
+          leancap batch examples160/published /tmp/Published160
+          leancap batch examples160 /tmp/Examples160
+          lake env bash -ec 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean AuditSpectral.lean; lean --run ReplaySpectral.lean'
+          leancap classify examples140/coexistence.json --emit /tmp/Coexistence.lean
+          cmp /tmp/Coexistence.lean examples140/coexistence.lean
+          lake env bash -ec 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean --run ReplayClassification.lean; lean --run ReplayElimination.lean'
           python coverage.py
           sha256sum -c SHA256SUMS
-          python rc/package.py /tmp/LeanCAP-v1.3.0.zip
+          python rc/package.py /tmp/LeanCAP-v1.6.0.zip
       - name: Reproduce the analytic fixture outside the source tree
         run: bash rc/reproduce.sh
       - name: Check certificate and continuation regressions

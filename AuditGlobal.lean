@@ -22,6 +22,14 @@ run_cmd do
               [`LeanCAP.Classification.threePieces, `LeanCAP.Classification.countTransfer,
                `LeanCAP.Classification.reduction]
             else [`LeanCAP.Classification.reduceRational]
+            if env.contains `GlobalCheck.model then
+              if env.contains `GlobalCheck.region then
+                for n in [`LeanCAP.Elimination.restricted, `GlobalCheck.selection] do
+                  unless s.visited.contains n do throwError "missing region dependency {n}"
+              for n in [`LeanCAP.Elimination.transfer, `LeanCAP.Elimination.consequence,
+                        `GlobalCheck.leftBound, `GlobalCheck.rightBound,
+                        `GlobalCheck.equivalence, `GlobalCheck.scalarCount] do
+                unless s.visited.contains n do throwError "missing planar dependency {n}"
             for n in required do
               unless s.visited.contains n do throwError "missing dependency {n}"
             found := true

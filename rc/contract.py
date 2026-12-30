@@ -23,6 +23,10 @@ def read(s):
     assert set(d)==set(cfg['schemas'][d['schema']])
     return d
 for ex in (root/"examples130").glob("*.json"): read(ex)
+for ex in (root/"examples140").glob("*.json"):
+    d=json.loads(ex.read_text())
+    keys=set(cfg["schemas"][d["schema"]])
+    assert keys<=set(d)<=keys.union(cfg["optional_fields"][d["schema"]])
 m=read('rational.json')
 assert m['equations']==[["+", "x","y"],["+",["+",["*","x","x"],["*","y",["+","x","y"]]],["+","p","-2/3"]]]
 assert m['states']==['x','y'] and m['parameter']=='p'

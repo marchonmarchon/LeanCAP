@@ -1,4 +1,22 @@
-# LeanCAP 1.3.0
+# LeanCAP 1.6.0
+
+Dedicated to Mosche and Mitzie.
+
+This local source distribution adds three proof modules, three input schemas and a batch verifier. See [ENGINE160.md](ENGINE160.md) for the supported families and exact limitations. The prior spectral, classification, continuation and fold commands remain available. A release archive does not imply hosted CI, publication or DOI registration.
+
+## LeanCAP 1.5.0
+
+Dedicated to Mosche and Mitzie.
+
+The new [spectrum command](SPECTRUM.md) verifies polynomial Jacobians and small continuous-time spectral problems. LeanCAP.Spectral proves the closed-half-plane cubic criterion and strict stability tests. LeanCAP.Chemotaxis applies these results to a reaction–diffusion model. This source distribution adds a schema without changing prior formats.
+
+## LeanCAP 1.4.0
+
+Dedicated to Mosche and Mitzie.
+
+New in this source distribution is the planar classification command described in [PLANAR.md](PLANAR.md). The optional closed box filters both coordinates. The theorem refers to the two original polynomials. All prior commands remain available. This document describes the local package and does not assert publication to a registry.
+
+## LeanCAP 1.3.0
 
 Dedicated to Mosche and Mitzie.
 

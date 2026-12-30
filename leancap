@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
 import sys
 if sys.argv[1:] == ["--version"]:
-    print("LeanCAP 1.3.0")
+    print("LeanCAP 1.6.0")
     raise SystemExit(0)
-if sys.argv[1:2] == ["classify"]:
+if sys.argv[1:2] == ["batch"]:
+    del sys.argv[1]
+    from batch160 import main
+elif sys.argv[1:2] == ["spectrum"]:
+    del sys.argv[1]
+    from spectrum import main
+elif sys.argv[1:2] == ["classify"]:
     del sys.argv[1]
     from classify import main
 elif sys.argv[1:2] and sys.argv[1] in ('trace','check-path','export-path','count-path','inspect-path'):
     from cap11 import main
 else:
     if len(sys.argv)==1 or sys.argv[1] in ('-h','--help'):
-        print('Global counts: classify. Continuation commands: trace, check-path, export-path, inspect-path, count-path. Use leancap trace --help.')
+        print('Spectral analysis: spectrum, batch. Global counts: classify. Continuation commands: trace, check-path, export-path, inspect-path, count-path. Use leancap trace --help.')
     from cap10 import main
 main()

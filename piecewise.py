@@ -48,7 +48,7 @@ def positive(g,a,b,delta=False):
     return "("+" + ".join(num(c)+"".join(f"*{n}^{i}" for n,i in zip(names,key) if i)
                            for key,c in terms)+")"
 
-def solve(d):
+def solve(d, constraints=()):
     if set(d)!={"schema","cuts","pieces","level"} or not isinstance(d["cuts"],list):
         raise ValueError("expected cuts, pieces, level")
     cuts = list(map(read,d["cuts"]))
@@ -83,10 +83,13 @@ def solve(d):
     body = tests[-1]
     for i in reversed(range(len(ps)-1)):
         body = f"if x < {num(cuts[i+1])} then {tests[i]} else ({body})"
+    if constraints:
+        lines.append(f"def scalarRoot (x : ℝ) : Prop := {body}")
+        body="("+body+") ∧ "+" ∧ ".join(f"0 ≤ {expr(q)}" for q in constraints)
     lines.append(f"def holds (x : ℝ) : Prop := {body}")
     roots = []
     def point(a,i):
-        val = int(parts[i][0].eval(a)==0)
+        val = int(parts[i][0].eval(a)==0 and all(q.eval(a)>=0 for q in constraints))
         if val:
             roots.append([str(a),str(a)])
         return val
@@ -104,6 +107,25 @@ def solve(d):
         elif count==1 and sign(g.eval(a))*signb==-1:
             h = signb*g
             proof = positive(h,a,b,True)
+        signs=[]
+        excluded=None
+        if constraints and count:
+            for index,q in enumerate(constraints):
+                if q.is_zero:
+                    signs.append(None)
+                    continue
+                pos=positive(q,a,b)
+                if not pos:
+                    neg=positive(-q,a,b)
+                    if neg:
+                        excluded=(index,neg)
+                        break
+                signs.append(pos)
+            if excluded:
+                count=0
+                proof=True
+            elif any(not pos and not q.is_zero for pos,q in zip(signs,constraints)):
+                proof=None
         name = "cell"+str(len(lines))
         if proof:
             lines.append(f"theorem {name} : (cell holds {num(a)} {num(b)}).encard = {count} := by")
@@ -116,10 +138,18 @@ def solve(d):
             def reduce(indent):
                 lines.append(indent+"unfold holds")
                 lines.append(indent+"rw ["+", ".join(conds+[f"eq{i}"])+"]")
-            if not count:
+            if excluded:
+                j,neg=excluded
+                lines += ["  apply emptyCell","  intro x l u","  unfold holds",
+                          "  rintro ⟨_,a1,a2,a3,a4⟩","  have l' := sub_pos.mpr l",
+                          "  have u' := sub_pos.mpr u",
+                          f"  have hp : 0 < ({neg} : ℝ) := by positivity",
+                          f"  have hn : ({neg} : ℝ) = -{expr(constraints[j])} := by ring",
+                          f"  linarith only [hp,hn,a{j+1}]"]
+            elif not count:
                 lines += ["  apply emptyCell","  intro x l u"]
                 reduce("  ")
-                lines += ["  intro e",f"  have w : 0 < ({proof} : ℝ) := by",
+                lines += ["  rintro ⟨e,_⟩" if constraints else "  intro e",f"  have w : 0 < ({proof} : ℝ) := by",
                           "    have l' := sub_pos.mpr l","    have u' := sub_pos.mpr u",
                           "    positivity",f"  have k : ({proof} : ℝ) = {expr(h)} := by ring","  linarith"]
             else:
@@ -127,6 +157,15 @@ def solve(d):
                 lines += [f"  apply oneCell (a := {num(a)}) (b := {num(b)}) holds (fun x => {expr(h)}) (by norm_num) (by fun_prop) (by norm_num) (by norm_num)",
                           "  · intro x l u"]
                 reduce("    ")
+                if constraints:
+                    lines += ["    have l' := sub_pos.mpr l","    have u' := sub_pos.mpr u"]
+                    for j,(q,pos) in enumerate(zip(constraints,signs)):
+                        lines.append(f"    have a{j+1} : 0 ≤ {expr(q)} := by")
+                        if pos:
+                            lines += [f"      rw [show {expr(q)} = ({pos} : ℝ) by ring]", "      positivity"]
+                        else:
+                            lines.append("      norm_num")
+                    lines.append("    rw [and_iff_left (by exact ⟨a1,a2,a3,a4⟩)]")
                 lines += ["    all_goals constructor <;> intro e <;> linarith",
                           "  · intro x y l t u","    have l' := sub_pos.mpr l",
                           "    have u' := sub_pos.mpr u","    have t' := sub_pos.mpr t",
@@ -134,6 +173,8 @@ def solve(d):
                           "    rw [e]","    positivity"]
             return name,count
         mid = (a+b)/2
+        if constraints and count:
+            mid=next((t for t in sorted(g.ground_roots()) if a<t<b),mid)
         return join(a,mid,b,node(i,a,mid,depth+1),point(mid,i),node(i,mid,b,depth+1))
     def join(a,m,b,left,at,right):
         name = "cell"+str(len(lines))

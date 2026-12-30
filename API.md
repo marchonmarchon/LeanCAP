@@ -45,3 +45,15 @@ With --json the three verification commands write a single leancap.verification/
 ## Added in 1.3.0
 
 `leancap classify INPUT [--emit NEW.lean] [--preview]` accepts the two exact schemas described in [GLOBAL.md](GLOBAL.md). Default success means the generated theorem was checked and replayed. Preview returns status unverified. A nonzero exit supplies no positive result. Counts for the Stommel family use all real states. Piecewise counts cover only the declared closed interval at the requested level. Existing verification and continuation commands are unchanged.
+
+## Added in 1.4.0
+
+The classify command also accepts leancap.planar/1. The two required fields are schema and equations. The optional box restricts both states to closed intervals. See [PLANAR.md](PLANAR.md) for exact input, scope and failure cases.
+
+## Added in 1.5.0
+
+The command `leancap spectrum INPUT [--emit NEW.lean] [--preview]` uses leancap.spectrum/1. See [SPECTRUM.md](SPECTRUM.md) for matrix conventions and the difference between Stable, Quiet and Growing. Prior model formats and commands remain available.
+
+## Added in 1.6.0
+
+The spectrum command accepts leancap.enclose/1, leancap.normal/1 and leancap.cubic-box/1. The command `leancap batch INPUT_DIRECTORY NEW_DIRECTORY` verifies a directory of spectrum-compatible JSON files. [ENGINE160.md](ENGINE160.md) defines limits, guarantees and output. Existing spectrum inputs are unchanged.

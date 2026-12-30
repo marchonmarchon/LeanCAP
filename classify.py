@@ -17,6 +17,9 @@ def rational(s):
 
 def proposal(data):
     d = json.loads(data, object_pairs_hook=strict)
+    if type(d) is dict and d.get("schema") == "leancap.planar/1":
+        from planar import generate
+        return generate(d)
     if type(d) is dict and d.get("schema") == "leancap.pieces/1":
         from piecewise import solve
         return solve(d)
@@ -63,7 +66,7 @@ end GlobalCheck
     return src, dict(A=str(A), b=str(b), lower=str(A*b), peak_q=[str(l),str(h)],
                      upper=[str(low),str(high)], counts=[1,2,3,2,1])
 
-def verify(src):
+def verify(src, *, spectral=False, extension=False):
     env = os.environ.copy()
     with tempfile.TemporaryDirectory() as tmp:
         paths = [os.path.abspath(p) for p in env.get("LEAN_PATH","").split(os.pathsep) if p]
@@ -73,7 +76,7 @@ def verify(src):
         (path/"GlobalCheck.lean").write_text(src)
         for args in (["-o","GlobalCheck.olean","GlobalCheck.lean"],
                      ["--run",str(ROOT/"ReplayGlobal.lean")],
-                     [str(ROOT/"AuditGlobal.lean")]):
+                     [str(ROOT/("Audit160.lean" if extension else "AuditSpectrum.lean" if spectral else "AuditGlobal.lean"))]):
             p = subprocess.run(["lean","-j1",*args],cwd=path,env=env,text=True,
                                stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
             if p.returncode:
@@ -84,7 +87,7 @@ def verify(src):
                     raise ValueError("axiom audit failed " + p.stdout)
             elif args[0] == "--run" and not re.search(r"PASS: 1 modules, [1-9][0-9]* theorem entries replayed",p.stdout):
                 raise ValueError("empty replay")
-            elif len(args)==1 and "PASS generated classification dependencies and axiom audit" not in p.stdout:
+            elif len(args)==1 and ("PASS spectral dependencies and axiom audit" if spectral else "PASS generated classification dependencies and axiom audit") not in p.stdout:
                 raise ValueError("missing dependency audit")
 
 def main():

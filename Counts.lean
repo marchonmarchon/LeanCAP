@@ -1,3 +1,8 @@
+import LeanCAP.Robust
+import LeanCAP.Enclose
+import LeanCAP.NormalForms
+import LeanCAP.Chemotaxis
+import LeanCAP.Elimination
 import LeanCAP.Classification
 import LeanCAP.GraphCount
 import LeanCAP.GridMaximum

@@ -1,4 +1,4 @@
-# Model and certificate format for LeanCAP 1.3.0
+# Model and certificate format for LeanCAP 1.6.0
 
 Use examples10/coupled.json as the template. Every field is required and additional or duplicate fields are rejected.
 
@@ -43,3 +43,7 @@ Lean computes its own derivative expressions and interval bounds using its verif
 For single folds use verify with --model. For atlases use check-path or count-path with --model. Export creates source and inspect checks the Python inequalities. A single fold proof establishes neither completeness nor traversal. Treat large inputs as resource intensive and review equations before spending time on kernel checks.
 
 For the additional classification inputs leancap.stommel/1 and leancap.pieces/1 see [GLOBAL.md](GLOBAL.md). These inputs belong to classify only.
+
+LeanCAP 1.4 adds [planar polynomial systems](PLANAR.md) to classify.
+
+The additional spectral and family formats are specified in [ENGINE160.md](ENGINE160.md).

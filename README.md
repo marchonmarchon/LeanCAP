@@ -1,8 +1,20 @@
-# LeanCAP 1.3.0
+# LeanCAP 1.6.0
 
 *Dedicated to Mosche and Mitzie.*
 
 Given a finite system F(x,p) = 0 and an approximate point, LeanCAP can isolate a simple fold or certify a connected union of solution arcs. Python proposes certificates. Lean checks the mathematics of each accepted certificate. See [the v1.0 methods manuscript](manuscript/LeanCAP.pdf) and [the public contract](API.md).
+
+## Mathematical verification in 1.6
+
+See [ENGINE160.md](ENGINE160.md) for spectral bounds in up to eight variables, coefficient uncertainty, three exact bifurcation families and batch verification. After installing, run `leancap batch examples160/published results` to check twelve published systems.
+
+## Jacobians and spectral stability
+
+After installation, try `leancap spectrum examples150/decay.json`. Lean checks an exact equilibrium, derivatives in every direction and a claim about all complex roots of the characteristic determinant. See [the spectral guide](SPECTRUM.md) for two and three variables, optional spatial modes and worked examples.
+
+## Two-equation equilibrium counts
+
+Version 1.4 adds automatic elimination for supported pairs of polynomial equations. The [worked competition example](PLANAR.md) has four real equilibria. A box requiring both populations to be between 0.1 and 1 leaves exactly one. See [PLANAR.md](PLANAR.md) for the input grammar, mathematical scope and limits.
 
 ## Quick start
 
@@ -20,14 +32,14 @@ Run all remaining commands in **Ubuntu**, including the download. This avoids co
 
 ### Install and verify on Ubuntu or WSL
 
-Paste this block into Bash. It uses the [v1.3.0 release asset](https://github.com/marchonmarchon/LeanCAP/releases/download/v1.3.0/LeanCAP-v1.3.0.zip) and checks its published SHA-256. GitHub's automatic “Source code” archives have different hashes. The block stops if the destination already exists. It leaves earlier installations alone.
+Download the supplied LeanCAP-v1.6.0.zip and its .sha256 sidecar. Put both in your Linux home directory. From WSL you can copy them from your Windows Downloads folder first. This block assumes a fresh installation.
 
 ```bash
 (
   set -euo pipefail
   cd "$HOME"
-  mkdir LeanCAP-1.3.0
-  cd LeanCAP-1.3.0
+  mkdir LeanCAP-1.6.0
+  cd LeanCAP-1.6.0
   sudo apt-get update
   sudo apt-get install -y ca-certificates curl git unzip zstd python3.12 python3.12-venv
   export PATH="$HOME/.elan/bin:$HOME/.local/bin:$PATH"
@@ -35,10 +47,9 @@ Paste this block into Bash. It uses the [v1.3.0 release asset](https://github.co
     curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
     sh elan-init.sh -y --default-toolchain none
   fi
-  curl -fL https://github.com/marchonmarchon/LeanCAP/releases/download/v1.3.0/LeanCAP-v1.3.0.zip -o LeanCAP-v1.3.0.zip
-  curl -fL https://github.com/marchonmarchon/LeanCAP/releases/download/v1.3.0/LeanCAP-v1.3.0.zip.sha256 -o LeanCAP-v1.3.0.zip.sha256
-  sha256sum -c LeanCAP-v1.3.0.zip.sha256
-  unzip -q LeanCAP-v1.3.0.zip
+  cp "$HOME/LeanCAP-v1.6.0.zip" "$HOME/LeanCAP-v1.6.0.zip.sha256" .
+  sha256sum -c LeanCAP-v1.6.0.zip.sha256
+  unzip -q LeanCAP-v1.6.0.zip
   cd LeanCAP
   sha256sum -c SHA256SUMS
   elan toolchain install "$(cat lean-toolchain)"
@@ -46,13 +57,15 @@ Paste this block into Bash. It uses the [v1.3.0 release asset](https://github.co
   bash install.sh
   source .venv/bin/activate
   leancap --version
+  leancap classify examples140/competition.json
+  leancap classify examples140/coexistence.json
   leancap classify examples130/stommel.json
   bash examples/outbreak/run.sh preview
   bash examples/outbreak/run.sh verify
 )
 ```
 
-Expect Lean **4.28.0** and **LeanCAP 1.3.0**. The [population model](examples/outbreak/README.md) has two starting guesses. Preview should print approximately
+Expect Lean **4.28.0** and **LeanCAP 1.6.0**. The [population model](examples/outbreak/README.md) has two starting guesses. Preview should print approximately
 
 ```text
 Candidate x = 1.137805201614, r = 0.559525012446
@@ -67,7 +80,7 @@ The setup block runs in a subshell. After it finishes, or whenever you open a ne
 
 ```bash
 export PATH="$HOME/.elan/bin:$HOME/.local/bin:$PATH"
-cd "$HOME/LeanCAP-1.3.0/LeanCAP" &&
+cd "$HOME/LeanCAP-1.6.0/LeanCAP" &&
   source .venv/bin/activate &&
   leancap --version
 ```
@@ -79,7 +92,7 @@ Keep this directory in place. Reinstall after moving it.
 | Symptom | What to do |
 | --- | --- |
 | Directory already exists | For an existing installation, use the commands above. For an interrupted installation, resume at the failed step inside the existing directory. |
-| ZIP missing or checksum failed | Check that you downloaded `LeanCAP-v1.3.0.zip` from the release link above. Stop on a mismatch and download a fresh copy before continuing. |
+| ZIP missing or checksum failed | Check that you downloaded `LeanCAP-v1.6.0.zip` and the matching checksum file. Stop on a mismatch and download a fresh copy before continuing. |
 | Python 3.12 unavailable | On other Ubuntu versions, install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run `uv python install 3.12`. The installer checks `python3`, then `python3.12`, then uv. |
 | Lean or Lake missing | Check [elan](https://github.com/leanprover/elan#installation) and the PATH command above. From the project root, rerun `elan toolchain install "$(cat lean-toolchain)"` and check `lean --version`. |
 | No activation script or `leancap` command | Check the first error from `bash install.sh`. Once installation succeeds, activate the environment from the project root. |
@@ -98,11 +111,11 @@ Expect Lean 4.28.0. Then run
     source .venv/bin/activate &&
     leancap --version
 
-Expect LeanCAP 1.3.0. In a new shell, run `source .venv/bin/activate` from the project root. To check reproducibility run
+Expect LeanCAP 1.6.0. In a new shell, run `source .venv/bin/activate` from the project root. To check reproducibility run
 
     bash rc/reproduce.sh
 
-The installer builds 27 Lean modules sequentially, tests a coupled fold and leaves a project-local executable. Keep this directory in place. Reinstall after moving it. The reproduction script uses a temporary working directory, compares public signatures, regenerates two certificates and two Lean files for the rational fixture, checks failure modes and replays the exported proofs.
+The installer builds 28 Lean modules sequentially, tests a coupled fold and leaves a project-local executable. Keep this directory in place. Reinstall after moving it. The reproduction script uses a temporary working directory, compares public signatures, regenerates two certificates and two Lean files for the rational fixture, checks failure modes and replays the exported proofs.
 
 For a preinstalled Lean 4.28.0 and cached Mathlib v4.28.0, set LEAN_PATH to absolute colon-separated library directories for Mathlib and its eight dependencies. Exclude all previous LeanCAP builds. With both wheels in an absolute directory WHEELS, replace the install command with
 
@@ -110,7 +123,7 @@ For a preinstalled Lean 4.28.0 and cached Mathlib v4.28.0, set LEAN_PATH to abso
 
 The cached route avoids direct GitHub dependency downloads. See RELEASE.md for test results and limitations.
 
-## Count equilibria in 1.3.0
+## Count equilibria in 1.4.0
 
 After installation run
 
@@ -163,11 +176,11 @@ Use fresh output paths. Compare the generated original equations to the intended
 
 ## Full historical suite
 
-With the environment activated, run **lake env bash verify.sh** after normal installation. For the cached route use **LEAN_PATH="$(cat .venv/lean-path)" bash verify.sh**. This rebuilds 93 modules and runs the audits and regressions, including the dedicated large-system benchmarks. Allow substantially more time and memory than the default engine installation. CI runs this suite on main, tags and manual dispatch.
+With the environment activated, run **lake env bash verify.sh** after normal installation. For the cached route use **LEAN_PATH="$(cat .venv/lean-path)" bash verify.sh**. This rebuilds 94 modules and runs the audits and regressions, including the dedicated large-system benchmarks. Allow substantially more time and memory than the default engine installation. CI runs this suite on main, tags and manual dispatch.
 
 ## Citation and verification
 
-Cite March Delfin, *LeanCAP*, version 1.3.0, and give the commit and model or certificate you used. See [CITATION.cff](CITATION.cff), [release notes](RELEASE.md) and [hosted checks](https://github.com/marchonmarchon/LeanCAP/actions/workflows/verify.yml).
+Cite March Delfin, *LeanCAP*, version 1.6.0, and give the commit and model or certificate you used. See [CITATION.cff](CITATION.cff), [release notes](RELEASE.md) and [hosted checks](https://github.com/marchonmarchon/LeanCAP/actions/workflows/verify.yml).
 
 ## License
 
