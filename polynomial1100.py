@@ -233,3 +233,165 @@ def count(d):
           '  rw [e,inj.encard_image,cardinal]']
     return finish(L,dict(real_equilibria=len(intervals),projection=str(proj),
                         polynomial=str(reduced),isolators=intervals,coordinates=list(map(str,lift))))
+
+def orbit(d):
+    require(set(d)=={'schema','field','curve','frequency'} and type(d['field']) is list and
+            2<=len(d['field'])<=8 and type(d['curve']) is list and
+            len(d['curve'])==len(d['field']),'invalid curve or field dimension')
+    n=len(d['field'])
+    w=s.Rational(q(d['frequency']))
+    require(w>0,'frequency must be positive')
+    xy=s.symbols('u v')
+    u,v=xy
+    x=s.symbols('x:'+str(n))
+    curve=[read(row,xy) for row in d['curve']]
+    field=[read(row,x) for row in d['field']]
+    diff=[c.subs({u:1,v:0})-c.subs({u:-1,v:0}) for c in curve]
+    require(any(diff),'need distinct antipodal samples')
+    j=next(i for i,c in enumerate(diff) if c)
+    L=start()+['open Real']
+    args=' '.join(map(str,x))
+    formulas=[]
+    for i,(c,f) in enumerate(zip(curve,field)):
+        tangent=w*(u*s.diff(c,v)-v*s.diff(c,u))
+        residual=tangent-f.xreplace(dict(zip(x,curve)))
+        h,rem=s.div(residual,u**2+v**2-1,u,v)
+        require(not rem,'field fails exact circle identity')
+        rhs=' '.join(f'(c{k} u v)' for k in range(n))
+        L += [f'def c{i} (u v : ℝ) := '+show(c,xy),
+              f'def f{i} ({args} : ℝ) := '+show(f,x)]
+        formulas.append((tangent,h))
+    for i,(c,(tangent,h)) in enumerate(zip(curve,formulas)):
+        D=derivative(c,xy,[],['du','dv'],'t')
+        L += [f'theorem tangent{i} (U V : ℝ → ℝ) (t : ℝ) (du : HasDerivAt U (-{lit(w)}*V t) t)',
+              f'    (dv : HasDerivAt V ({lit(w)}*U t) t) (e : U t^2+V t^2=1) :',
+              f'    HasDerivAt (fun z => c{i} (U z) (V z)) (f{i} '+rhs.replace(' u v',' (U t) (V t)')+') t := by',
+              f'  have ht : HasDerivAt (fun z => c{i} (U z) (V z)) '+show(tangent,xy,['(U t)','(V t)'])+' t := by',
+              f'    unfold c{i}; convert {D} using 1 <;> try ring',
+              '  have eq : '+show(tangent,xy,['(U t)','(V t)'])+f' = f{i} '+rhs.replace(' u v',' (U t) (V t)')+' := by',
+              f'    unfold f{i} '+' '.join(f'c{k}' for k in range(n) if field[i].has(x[k])) if field[i].free_symbols else f'    unfold f{i}',
+              '    linear_combination '+show(h,xy,['(U t)','(V t)'])+' * e',
+              '  rw [← eq]; exact ht']
+    funcs=' '.join('X'+str(i) for i in range(n))
+    applied=' '.join(f'(X{i} t)' for i in range(n))
+    L += [f'theorem result : ∃ T : ℝ, 0<T ∧ T*{lit(w)}=2*π ∧',
+          f'    ∃ {funcs} : ℝ → ℝ, X{j} 0 ≠ X{j} (T/2) ∧',
+          '    '+' ∧ '.join(f'Function.Periodic X{i} T' for i in range(n))+' ∧',
+          '    ∀ t, '+' ∧ '.join(f'HasDerivAt X{i} (f{i} {applied}) t' for i in range(n))+' := by',
+          f'  let T := 2*π/{lit(w)}',
+          f'  let U := fun t : ℝ => cos (t*{lit(w)})',
+          f'  let V := fun t : ℝ => sin (t*{lit(w)})',
+          f"  have hp : 0 < {lit(w)} := by norm_num",
+          f"  have hT : T*{lit(w)} = 2*π := div_mul_cancel₀ _ hp.ne'",
+          '  have pu : Function.Periodic U T := by intro t; unfold U; rw [add_mul,hT,cos_add_two_pi]',
+          '  have pv : Function.Periodic V T := by intro t; unfold V; rw [add_mul,hT,sin_add_two_pi]',
+          '  refine ⟨T,by unfold T; positivity,hT,'+','.join(f'fun t => c{i} (U t) (V t)' for i in range(n))+',?_, '+', '.join(['?_']*(n+1))+'⟩',
+          f'  · have half : T/2*{lit(w)}=π := by linarith',
+          f'    dsimp only; unfold U V; rw [half]; norm_num [c{j}]',
+          *['  · intro t; dsimp only; rw [pu t,pv t]' for _ in range(n)],
+          '  · intro t',
+          f"    have d := (hasDerivAt_id' t).mul_const {lit(w)}",
+          f'    have a : HasDerivAt U (-{lit(w)}*V t) t := by',
+          f'      convert (Real.hasDerivAt_cos (t*{lit(w)})).comp t d using 1 <;> simp [U,V,Function.comp_def] <;> ring',
+          f'    have b : HasDerivAt V ({lit(w)}*U t) t := by',
+          f'      convert (Real.hasDerivAt_sin (t*{lit(w)})).comp t d using 1 <;> simp [U,V,Function.comp_def] <;> ring',
+          '    have e : U t^2+V t^2=1 := Real.cos_sq_add_sin_sq _',
+          '    exact ⟨'+','.join(f'tangent{i} U V t a b e' for i in range(n))+'⟩']
+    return finish(L,dict(dimension=n,period_pi=str(2/w),witness_coordinate=j))
+
+def detect(d):
+    require(set(d) in ({'schema','field'},{'schema','field','branch'}) and type(d['field']) is list
+            and len(d['field'])==2,'expected planar polynomial field')
+    x,y,p=s.symbols('x y p')
+    xy=(x,y)
+    z=(x,y,p)
+    F=[read(row,z) for row in d['field']]
+    if 'branch' in d:
+        require(type(d['branch']) is list and len(d['branch'])==2,'invalid branch')
+        C=[read(row,[p]) for row in d['branch']]
+    elif all(f.subs({x:0,y:0})==0 for f in F): C=[s.Integer(0)]*2
+    else:
+        branches=[(a,b) for a,b in s.solve(F,xy) if a.is_polynomial(p) and b.is_polynomial(p)
+                  and all(c.is_rational for g in (a,b) for c in s.Poly(g,p).coeffs())]
+        require(len(branches)==1,'provide a polynomial equilibrium branch')
+        C=branches[0]
+    require(all(s.expand(f.subs(dict(zip(xy,C))))==0 for f in F),'branch residual')
+    J=s.Matrix(F).jacobian(xy).subs(dict(zip(xy,C))).applyfunc(s.expand)
+    tr=s.expand(J.trace()/2)
+    gap=s.expand(J.det()-tr**2)
+    require(tr.has(p),'no isolated crossing')
+    roots=sorted(s.Poly(tr,p).ground_roots())
+    valid=[k for k in roots if gap.subs(p,k)>0 and s.diff(tr,p).subs(p,k)!=0]
+    require(valid,'no transverse rational crossing found')
+    k=valid[0]
+    rate=s.diff(tr,p).subs(p,k)
+    a,b,c,_=list(J.subs(p,k))
+    # Quadratic invariant for the critical linearization, oriented positive.
+    H2=s.sign(c)*(c*x**2-2*a*x*y-b*y**2)
+    critical=[s.expand(f.subs({p:k,x:x+C[0].subs(p,k),y:y+C[1].subs(p,k)})) for f in F]
+    def lie(h):return s.expand(sum(s.diff(h,i)*f for i,f in zip(xy,critical)))
+    H=H2
+    for degree in (3,4):
+        vars=s.symbols('a:'+str(degree+2))
+        K=H+sum(vars[i]*x**i*y**(degree-i) for i in range(degree+1))
+        rho=vars[-1] if degree==4 else 0
+        rem=s.Poly(lie(K)-rho*H2**2,x,y)
+        sol=linearsolve([v for m,v in rem.terms() if sum(m)==degree],vars)
+        require(sol is not None,'focus calculation inconclusive')
+        H=s.expand(K.subs(sol))
+    beta=sol[vars[-1]]
+    require(beta!=0,'degenerate quartic focus coefficient')
+    L=start()+['open Filter Topology']
+    for i in range(2):
+        L += [f'def f{i} (x y p : ℝ) := '+show(F[i],z),f'def c{i} (p : ℝ) := '+show(C[i],[p])]
+    L += ['theorem center (p : ℝ) : f0 (c0 p) (c1 p) p=0 ∧ f1 (c0 p) (c1 p) p=0 := by',
+          '  constructor <;> norm_num [f0,f1,c0,c1] <;> ring',
+          'def mu (p : ℝ) := '+show(tr,[p]),'def gap (p : ℝ) := '+show(gap,[p])]
+    for i,g in enumerate(J): L.append(f'def j{i} (p : ℝ) := '+show(g,[p]))
+    for i,f in enumerate(F):
+        du="((hasDerivAt_id' (0:ℝ)).mul_const u).const_add (c0 p)"
+        dv="((hasDerivAt_id' (0:ℝ)).mul_const v).const_add (c1 p)"
+        D=derivative(f,z,[],['('+du+')','('+dv+')','(hasDerivAt_const (0:ℝ) p)'],'(0:ℝ)')
+        L += [f'theorem linear{i} (p u v : ℝ) : HasDerivAt (fun t => f{i} (c0 p+t*u) (c1 p+t*v) p)',
+              f'    (j{2*i} p*u+j{2*i+1} p*v) 0 := by',
+              f'  unfold f{i}; convert {D} using 1 <;> simp [c0,c1,j{2*i},j{2*i+1}] <;> ring']
+    D=derivative(tr,[p],[],["(hasDerivAt_id' "+lit(k)+")"],lit(k))
+    L += [f'theorem crossing : mu {lit(k)}=0 ∧ 0<gap {lit(k)} ∧ HasDerivAt mu {lit(rate)} {lit(k)} ∧ {lit(rate)}≠0 := by',
+          '  refine ⟨by norm_num [mu],by norm_num [gap],?_,by norm_num⟩',
+          f'  unfold mu; convert {D} using 1 <;> norm_num <;> ring',
+          f'theorem neighborhood : ∀ᶠ p in nhds {lit(k)}, 0 < gap p := by',
+          '  have h : Continuous gap := by unfold gap; fun_prop',
+          '  exact h.continuousAt.eventually (lt_mem_nhds crossing.2.1)',
+          'theorem eigen (p : ℝ) (h : 0 < gap p) (z : ℂ) :',
+          '    LeanCAP.Spectral.det2 (j0 p) (j1 p) (j2 p) (j3 p) z=0 ↔',
+          '    z=↑(mu p)+↑(Real.sqrt (gap p))*Complex.I ∨ z=↑(mu p)-↑(Real.sqrt (gap p))*Complex.I := by',
+          '  have e : (↑(Real.sqrt (gap p)):ℂ)^2 = ↑(gap p) := by exact_mod_cast Real.sq_sqrt h.le',
+          '  rw [show LeanCAP.Spectral.det2 (j0 p) (j1 p) (j2 p) (j3 p) z =',
+          '      (z-(↑(mu p)+↑(Real.sqrt (gap p))*Complex.I))*(z-(↑(mu p)-↑(Real.sqrt (gap p))*Complex.I)) by',
+          '    unfold LeanCAP.Spectral.det2',
+          '    generalize (↑(Real.sqrt (gap p)):ℂ) = w at *',
+          '    simp only [j0,j1,j2,j3,mu,gap] at e ⊢',
+          '    push_cast at e ⊢',
+          '    linear_combination w^2 * Complex.I_sq - e]',
+          '  simp [mul_eq_zero,sub_eq_zero]']
+    t=s.Symbol('r')
+    remainder=s.cancel((lie(H)-beta*H2**2).subs({x:t*x,y:t*y})/t**5)
+    L += ['def energy (x y : ℝ) := '+show(H,xy),'def quad (x y : ℝ) := '+show(H2,xy),
+          'def rest (x y r : ℝ) := '+show(remainder,[x,y,t]),
+          'theorem definite (x y : ℝ) (h : x≠0 ∨ y≠0) : 0 < quad x y := by',
+          '  unfold quad',
+          f'  have e : 0 < {lit(abs(c))}*(x-{lit(a/c)}*y)^2+{lit(J.det().subs(p,k)/abs(c))}*y^2 := by',
+          '    by_cases hy : y=0','    · have hx : x≠0 := h.resolve_right (not_not.mpr hy)',
+          '      rw [hy]; simp only [mul_zero,sub_zero]; positivity','    · positivity',
+          '  linarith',
+          'theorem result (x y r : ℝ) :',
+          '    HasDerivAt (fun t => energy',
+          f'      (r*x+t*f0 (c0 {lit(k)}+r*x) (c1 {lit(k)}+r*y) {lit(k)})',
+          f'      (r*y+t*f1 (c0 {lit(k)}+r*x) (c1 {lit(k)}+r*y) {lit(k)}))',
+          f'      ({lit(beta)}*r^4*quad x y^2+r^5*rest x y r) 0 ∧ {lit(beta)} ≠ 0 := by',
+          '  refine ⟨?_,by norm_num⟩']
+    W=[f"(((hasDerivAt_id' (0:ℝ)).mul_const (f{i} (c0 {lit(k)}+r*x) (c1 {lit(k)}+r*y) {lit(k)})).const_add (r*{v}))" for i,v in enumerate(xy)]
+    D=derivative(H,xy,[],W,'(0:ℝ)')
+    L += [f'  unfold energy; convert {D} using 1 <;> simp [f0,f1,c0,c1,quad,rest] <;> ring']
+    return finish(L,dict(critical=str(k),crossing_rate=str(rate),frequency_squared=str(gap.subs(p,k)),
+                         quartic_focus=str(beta),status_detail='local spectral and focus tests'))
