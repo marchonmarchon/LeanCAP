@@ -4,6 +4,7 @@ from reconcile180 import certificate,replay
 
 failures=[]
 for k,old,new in [
+    ('track','Reach F (1/16:ℝ)','Reach F (1/8:ℝ)'),
     ('logistic','|d2 x| < 1','|d2 x| > 1'),
     ('forced','Function.Periodic y 1','¬ Function.Periodic y 1'),
 ]:

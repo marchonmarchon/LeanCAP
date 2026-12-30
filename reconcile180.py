@@ -216,6 +216,9 @@ def audit_bridge(d,xs,rows):
 
 
 def certificate(d):
+    if type(d) is dict and d.get("schema")=="leandog.track/2":
+        from studio.track import arc
+        return arc(d)
     if type(d) is dict and d.get("schema")=="leandog.cycle/2":
         from studio.maps import cycle
         return cycle(d)
