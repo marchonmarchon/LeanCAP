@@ -1,0 +1,32 @@
+name: Study reproducibility
+on:
+  push:
+    branches: [study/replication-110]
+permissions:
+  contents: read
+jobs:
+  study:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Compare public sources without executing embedded code
+        run: |
+          python3 - <<'PY'
+          import urllib.request as req,io,zipfile,json,re,collections
+          rev='ebcdfa5ed820b6303fea1d59ea669fcd53613aba'
+          base='https://raw.githubusercontent.com/rjournal/rjournal.github.io/'+rev+'/articles/'
+          def get(url):
+              with req.urlopen(url,timeout=35) as f: return f.read()
+          data=json.loads(get('https://api.github.com/repos/rjournal/rjournal.github.io/git/trees/'+rev+'?recursive=1'))
+          files=[x['path'] for x in data['tree'] if x['path'].startswith('articles/RJ-')]
+          print(len(files),data['truncated'],collections.Counter(x.split('.')[-1] for x in files).most_common(15))
+          print([x for x in files if 'RJ-2022-005' in x][:30])
+          print(collections.Counter(x[12:16] for x in files if x.endswith('.zip')))
+          for y in ['2022-005','2021-004','2023-003','2020-011','2018-003']:
+              try:
+                  k='RJ-'+y
+                  z=zipfile.ZipFile(io.BytesIO(get(base+k+'/'+k+'.zip')))
+                  print(k,z.namelist()[:15])
+              except Exception as exc: print(exc)
+          
+          PY
