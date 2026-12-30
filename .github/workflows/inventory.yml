@@ -106,15 +106,16 @@ jobs:
                               print('DATA',json.dumps(result,separators=(',',':')),flush=True)
                               count+=1
                           else:print('NONE',row[0])
-                      if count>=96:break
+          
               print('TOTAL',count)
           
           screen()
-          k='RJ-2022-018'
-          _,a,b=next(r for r in inventory() if r[0]==k)
-          z=zipfile.ZipFile(io.BytesIO(get(base+k+'/'+b)))
-          for label,raw in [(a,get(base+k+'/'+a))]+[(p,z.read(p)) for p in z.namelist() if p.lower().endswith('.r') and '__MACOSX' not in p]:
-              for i,line in enumerate(raw.decode(errors='replace').splitlines()):
-                  if 'st.num' in line:print('LOCATOR',label,i+1,line[:145])
+          for k,a,b in inventory():
+              if k not in ('RJ-2025-046','RJ-2022-018','RJ-2024-016'): continue
+              z=zipfile.ZipFile(io.BytesIO(get(base+k+'/'+b)))
+              for label,raw in [(a,get(base+k+'/'+a))]+[(p,z.read(p)) for p in z.namelist() if p in ('prunila-vichi.R','scripts/supplementary.R','starvars.R')]:
+                  for i,line in enumerate(raw.decode(errors='replace').splitlines()):
+                      if re.search('redkm *\\(|AntitheticBootstrap *\\(|EpistemicCorrectedVariance *\\(|st\\.num *=',line):
+                          print('LOCATOR',label,i+1,line[:155])
           
           PY
