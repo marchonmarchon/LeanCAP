@@ -1,0 +1,15 @@
+{
+  "schema": "leancap.family/1",
+  "kind": "transcritical",
+  "critical": "1/2",
+  "rate": "2",
+  "saturation": "3",
+  "gain": "1/4",
+  "center": [
+    [
+      "1",
+      "-2",
+      "3"
+    ]
+  ]
+}

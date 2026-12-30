@@ -55,6 +55,15 @@ def adversarial():
         try: nonlinear(d)
         except ValueError: pass
         else: raise AssertionError((key,d))
+    for k,delta in [('cubic',{'coefficients':['0','0','1']}),
+                    ('cubic',{'rounds':True}),('cubic',{'interval':['1','2']}),
+                    ('chain',{'scalar':['-2','0','1']}),
+                    ('mixed',{'matrix':[['0','2'],['1','0']]}),
+                    ('hopf',{'frequency':'0'}),('pitchfork',{'gain':'-1'}),
+                    ('transcritical',{'rate':'0'})]:
+        try: certificate(dict(case(k),**delta))
+        except ValueError: pass
+        else: raise AssertionError(k)
     print('PASS domain, denominator, syntax and inconclusive controls',flush=True)
 
 
@@ -66,6 +75,16 @@ def inspect_result(k,r):
     if k in ('radical','tie'):
         a,b=map(F,r['positive_root_interval'])
         assert a*a<=F(case(k)['radicand'])<b*b and r['identifiable']==(k=='radical')
+    if k=='cubic':
+        l,u=map(F,r['interval'])
+        assert l**3+l<=1<=u**3+u and 0<u-l<=F(1,10**12)
+    if k in ('hopf','transcritical','pitchfork'):
+        d=case(k)
+        assert r['kind']==k and r['critical']==d['critical'] and r['crossing_rate']==d['rate']
+        p=F(r['critical'])
+        for row,result in zip(d['center'],r['center_and_derivative'],strict=True):
+            a,b,c=map(F,row)
+            assert list(map(F,result))==[a+p*(b+p*c),b+2*c*p]
     if k=='chain':
         assert r['real_equilibria']==3
         for row in r['points']:
@@ -96,6 +115,8 @@ def run():
     if errors: raise ValueError(errors)
     if '--lean' not in sys.argv: return
     for k,old,new in [
+        ('hopf','theorem transverse : HasDerivAt mu (2:ℝ)','theorem transverse : HasDerivAt mu (3:ℝ)'),
+        ('cubic','682327803829/1000000000000','1/2'),
         ('ratio','theorem sharpened (x0 : ℝ) (h : fits x0) : (1/2:ℝ)','theorem sharpened (x0 : ℝ) (h : fits x0) : (1:ℝ)'),
         ('coupled','theorem feasible : fits (1/2:ℝ) (1/2:ℝ)','theorem feasible : fits (0:ℝ) (0:ℝ)'),
         ('radical','35355339/25000000','2'),

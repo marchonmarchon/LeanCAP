@@ -1,4 +1,12 @@
-# LeanCAP 1.8.0
+# LeanCAP 1.9.0
+
+Dedicated to Mosche and Mitzie.
+
+## Nonlinear certificates in 1.9
+
+Run `leancap certify examples190/cubic.json cubic-evidence` after installation. The [mathematical guide](MATH190.md) covers nonlinear reconciliation with certified cost bounds, scalar interval Newton, triangular equilibrium counts, rational Jordan bases and moving bifurcation families. These procedures have specific domain and proof limits. An inconclusive search gives no exclusion result.
+
+## LeanCAP 1.8.0
 
 Dedicated to Mosche and Mitzie.
 

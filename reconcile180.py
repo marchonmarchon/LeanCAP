@@ -216,6 +216,12 @@ def audit_bridge(d,xs,rows):
 
 
 def certificate(d):
+    if type(d) is dict and d.get('schema')=='leancap.family/1':
+        from family190 import family
+        return family(d)
+    if type(d) is dict and d.get('schema')=='leancap.newton/1':
+        from newton190 import newton
+        return newton(d)
     if type(d) is dict and d.get('schema') in ('leancap.square/1','leancap.nonlinear/1'):
         from nonlinear190 import certificate as nonlinear
         return nonlinear(d)
@@ -337,8 +343,8 @@ def reconcile(path,out,preview=False):
     return report
 
 
-def main():
-    parser=argparse.ArgumentParser(prog='leancap reconcile',description=__doc__)
+def main(command='reconcile'):
+    parser=argparse.ArgumentParser(prog='leancap '+command,description=__doc__)
     parser.add_argument('input',type=Path)
     parser.add_argument('output',type=Path)
     parser.add_argument('--preview',action='store_true',help='unverified proposals only')
