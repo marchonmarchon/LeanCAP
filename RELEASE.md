@@ -1,4 +1,14 @@
-# LeanCAP 1.10.0
+# LeanCAP 1.11.0
+
+Dedicated to Mosche and Mitzie.
+
+## New in 1.11
+
+The [mathematical guide](MATH1110.md) gives runnable examples for periodic orbits, return maps, finite equilibrium counts and nonlinear least-squares reconciliation. It identifies the hypotheses that remain for a general differential equation. Exact integer subdivision accelerates scalar root search.
+
+The [reproducibility study](manuscript/Study1110.md) tracks numerical settings in [100 papers](study1110/papers.csv) and examines two forecast discrepancies in a separate R case study. The paired benchmark covers search time and checks 1,000 inputs against the previous algorithm and SymPy.
+
+## LeanCAP 1.10.0
 
 Dedicated to Mosche and Mitzie.
 

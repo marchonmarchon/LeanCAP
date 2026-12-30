@@ -1,5 +1,5 @@
 {
-  "version": "1.10.0",
+  "version": "1.11.0",
   "schemas": {
     "leancap.reconcile/1": [
       "schema",
@@ -137,6 +137,38 @@
       "bounds",
       "paper",
       "code"
+    ],
+    "leancap.amplitude/1": [
+      "schema",
+      "coefficients",
+      "interval",
+      "rounds",
+      "frequency",
+      "decay"
+    ],
+    "leancap.return/1": [
+      "schema",
+      "coefficients",
+      "interval",
+      "rounds"
+    ],
+    "leancap.grid/1": [
+      "schema",
+      "equations"
+    ],
+    "leancap.projection/1": [
+      "schema",
+      "nominal",
+      "weights",
+      "witness",
+      "constraints"
+    ],
+    "leancap.tube/1": [
+      "schema",
+      "section",
+      "endpoints",
+      "error",
+      "jacobian"
     ]
   },
   "optional_fields": {
@@ -152,6 +184,10 @@
     ],
     "leancap.planar/1": [
       "box"
+    ],
+    "leancap.grid/1": [
+      "weights",
+      "nominal"
     ]
   },
   "commands": [

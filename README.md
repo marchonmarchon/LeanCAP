@@ -1,8 +1,14 @@
-# LeanCAP 1.10.0
+# LeanCAP 1.11.0
 
 *Dedicated to Mosche and Mitzie.*
 
 Given a finite system F(x,p) = 0 and an approximate point, LeanCAP can isolate a simple fold or certify a connected union of solution arcs. Python proposes certificates. Lean checks the mathematics of each accepted certificate. See [the v1.0 methods manuscript](manuscript/LeanCAP.pdf) and [the public contract](API.md).
+
+## New in 1.11
+
+The [mathematical guide](MATH1110.md) gives runnable examples for periodic orbits, return maps, finite equilibrium counts and nonlinear least-squares reconciliation. It identifies the hypotheses that remain for a general differential equation. Exact integer subdivision accelerates scalar root search.
+
+The [reproducibility study](manuscript/Study1110.md) tracks numerical settings in [100 papers](study1110/papers.csv) and examines two forecast discrepancies in a separate R case study. The paired benchmark covers search time and checks 1,000 inputs against the previous algorithm and SymPy.
 
 ## Investigations and dynamical certificates in 1.10
 
@@ -54,8 +60,8 @@ This block downloads the tagged release and assumes a fresh installation. If you
 (
   set -euo pipefail
   cd "$HOME"
-  mkdir LeanCAP-1.10.0
-  cd LeanCAP-1.10.0
+  mkdir LeanCAP-1.11.0
+  cd LeanCAP-1.11.0
   sudo apt-get update
   sudo apt-get install -y ca-certificates curl git unzip zstd python3.12 python3.12-venv
   export PATH="$HOME/.elan/bin:$HOME/.local/bin:$PATH"
@@ -63,7 +69,7 @@ This block downloads the tagged release and assumes a fresh installation. If you
     curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
     sh elan-init.sh -y --default-toolchain none
   fi
-  git clone --depth 1 --branch v1.10.0 https://github.com/marchonmarchon/LeanCAP.git
+  git clone --depth 1 --branch v1.11.0 https://github.com/marchonmarchon/LeanCAP.git
   cd LeanCAP
   sha256sum -c SHA256SUMS
   elan toolchain install "$(cat lean-toolchain)"
@@ -79,7 +85,7 @@ This block downloads the tagged release and assumes a fresh installation. If you
 )
 ```
 
-Expect Lean **4.28.0** and **LeanCAP 1.10.0**. The [population model](examples/outbreak/README.md) has two starting guesses. Preview should print approximately
+Expect Lean **4.28.0** and **LeanCAP 1.11.0**. The [population model](examples/outbreak/README.md) has two starting guesses. Preview should print approximately
 
 ```text
 Candidate x = 1.137805201614, r = 0.559525012446
@@ -94,7 +100,7 @@ The setup block runs in a subshell. After it finishes, or whenever you open a ne
 
 ```bash
 export PATH="$HOME/.elan/bin:$HOME/.local/bin:$PATH"
-cd "$HOME/LeanCAP-1.10.0/LeanCAP" &&
+cd "$HOME/LeanCAP-1.11.0/LeanCAP" &&
   source .venv/bin/activate &&
   leancap --version
 ```
@@ -106,14 +112,14 @@ Keep this directory in place. Reinstall after moving it.
 | Symptom | What to do |
 | --- | --- |
 | Directory already exists | For an existing installation, use the commands above. For an interrupted installation, resume at the failed step inside the existing directory. |
-| ZIP missing or checksum failed | Check that you downloaded `LeanCAP-v1.10.0.zip` and the matching checksum file. Stop on a mismatch and download a fresh copy before continuing. |
+| ZIP missing or checksum failed | Check that you downloaded `LeanCAP-v1.11.0.zip` and the matching checksum file. Stop on a mismatch and download a fresh copy before continuing. |
 | Python 3.12 unavailable | On other Ubuntu versions, install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run `uv python install 3.12`. The installer checks `python3`, then `python3.12`, then uv. |
 | Lean or Lake missing | Check [elan](https://github.com/leanprover/elan#installation) and the PATH command above. From the project root, rerun `elan toolchain install "$(cat lean-toolchain)"` and check `lean --version`. |
 | No activation script or `leancap` command | Check the first error from `bash install.sh`. Once installation succeeds, activate the environment from the project root. |
 
 ## Install from an existing checkout and reproduce
 
-Use the v1.10.0 checkout or the extracted release archive. From the project root with the prerequisites above installed, run
+Use the v1.11.0 checkout or the extracted release archive. From the project root with the prerequisites above installed, run
 
     elan toolchain install "$(cat lean-toolchain)"
     lean --version
@@ -125,7 +131,7 @@ Expect Lean 4.28.0. Then run
     source .venv/bin/activate &&
     leancap --version
 
-Expect LeanCAP 1.10.0. In a new shell, run `source .venv/bin/activate` from the project root. To check reproducibility run
+Expect LeanCAP 1.11.0. In a new shell, run `source .venv/bin/activate` from the project root. To check reproducibility run
 
     bash rc/reproduce.sh
 
@@ -194,7 +200,7 @@ With the environment activated, run **lake env bash verify.sh** after normal ins
 
 ## Citation and verification
 
-Cite March Delfin, *LeanCAP*, version 1.10.0, and give the commit and model or certificate you used. See [CITATION.cff](CITATION.cff), [release notes](RELEASE.md) and [hosted checks](https://github.com/marchonmarchon/LeanCAP/actions/workflows/verify.yml).
+Cite March Delfin, *LeanCAP*, version 1.11.0, and give the commit and model or certificate you used. See [CITATION.cff](CITATION.cff), [release notes](RELEASE.md) and [hosted checks](https://github.com/marchonmarchon/LeanCAP/actions/workflows/verify.yml).
 
 ## License
 

@@ -84,7 +84,7 @@ jobs:
           lake env bash -ec 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean --run ReplayClassification.lean; lean --run ReplayElimination.lean'
           python coverage.py
           sha256sum -c SHA256SUMS
-          python rc/package.py /tmp/LeanCAP-v1.10.0.zip
+          python rc/package.py /tmp/LeanCAP-v1.11.0.zip
       - name: Reproduce the analytic fixture outside the source tree
         run: bash rc/reproduce.sh
       - name: Check certificate and continuation regressions
@@ -121,13 +121,13 @@ jobs:
           python3 study1100/report.py /tmp/fresh.csv
           cmp /tmp/fresh.csv study1100/comparisons.csv
 
-  publish1100:
+  publish1110:
     needs: [verify, replicate]
     if: >-
       github.repository == 'marchonmarchon/LeanCAP' &&
       github.event_name == 'push' && github.ref == 'refs/heads/main' &&
-      github.event.before == 'fc834b6125b96fd44b3c503f6f0848986bf8ff3a' &&
-      github.event.head_commit.message == 'Release LeanCAP v1.10.0 with polynomial systems and periodic orbits'
+      github.event.before == '812379fa46f3ce5847a1d95865f1364e210171ac' &&
+      github.event.head_commit.message == 'Release LeanCAP v1.11.0 with return maps and reproducibility studies'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -138,12 +138,12 @@ jobs:
       - name: Reconstruct the tested archive
         run: |
           sha256sum -c SHA256SUMS
-          python3 rc/package.py LeanCAP-v1.10.0.zip
-          sha256sum LeanCAP-v1.10.0.zip > LeanCAP-v1.10.0.zip.sha256
-          sed '/^## LeanCAP 1.9.0/,$d' RELEASE.md > notes.md
-      - name: Publish v1.10.0 at the tested commit
+          python3 rc/package.py LeanCAP-v1.11.0.zip
+          sha256sum LeanCAP-v1.11.0.zip > LeanCAP-v1.11.0.zip.sha256
+          sed '/^## LeanCAP 1.10.0/,$d' RELEASE.md > notes.md
+      - name: Publish v1.11.0 at the tested commit
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
-          gh release create v1.10.0 --target "$GITHUB_SHA" --title "LeanCAP v1.10.0" --notes-file notes.md LeanCAP-v1.10.0.zip LeanCAP-v1.10.0.zip.sha256
+          gh release create v1.11.0 --target "$GITHUB_SHA" --title "LeanCAP v1.11.0" --notes-file notes.md LeanCAP-v1.11.0.zip LeanCAP-v1.11.0.zip.sha256
