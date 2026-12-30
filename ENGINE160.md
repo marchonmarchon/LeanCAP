@@ -34,7 +34,7 @@ SymPy proposes a Smith decomposition of M−zI over rational polynomials. Lean v
 
 ## Cubic coefficient uncertainty
 
-For a monic polynomial z³ + xz² + yz + w, supply three closed intervals for x, y and w, respectively. See examples160/cubic.json and negative.json. The schema is leancap.cubic-box/1 with a coefficients array of three pairs of rational strings. Positive lower endpoints and lower(x) lower(y) > upper(w) certify strict stability. A negative upper(w) certifies growth. Other boxes are rejected as inconclusive. The input intervals must already enclose the coefficients of the desired characteristic polynomial. No mapping from an external model is assumed verified.
+For a monic polynomial z³ + xz² + yz + w, supply three closed intervals for x, y and w, respectively. See examples160/cubic.json and negative.json. The schema is leancap.cubic-box/1 with a coefficients array of three pairs of rational strings. Positive lower endpoints and lower(x) lower(y) > upper(w) certify strict stability. In the 1.7 development branch, a negative upper endpoint of any coefficient or lower(w) > upper(x) upper(y) certifies growth. Nonnegative lower endpoints with upper(w) ≤ lower(x) lower(y) certify Quiet when strict stability was not certified. Quiet permits imaginary-axis roots. Other boxes are rejected as inconclusive. The input intervals must already enclose the coefficients of the desired characteristic polynomial. No mapping from an external model is assumed verified.
 
 ## Bifurcation families
 

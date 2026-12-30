@@ -48,4 +48,29 @@ def run():
                 if 'error' not in str(error):raise
             else:raise AssertionError('accepted false certificate')
             print('PASS rejected mutation',k,flush=True)
+    # v1.7 closed-box tests. Compare the endpoint rule with all integer
+    # triples on small boxes, including mixed-sign and boundary cases.
+    from itertools import combinations_with_replacement,product
+    intervals=list(combinations_with_replacement(range(-2,3),2))
+    def cubic(box):
+        return dict(schema='leancap.cubic-box/1',coefficients=[list(map(str,r)) for r in box])
+    for box in product(intervals,repeat=3):
+        quiet=[min(x,y,z)>=0 and z<=x*y for x,y,z in product(*(range(l,h+1) for l,h in box))]
+        try:
+            claim=generate(json.dumps(cubic(box)))[1]['claim']
+        except ValueError as exc:
+            assert 'inconclusive' in str(exc) and any(quiet) and not all(quiet)
+        else:
+            assert (claim=='Growing' and not any(quiet)) or (claim in ('Quiet','Stable') and all(quiet))
+    print('PASS 3375 closed cubic boxes',flush=True)
+    if '--lean' in sys.argv:
+        for box,claim in [
+            ([[-2,-1],[1,2],[1,2]],'Growing'),
+            ([[1,2],[-2,-1],[1,2]],'Growing'),
+            ([[-1,2],[0,3],['13/2',7]],'Growing'),
+            ([[1,2],[2,3],[0,2]],'Quiet')]:
+            src,data=generate(json.dumps(cubic(box)))
+            assert data['claim']==claim
+            verify(src,spectral=True,extension=True)
+            print('PASS replay',claim,box,flush=True)
 if __name__=='__main__':run()
