@@ -39,7 +39,7 @@ jobs:
           lake env python test140.py --lean
           lake env python test150.py --lean
           lake env python test160.py --lean
-          python check_exact.py --lean
+          lake env python check_exact.py --lean
           lake env bash -ec 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean AuditEngine160.lean; lean --run Replay160.lean'
           leancap batch examples160/published /tmp/Published160
           leancap batch examples160 /tmp/Examples160
