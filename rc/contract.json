@@ -226,6 +226,47 @@
       "point",
       "left",
       "right"
+    ],
+    "leandog.refine/2": [
+      "schema",
+      "width",
+      "flow"
+    ],
+    "leandog.energy/2": [
+      "schema",
+      "field"
+    ],
+    "leandog.forced/2": [
+      "schema",
+      "linear",
+      "quadratic",
+      "forcing",
+      "order",
+      "interval",
+      "margin"
+    ],
+    "leandog.cycle/2": [
+      "schema",
+      "period",
+      "seed",
+      "coefficients"
+    ],
+    "leandog.track/2": [
+      "schema",
+      "field",
+      "initial",
+      "step",
+      "steps",
+      "order"
+    ],
+    "leandog.variational/2": [
+      "schema",
+      "field",
+      "initial",
+      "time",
+      "steps",
+      "order",
+      "bits"
     ]
   },
   "optional_fields": {

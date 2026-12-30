@@ -36,13 +36,12 @@ def parse(b):
 
 def load_example(key):
     options = {
-        "forced":"202/forced",
-        "track":"202/track",
-        "logistic":"202/logistic",
-        "adaptive":"202/adaptive",
-        "variational":"202/variational",
-        "energy":"202/energy",
-
+        "forced": "202/forced",
+        "track": "202/track",
+        "logistic": "202/logistic",
+        "adaptive": "202/adaptive",
+        "variational": "202/variational",
+        "energy": "202/energy",
         "structural": "180/chem-repair",
         "cycle": "200/stuart",
         "flip": "200/flip",
@@ -255,9 +254,14 @@ def proofs(d):
 
 
 def compute(d, check=False):
-    if d["schema"] in ("leandog.variational/2","leandog.refine/2"):
-        from studio.integrate import variational,refine
-        return (variational if d["schema"]=="leandog.variational/2" else refine)(d),{},{}
+    if d["schema"] in ("leandog.variational/2", "leandog.refine/2"):
+        from studio.integrate import variational, refine
+
+        return (
+            (variational if d["schema"] == "leandog.variational/2" else refine)(d),
+            {},
+            {},
+        )
     schema = d["schema"]
     if schema in ("leancap.flow/2", "leancap.section/2"):
         r = (integrate if schema == "leancap.flow/2" else shoot)(d)

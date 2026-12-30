@@ -1,4 +1,5 @@
 """Taylor predictors with two strict Bernstein fences for a unit-time return."""
+
 from fractions import Fraction as Q
 from pathlib import Path
 
@@ -8,69 +9,118 @@ from polynomial1100 import derivative, s
 UNIT = [(Q(0), Q(1))]
 
 
-def predict(a,b,q0,x,order,delta):
-    c=[x]
+def predict(a, b, q0, x, order, delta):
+    c = [x]
     for n in range(order):
-        rhs=(q0 if n==1 else -q0 if n==2 else 0)
-        c.append((rhs-a*c[n]-b*sum(c[j]*c[n-j] for j in range(n+1)))/(n+1))
-    c[1]+=delta
-    return {(i,):v for i,v in enumerate(c) if v}
+        rhs = q0 if n == 1 else -q0 if n == 2 else 0
+        c.append(
+            (rhs - a * c[n] - b * sum(c[j] * c[n - j] for j in range(n + 1))) / (n + 1)
+        )
+    c[1] += delta
+    return {(i,): v for i, v in enumerate(c) if v}
 
 
-def residual(p,a,b,q0):
+def residual(p, a, b, q0):
     # F(t,p(t)) - p'(t)
-    d={(1,):q0,(2,):-q0}
-    for (i,),v in p.items():
-        d[i,]=d.get((i,),0)-a*v
+    d = {(1,): q0, (2,): -q0}
+    for (i,), v in p.items():
+        d[i,] = d.get((i,), 0) - a * v
         if i:
-            d[i-1,]=d.get((i-1,),0)-i*v
-        for (j,),w in p.items():
-            d[i+j,]=d.get((i+j,),0)-b*v*w
-    return {k:v for k,v in d.items() if v}
+            d[i - 1,] = d.get((i - 1,), 0) - i * v
+        for (j,), w in p.items():
+            d[i + j,] = d.get((i + j,), 0) - b * v * w
+    return {k: v for k, v in d.items() if v}
 
 
 def forced(d):
-    require(set(d)=={'schema','linear','quadratic','forcing','interval','order','margin'},
-            'forced input keys')
-    a,b,q0,delta=[q(d[k]) for k in ('linear','quadratic','forcing','margin')]
-    l,u=map(q,d['interval'])
-    n=d['order']
-    require(type(n) is int and 3<=n<=8 and delta>0 and 0<q0 and 0<=b and 2*b<a and
-            q0+a+b<=Q(1,2) and -Q(1,2)<=l<u<=Q(1,2),'Picard or damping conditions failed')
-    A,B,C,K=map(lit,(a,b,q0,a-2*b))
-    F=f'(drive {A} {B} {C})'
-    lines=[Path(__file__).with_name('Shoot.lean').read_text(),
-           'namespace GlobalCheck','open LeanDog Set Metric','open scoped NNReal',
-           'set_option maxHeartbeats 10000000','set_option maxRecDepth 5000']
-    report={'scope':'unit-period forced scalar solution, unique and contracting in the proved tube',
-            'initial':d['interval'],'squared_contraction':str(1/(1+a-2*b))}
-    t=s.Symbol('t')
-    for name,v,side in [('lower',l,1),('upper',u,-1)]:
-        p=predict(a,b,q0,v,n,-side*delta)
-        dp={(i-1,):i*c for (i,),c in p.items() if i}
-        gap={k:side*w for k,w in residual(p,a,b,q0).items()}
-        lo,hi=enclosure(p,UNIT)
-        end=sum(p.values())
-        require(enclosure(gap,UNIT)[0]>0 and side*(end-v)>0 and lo>=-1 and hi<=1,
-                'inconclusive Taylor fence, adjust bracket, margin or order')
-        report[name]=dict(coefficients=[str(p.get((i,),0)) for i in range(n+1)],end=str(end),
-                          residual_margin=str(enclosure(gap,UNIT)[0]))
-        der=derivative(sum(s.Rational(c)*t**i for (i,),c in p.items()),[t],[],["(hasDerivAt_id' x0)"],'x0')
-        cond=f'd{name} x0 < {F} x0 ({name} x0)' if side==1 else f'{F} x0 ({name} x0) < d{name} x0'
-        lines += [f'def {name} (x0 : ℝ) := {expr(p)}', f'def d{name} (x0 : ℝ) := {expr(dp)}',
-                  f'theorem diff{name} (x0 : ℝ) : HasDerivAt {name} (d{name} x0) x0 := by',
-                  f'  convert {der} using 1 <;> (try funext w) <;> simp [{name},d{name}] <;> ring',
-                  f'theorem fence{name} (x0 : ℝ) (h : x0 ∈ Icc (0:ℝ) 1) : {cond} := by',
-                  '  have hl := h.1; have hu := h.2',*['  '+w for w in signs(UNIT)],
-                  f'  have pos : 0 < {expr(gap)} := by','    '+positive(gap,UNIT,True),
-                  f'  unfold drive {name} d{name}; linarith only [pos]']
-        if side==1:
-            g=p.copy()
-            g[0,]=g.get((0,),0)+1
-            lines += ['theorem bottom (x0 : ℝ) (h : x0 ∈ Icc (0:ℝ) 1) : -1 ≤ lower x0 := by',
-                      '  have hl := h.1; have hu := h.2',*['  '+w for w in signs(UNIT)],
-                      f'  have pos : 0 ≤ {expr(g)} := by','    '+positive(g,UNIT),
-                      '  unfold lower; linarith only [pos]']
+    require(
+        set(d)
+        == {"schema", "linear", "quadratic", "forcing", "interval", "order", "margin"},
+        "forced input keys",
+    )
+    a, b, q0, delta = [q(d[k]) for k in ("linear", "quadratic", "forcing", "margin")]
+    l, u = map(q, d["interval"])
+    n = d["order"]
+    require(
+        type(n) is int
+        and 3 <= n <= 8
+        and delta > 0
+        and 0 < q0
+        and 0 <= b
+        and 2 * b < a
+        and q0 + a + b <= Q(1, 2)
+        and -Q(1, 2) <= l < u <= Q(1, 2),
+        "Picard or damping conditions failed",
+    )
+    A, B, C, K = map(lit, (a, b, q0, a - 2 * b))
+    F = f"(drive {A} {B} {C})"
+    lines = [
+        Path(__file__).with_name("Shoot.lean").read_text(),
+        "namespace GlobalCheck",
+        "open LeanDog Set Metric",
+        "open scoped NNReal",
+        "set_option maxHeartbeats 10000000",
+        "set_option maxRecDepth 5000",
+    ]
+    report = {
+        "scope": "unit-period forced scalar solution, unique and contracting in the proved tube",
+        "initial": d["interval"],
+        "squared_contraction": str(1 / (1 + a - 2 * b)),
+    }
+    t = s.Symbol("t")
+    for name, v, side in [("lower", l, 1), ("upper", u, -1)]:
+        p = predict(a, b, q0, v, n, -side * delta)
+        dp = {(i - 1,): i * c for (i,), c in p.items() if i}
+        gap = {k: side * w for k, w in residual(p, a, b, q0).items()}
+        lo, hi = enclosure(p, UNIT)
+        end = sum(p.values())
+        require(
+            enclosure(gap, UNIT)[0] > 0
+            and side * (end - v) > 0
+            and lo >= -1
+            and hi <= 1,
+            "inconclusive Taylor fence, adjust bracket, margin or order",
+        )
+        report[name] = dict(
+            coefficients=[str(p.get((i,), 0)) for i in range(n + 1)],
+            end=str(end),
+            residual_margin=str(enclosure(gap, UNIT)[0]),
+        )
+        der = derivative(
+            sum(s.Rational(c) * t**i for (i,), c in p.items()),
+            [t],
+            [],
+            ["(hasDerivAt_id' x0)"],
+            "x0",
+        )
+        cond = (
+            f"d{name} x0 < {F} x0 ({name} x0)"
+            if side == 1
+            else f"{F} x0 ({name} x0) < d{name} x0"
+        )
+        lines += [
+            f"def {name} (x0 : ℝ) := {expr(p)}",
+            f"def d{name} (x0 : ℝ) := {expr(dp)}",
+            f"theorem diff{name} (x0 : ℝ) : HasDerivAt {name} (d{name} x0) x0 := by",
+            f"  convert {der} using 1 <;> (try funext w) <;> simp [{name},d{name}] <;> ring",
+            f"theorem fence{name} (x0 : ℝ) (h : x0 ∈ Icc (0:ℝ) 1) : {cond} := by",
+            "  have hl := h.1; have hu := h.2",
+            *["  " + w for w in signs(UNIT)],
+            f"  have pos : 0 < {expr(gap)} := by",
+            "    " + positive(gap, UNIT, True),
+            f"  unfold drive {name} d{name}; linarith only [pos]",
+        ]
+        if side == 1:
+            g = p.copy()
+            g[0,] = g.get((0,), 0) + 1
+            lines += [
+                "theorem bottom (x0 : ℝ) (h : x0 ∈ Icc (0:ℝ) 1) : -1 ≤ lower x0 := by",
+                "  have hl := h.1; have hu := h.2",
+                *["  " + w for w in signs(UNIT)],
+                f"  have pos : 0 ≤ {expr(g)} := by",
+                "    " + positive(g, UNIT),
+                "  unfold lower; linarith only [pos]",
+            ]
     lines.append(f"""
 theorem pic : IsPicardLindelof {F} (⟨0,le_rfl,zero_le_one⟩ : Icc (0:ℝ) 1)
     0 1 (1/2) (1/2) 1 := by
@@ -149,4 +199,4 @@ theorem result :
     nlinarith [sq_nonneg (y 0-z 0)]
 end GlobalCheck
 """)
-    return '\n'.join(lines),report
+    return "\n".join(lines), report

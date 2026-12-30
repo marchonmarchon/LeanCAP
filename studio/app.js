@@ -627,7 +627,12 @@ function resultPanel() {
     "radius",
     "scope",
     "stability",
-    "period","multiplier_bound","multiplierUpper","uniqueness","squared_contraction","period_pi",
+    "period",
+    "multiplier_bound",
+    "multiplierUpper",
+    "uniqueness",
+    "squared_contraction",
+    "period_pi",
     "exponent",
     "squared_radius",
     "radial_multiplier",
@@ -679,7 +684,12 @@ function resultPanel() {
   );
 }
 function editCase(title, note, more = "", buttons = "") {
-  const interval = ["leancap.flow/2", "leancap.section/2","leandog.refine/2","leandog.variational/2"].includes(active());
+  const interval = [
+    "leancap.flow/2",
+    "leancap.section/2",
+    "leandog.refine/2",
+    "leandog.variational/2",
+  ].includes(active());
   $("page").innerHTML =
     '<div class="grid"><div>' +
     more +
@@ -750,9 +760,23 @@ function certPage() {
         "leancap." + m + (["system", "spectrum"].includes(m) ? "/1" : "/2"),
       field,
     };
-    if(["track","energy","variational"].includes(m))d.schema="leandog."+m+"/2";
-    if(m==="track")Object.assign(d,{initial:model.initial,step:"1/32",steps:2,order:2});
-    if(m==="variational")Object.assign(d,{initial:model.initial,time:"1/4",steps:16,order:9,bits:96});
+    if (["track", "energy", "variational"].includes(m))
+      d.schema = "leandog." + m + "/2";
+    if (m === "track")
+      Object.assign(d, {
+        initial: model.initial,
+        step: "1/32",
+        steps: 2,
+        order: 2,
+      });
+    if (m === "variational")
+      Object.assign(d, {
+        initial: model.initial,
+        time: "1/4",
+        steps: 16,
+        order: 9,
+        bits: 96,
+      });
     if (m === "picard")
       Object.assign(d, {
         initial: model.initial,

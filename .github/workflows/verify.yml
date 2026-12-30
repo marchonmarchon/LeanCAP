@@ -31,6 +31,9 @@ jobs:
         shell: bash
         run: |
           source .venv/bin/activate
+          test "$(leandog --version)" = "$(leancap --version)"
+          python test202.py
+          python bench202.py
           lake env python test202proof.py
           lake env python test200proof.py
           lake env python test200.py --lean
