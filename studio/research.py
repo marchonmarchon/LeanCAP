@@ -36,6 +36,13 @@ def parse(b):
 
 def load_example(key):
     options = {
+        "brusselator": "203/brusselator",
+        "bautin": "203/bautin",
+        "cusp": "203/cusp",
+        "floquet": "203/floquet",
+        "lift": "203/lift",
+        "rational": "203/rational",
+        "ricker": "203/ricker",
         "forced": "202/forced",
         "track": "202/track",
         "logistic": "202/logistic",
@@ -254,6 +261,15 @@ def proofs(d):
 
 
 def compute(d, check=False):
+    if d["schema"] in ("leandog.hopf/2", "leandog.lift/2", "leandog.timed/2"):
+        from studio.analytic import hopf, lifted, timed
+
+        action = {
+            "leandog.hopf/2": hopf,
+            "leandog.lift/2": lifted,
+            "leandog.timed/2": timed,
+        }[d["schema"]]
+        return action(d), {}, {}
     if d["schema"] in ("leandog.variational/2", "leandog.refine/2"):
         from studio.integrate import variational, refine
 

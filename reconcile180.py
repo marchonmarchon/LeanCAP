@@ -216,6 +216,9 @@ def audit_bridge(d,xs,rows):
 
 
 def certificate(d):
+    if type(d) is dict and d.get("schema")=="leandog.floquet/2":
+        from studio.floquet import floquet
+        return floquet(d)
     if type(d) is dict and d.get("schema") in ("leandog.ricker/2","leandog.cusp/2"):
         from studio.alpha3 import cusp,ricker
         return (cusp if d["schema"]=="leandog.cusp/2" else ricker)(d)

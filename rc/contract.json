@@ -267,6 +267,50 @@
       "steps",
       "order",
       "bits"
+    ],
+    "leandog.hopf/2": [
+      "schema",
+      "point",
+      "field"
+    ],
+    "leandog.branch/2": [
+      "schema",
+      "b",
+      "offset",
+      "exp",
+      "saturation",
+      "shear",
+      "omega"
+    ],
+    "leandog.cusp/2": [
+      "schema",
+      "roots"
+    ],
+    "leandog.floquet/2": [
+      "schema",
+      "degree",
+      "curve",
+      "field",
+      "frequency"
+    ],
+    "leandog.lift/2": [
+      "schema",
+      "field",
+      "initial",
+      "features",
+      "time",
+      "steps",
+      "order",
+      "bits"
+    ],
+    "leandog.timed/2": [
+      "schema",
+      "section",
+      "denominator"
+    ],
+    "leandog.ricker/2": [
+      "schema",
+      "ratio"
     ]
   },
   "optional_fields": {

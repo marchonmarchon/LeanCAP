@@ -47,6 +47,15 @@ class Taylor:
             return slots[p]
 
         self.output = [[(c, slot(p)) for c, p in row] for row in self.rows]
+        # Compile constant scaling once. Keep the order of every rounding.
+        self.scaled = [
+            [
+                (c[0] >> bits if c[0] == c[1] and c[0] % self.S == 0 else None, c, m)
+                for c, m in row
+            ]
+            for row in self.output
+        ]
+        self.pairs = [tuple((j, k - j) for j in range(k + 1)) for k in range(order)]
         self.jac = []
         for row in self.rows:
             entries = {}
@@ -78,6 +87,30 @@ class Taylor:
             lo, hi = min(x * v, y * u), max(x * u, y * v)
         return lo >> self.bits, -((-hi) >> self.bits)
 
+    def field_value(self, box):
+        # Picard iteration needs only the field, without higher jet allocations.
+        mul = self.times
+        slots = [*box, (self.S, self.S)]
+        for i, j in self.nodes:
+            slots.append(mul(slots[i], slots[j]))
+        result = []
+        for row in self.scaled:
+            l = h = 0
+            for scale, c, m in row:
+                x, y = slots[m]
+                if scale is None:
+                    a, b = mul(c, (x, y))
+                    l += a
+                    h += b
+                elif scale >= 0:
+                    l += x * scale
+                    h += y * scale
+                else:
+                    l += y * scale
+                    h += x * scale
+            result.append((l, h))
+        return result
+
     def coeff(self, initial, degree):
         jets = [[v] for v in initial]
         jets.append([(self.S, self.S)] + [(0, 0)] * degree)
@@ -89,20 +122,29 @@ class Taylor:
                 left, right = jets[a], jets[b]
                 l = h = 0
                 # Symmetric convolution halves the work for squares.
-                for j in range((k // 2 + 1) if a == b else k + 1):
-                    x, y = mul(left[j], right[k - j])
-                    l += x
-                    h += y
-                    if a == b and 2 * j != k:
+                if a == b:
+                    for j in range((k + 1) // 2):
+                        x, y = mul(left[j], left[k - j])
+                        l += x
+                        h += y
+                    l += l
+                    h += h
+                    if k % 2 == 0:
+                        mid = left[k // 2]
+                        x, y = mul(mid, mid)
+                        l += x
+                        h += y
+                else:
+                    for j, r in self.pairs[k]:
+                        x, y = mul(left[j], right[r])
                         l += x
                         h += y
                 jets[i].append((l, h))
-            for i, row in enumerate(self.output):
+            for i, row in enumerate(self.scaled):
                 l = h = 0
-                for c, m in row:
+                for scale, c, m in row:
                     v = jets[m][k]
-                    if c[0] == c[1] and c[0] % self.S == 0:
-                        scale = c[0] >> self.bits
+                    if scale is not None:
                         x, y = v if scale >= 0 else (v[1], v[0])
                         l += scale * x
                         h += scale * y
@@ -118,8 +160,8 @@ class Taylor:
         tube = box
         for _ in range(12):
             nxt = []
-            for (l, h), j in zip(box, self.coeff(tube, 1)):
-                a, b = self.times((0, step[1]), j[1])
+            for (l, h), j in zip(box, self.field_value(tube)):
+                a, b = self.times((0, step[1]), j)
                 nxt.append((l + a, h + b))
             if all(c < a and b < d for (c, d), (a, b) in zip(tube, nxt)):
                 break
@@ -145,7 +187,7 @@ class Taylor:
 
         # Center the Euler part. Preserve cancellations between x and h*f(x).
         center = [((a + b) // 2,) * 2 for a, b in box]
-        drift = self.coeff(center, 1)
+        drift = self.field_value(center)
         endpoint = []
         for i, (jet, rem, row) in enumerate(zip(jets, bounds, self.rows)):
             v = rem[-1]
@@ -153,7 +195,7 @@ class Taylor:
                 a, b = self.times(v, step)
                 v = l + a, h + b
             a, b = self.times(v, step)
-            l, h = drift[i][1]
+            l, h = drift[i]
             a, b = self.times((a + l, b + h), step)
             a += center[i][0]
             b += center[i][0]
@@ -224,7 +266,24 @@ def integrate(d):
     return dict(status="interval enclosure · Python arithmetic", path=path)
 
 
-def shoot(d):
+def exp_bounds(x):
+    """Rational exponential bounds by Taylor and geometric majorant."""
+    require(abs(x) <= 256, "exponent outside enclosure budget")
+    # Truncate exp(|x|/256) then square eight times with directed rounding.
+    t = abs(x) / 256
+    v = term = Q(1)
+    for i in range(1, 25):
+        term = term * t / i
+        v += term
+    lo, hi = v, v + term * t / 25 * 2
+    S = 1 << 160
+    for _ in range(8):
+        lo = Q(lo * lo * S // 1, S)
+        hi = Q(-(-hi * hi * S // 1), S)
+    return (lo, hi) if x >= 0 else (1 / hi, 1 / lo)
+
+
+def shoot(d, clock=None):
     """All initial x in the bracket must cross y=0 in the same time window.
     Endpoint signs imply a periodic trajectory by the intermediate value theorem.
     A negative integral of divergence gives the planar transverse multiplier < 1.
@@ -262,11 +321,13 @@ def shoot(d):
 
     def passage(u, v):
         box = [(f.point(u)[0], f.point(v)[1]), (0, 0)]
-        require(f.coeff(box, 1)[1][1][0] > 0, "initial section not transverse")
-        start_speed = f.coeff(box, 1)[1][1][1]
+        start_speed = f.field_value(box)[1]
+        require(start_speed[0] > 0, "initial section not transverse")
+        start_speed = start_speed[1]
         first = True
         hits = []
-        acc = 0
+        acc = low = 0
+        tlo = thi = Q(0)
         for i in range(n):
             if i * dt == start:
                 require(box[1][1] < 0, "window begins too late or enclosure too wide")
@@ -279,12 +340,27 @@ def shoot(d):
             ):
                 if i != 0 or speeds[1][0] <= 0:
                     first = False
-            div = f.times(f.point(dt), divergence(tube))[1]
+            dl, div = f.times(f.point(dt), divergence(tube))
+            slow, fast = clock(tube, f) if clock else (1, 1)
+            require(slow > 0, "time change denominator crosses zero")
             if i * dt >= start:
                 require(speeds[1][0] > 0, "window lacks upward transversality")
                 if tube[1][0] <= 0 <= tube[1][1]:
-                    hits.append((tube[0], acc + max(0, div), i, speeds[1][0]))
+                    hits.append(
+                        (
+                            tube[0],
+                            acc + max(0, div),
+                            i,
+                            speeds[1][0],
+                            low + min(0, dl),
+                            tlo,
+                            thi + fast * dt,
+                        )
+                    )
             acc += div
+            low += dl
+            tlo += slow * dt
+            thi += fast * dt
         require(box[1][0] > 0 and hits, "crossing not enclosed")
         return (
             (min(x[0] for x, *_ in hits), max(x[1] for x, *_ in hits)),
@@ -292,6 +368,8 @@ def shoot(d):
             [str(hits[0][2] * dt), str((hits[-1][2] + 1) * dt)],
             first,
             Q(start_speed, min(h[3] for h in hits)),
+            min(h[4] for h in hits),
+            [str(hits[0][5]), str(hits[-1][6])],
         )
 
     a, *_ = passage(l, l)
@@ -306,7 +384,7 @@ def shoot(d):
     for _ in range(127):
         u, v = todo.pop()
         try:
-            image, bound, window, first, ratio = passage(u, v)
+            image, bound, window, first, ratio, lower, physical = passage(u, v)
         except ValueError:
             mid = (u + v) / 2
             todo.extend([(u, mid), (mid, v)])
@@ -317,23 +395,39 @@ def shoot(d):
                 window=window,
                 image=f.bounds([image])[0],
                 divUpper=str(Q(bound, f.S)),
+                divLower=str(Q(lower, f.S)),
+                physicalPeriod=physical,
                 halfPeriodExcluded=first,
                 # Liouville determinant times initial/final normal speed.
                 slopeUpper=str(ratio / (1 - Q(bound, f.S))) if bound < 0 else None,
             )
         )
         if not todo:
+            lo = min(Q(p["divLower"]) for p in pieces)
+            hi = max(Q(p["divUpper"]) for p in pieces)
+            ml = exp_bounds(lo)[0] if abs(lo) <= 256 else None
+            mh = exp_bounds(hi)[1] if abs(hi) <= 256 else None
             return dict(
+                periodBounds=[
+                    str(min(Q(p["physicalPeriod"][0]) for p in pieces)),
+                    str(max(Q(p["physicalPeriod"][1]) for p in pieces)),
+                ],
+                multiplierLower=str(ml) if ml else None,
+                floquetLog=[str(lo), str(hi)],
                 status="interval shooting · Python arithmetic",
                 endpoints=f.bounds([a, b]),
                 cover=pieces,
                 stability="attracting"
                 if all(Q(p["divUpper"]) < 0 for p in pieces)
+                else "repelling"
+                if lo > 0
                 else "unresolved",
                 period="minimal"
                 if all(p["halfPeriodExcluded"] for p in pieces)
                 else "return time, possibly a multiple",
-                multiplierUpper=str(max(1 / (1 - Q(p["divUpper"])) for p in pieces))
+                multiplierUpper=str(mh)
+                if mh
+                else str(max(1 / (1 - Q(p["divUpper"])) for p in pieces))
                 if all(Q(p["divUpper"]) < 0 for p in pieces)
                 else None,
                 uniqueness="unique in shooting bracket"

@@ -1,0 +1,25 @@
+{
+  "schema": "leandog.lift/2",
+  "field": [
+    [
+      [
+        "1",
+        0,
+        1
+      ]
+    ]
+  ],
+  "initial": [
+    "0"
+  ],
+  "features": [
+    [
+      "exp",
+      0
+    ]
+  ],
+  "time": "1/2",
+  "steps": 32,
+  "order": 8,
+  "bits": 96
+}

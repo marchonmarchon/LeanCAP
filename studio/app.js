@@ -629,6 +629,13 @@ function resultPanel() {
     "stability",
     "period",
     "multiplier_bound",
+    "criticality",
+    "crossingRate",
+    "cycleSide",
+    "quarticFocus",
+    "exponents",
+    "periodBounds",
+    "multiplierLower",
     "multiplierUpper",
     "uniqueness",
     "squared_contraction",
@@ -688,6 +695,9 @@ function editCase(title, note, more = "", buttons = "") {
     "leancap.flow/2",
     "leancap.section/2",
     "leandog.refine/2",
+    "leandog.lift/2",
+    "leandog.hopf/2",
+    "leandog.timed/2",
     "leandog.variational/2",
   ].includes(active());
   $("page").innerHTML =
@@ -703,7 +713,7 @@ function editCase(title, note, more = "", buttons = "") {
           ...(interval ? [] : [btn("preview", "Preview")]),
           btn(
             "check",
-            interval ? "Compute enclosure" : "Check with Lean",
+            active() === "leandog.hopf/2" ? "Check local conditions" : interval ? "Compute enclosure" : "Check with Lean",
             true,
           ),
           buttons,
