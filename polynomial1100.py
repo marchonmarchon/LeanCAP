@@ -220,8 +220,7 @@ def count(d):
         a=s.expand(e.xreplace(dict(zip(x,lift))))
         q=s.exquo(a,reduced,t)
         indent='    ' if i<n else '  '
-        L += [indent+'· change '+show(a,[t])+' = 0' if False else
-              indent+'· '+('change '+show(e,x,[show(u,[t]) for u in lift])+' = 0' if i<n else
+        L += [indent+'· '+('change '+show(e,x,[show(u,[t]) for u in lift])+' = 0' if i<n else
                             'change '+show(proj,x,[show(u,[t]) for u in lift])+' = t'),
               indent+'  linear_combination '+show(q,[t])+' * h']
     L += ['theorem result : {x | system x}.encard = '+str(len(intervals))+' := by',
@@ -267,7 +266,7 @@ def orbit(d):
               f'    (dv : HasDerivAt V ({lit(w)}*U t) t) (e : U t^2+V t^2=1) :',
               f'    HasDerivAt (fun z => c{i} (U z) (V z)) (f{i} '+rhs.replace(' u v',' (U t) (V t)')+') t := by',
               f'  have ht : HasDerivAt (fun z => c{i} (U z) (V z)) '+show(tangent,xy,['(U t)','(V t)'])+' t := by',
-              f'    unfold c{i}; convert {D} using 1 <;> try ring',
+              f'    unfold c{i}; convert {D} using 1 <;> (try simp only [Pi.mul_apply,Pi.pow_apply,Pi.add_apply]) <;> ring',
               '  have eq : '+show(tangent,xy,['(U t)','(V t)'])+f' = f{i} '+rhs.replace(' u v',' (U t) (V t)')+' := by',
               f'    unfold f{i} '+' '.join(f'c{k}' for k in range(n) if field[i].has(x[k])) if field[i].free_symbols else f'    unfold f{i}',
               '    linear_combination '+show(h,xy,['(U t)','(V t)'])+' * e',

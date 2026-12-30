@@ -1,0 +1,45 @@
+{
+  "schema": "leancap.investigation/1",
+  "doi": "10.1007/s11538-023-01225-5",
+  "states": [
+    "x",
+    "y",
+    "z"
+  ],
+  "point": [
+    "0",
+    "0",
+    "0"
+  ],
+  "bounds": {
+    "chi": [
+      "0",
+      "0.0001",
+      "1"
+    ]
+  },
+  "paper": {
+    "file": "chemotaxis-paper.R",
+    "language": "r",
+    "parameters": [
+      "e",
+      "v",
+      "w",
+      "q",
+      "chi"
+    ],
+    "locator": "https://doi.org/10.1007/s11538-023-01225-5 Eqs. 3, 14–20, large packing limit, linearized mode"
+  },
+  "code": {
+    "file": "chemotaxis-code.m",
+    "language": "matlab",
+    "parameters": [
+      "e",
+      "v",
+      "w",
+      "q",
+      "chi"
+    ],
+    "locator": "https://github.com/mileknz/RD_chemotaxis/blob/f42990fb637aff545ce4479abe07225b78cc620b/Fig9_eigenvalues.m#L12-L14 archived matrix times perturbation"
+  }
+}

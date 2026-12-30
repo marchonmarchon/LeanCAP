@@ -30,7 +30,11 @@ jobs:
       - name: Verify polynomial systems and periodic orbits
         run: |
           source .venv/bin/activate
+          python bench1100.py
           lake env python test1100.py --lean
+          leancap investigate investigations1100 /tmp/Investigation1100
+          (cd /tmp/Investigation1100 && sha256sum -c SHA256SUMS)
+          cat /tmp/Investigation1100/summary.csv
       - name: Check nonlinear and algebraic certificates
         run: |
           source .venv/bin/activate
@@ -97,8 +101,18 @@ jobs:
       - name: Verify lockfile stability
         run: git diff --exit-code -- lake-manifest.json lean-toolchain requirements.lock
 
+  replicate:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Independently reread journal sources
+        run: python3 study1100/recheck.py
+
   publish190:
-    needs: verify
+    needs: [verify, replicate]
     if: >-
       github.repository == 'marchonmarchon/LeanCAP' &&
       github.event_name == 'push' && github.ref == 'refs/heads/main' &&

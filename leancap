@@ -8,6 +8,9 @@ if sys.argv[1:2] and sys.argv[1] in ("reconcile","certify"):
     from reconcile180 import main
     main(command)
     raise SystemExit(0)
+elif sys.argv[1:2] == ["investigate"]:
+    del sys.argv[1]
+    from investigate1100 import main
 elif sys.argv[1:2] == ["audit"]:
     del sys.argv[1]
     from audit170 import main
@@ -24,6 +27,6 @@ elif sys.argv[1:2] and sys.argv[1] in ('trace','check-path','export-path','count
     from cap11 import main
 else:
     if len(sys.argv)==1 or sys.argv[1] in ('-h','--help'):
-        print('Spectral analysis: spectrum, batch, audit, reconcile, certify. Global counts: classify. Continuation commands: trace, check-path, export-path, inspect-path, count-path. Use leancap trace --help.')
+        print('Spectral analysis: spectrum, batch, audit, reconcile, certify, investigate. Global counts: classify. Continuation commands: trace, check-path, export-path, inspect-path, count-path. Use leancap trace --help.')
     from cap10 import main
 main()
