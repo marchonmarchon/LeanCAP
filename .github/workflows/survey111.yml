@@ -45,6 +45,20 @@ jobs:
               x <- pred(5,seed)
               y <- pred(3,seed)
               stopifnot(all(is.finite(x)),all(is.finite(y)),identical(x[1,],y[1,]),identical(x,pred(5,seed)))
+              # Independent vectorized reconstruction, columns sampled in package order.
+              set.seed(seed)
+              residual <- fit$residuals
+              err <- sapply(seq_len(6),function(j) vapply(seq_len(1000),function(i)sample(residual[,j],1),numeric(1)))
+              z <- c(1,x[1,])
+              zavg <- z+c(0,colMeans(err))
+              b <- fit$B
+              linear <- drop(z %*% b[,1:6])
+              base <- drop(zavg %*% b[,1:6])
+              nonlin <- drop(zavg %*% b[,7:12])
+              calc <- function(i) linear+base+nonlin*plogis(fit$Gammac[,1]*(x[1,i]-fit$Gammac[,2]))
+              e <- max(abs(c(x[2,]-calc(5),y[2,]-calc(3))))
+              cat('CHECK',e,'BASELINE',sprintf('%.10g',linear),'\\n')
+              stopifnot(e<1e-5)
               for(i in 1:6) cat('PAIR',seed,i,sprintf('%.12g',c(x[1,i],x[2,i],y[2,i],y[2,i]-x[2,i])),'\n')
               cat('FIRST_STEP_LINF',max(abs(x[1,]-paper)),'\n')
           }
@@ -55,6 +69,9 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends r-base-core r-cran-xts r-cran-quantmod r-cran-ks r-cran-matrixcalc r-cran-dosnow r-cran-mass r-cran-optimparallel > /tmp/deps
           git init -q starvars
-          git -C starvars fetch --depth=1 https://github.com/cran/starvars.git 49525dfc591c72162cac2cbc59abf30d05608450
-          git -C starvars checkout -q FETCH_HEAD
-          Rscript --vanilla study1110/forecast.R
+          for rev in 6baf13ef5e9388f56a7d28737db0df8713bab90e 49525dfc591c72162cac2cbc59abf30d05608450; do
+            git -C starvars fetch --depth=1 https://github.com/cran/starvars.git "$rev"
+            git -C starvars checkout -q FETCH_HEAD
+            echo "REV $rev"
+            Rscript --vanilla study1110/forecast.R
+          done
