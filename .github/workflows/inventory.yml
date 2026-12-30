@@ -68,11 +68,11 @@ jobs:
                   paths=git('ls-tree','-r','-z','--name-only',rev,'articles').decode().split(chr(0))
               index=defaultdict(lambda:[[],[]])
               for path in paths:
-                  if not re.fullmatch(r'articles/RJ-20\d\d-\d{3}/[^/]+\.(?:tex|R)',path):continue
+                  if not re.fullmatch(r'articles/RJ-20\d\d-\d{3}/[^/]+\.(?:tex|zip)',path):continue
                   _,k,p=path.split('/')
                   if p.lower() in ('rjwrapper.tex','preamble.tex','readme.r'):continue
-                  index[k][int(p.endswith('.R'))].append(p)
-              return [(k,min(a),min(b)) for k,(a,b) in sorted(index.items(),reverse=True) if len(a)==1 and len(b)==1]
+                  index[k][int(p.endswith('.zip'))].append(p)
+              return [(k,min(a),min(b)) for k,(a,b) in sorted(index.items(),reverse=True) if len(a)==1 and len(b)==1 and 'RJ-2017'<=k<'RJ-2024']
           
           def fetch(row):
               k,a,b=row[:3]
@@ -81,7 +81,16 @@ jobs:
                       try:return get(base+k+'/'+urllib.parse.quote(p))
                       except Exception:
                           if attempt==2:raise
-              return compare(k,a,b,source(a),source(b))
+              paper=source(a)
+              data=source(b)
+              if len(data)>20000000:return
+              with zipfile.ZipFile(io.BytesIO(data)) as z:
+                  files=[p for p in z.infolist() if p.filename.lower().endswith('.r') and
+                         '__MACOSX' not in p.filename and p.file_size<=600000 and 'readme' not in p.filename.lower()]
+                  if not files:return
+                  r=min(files,key=lambda p:(Path(p.filename).stem.lower()!=Path(a).stem.lower(),-p.file_size,p.filename))
+                  hit=compare(k,a,b,paper,z.read(r))
+                  if hit:return hit+[r.filename,hashlib.sha256(data).hexdigest()]
           
           def screen():
               rows=inventory()
@@ -97,9 +106,8 @@ jobs:
                               print('DATA',json.dumps(result,separators=(',',':')),flush=True)
                               count+=1
                           else:print('NONE',row[0])
-                      if count>=75:break
+                      if count>=82:break
               print('TOTAL',count)
           
           screen()
-          assert len(inventory())>0
           PY
