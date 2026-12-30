@@ -50,7 +50,7 @@ def main():
     print('SAME_SUFFIX',json.dumps({k:v for k,v in results.items() if v},separators=(',',':')))
     print('PAPERS WITH MATCHED CALL TEXT',sum(bool(v) for v in results.values()))
     if len(sys.argv)>1:
-        with open(sys.argv[1],'x') as out:json.dump(results,out,indent=2)
+        with open(sys.argv[1],'x') as out:json.dump({k:v for k,v in results.items() if v},out,indent=2)
 
 
 if __name__=='__main__': main()

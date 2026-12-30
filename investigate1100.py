@@ -96,7 +96,7 @@ def run(folder,out,preview=False):
 
 def main():
     ap=argparse.ArgumentParser(prog='leancap investigate',description=__doc__)
-    ap.add_argument('folder',type=Path)
+    ap.add_argument('folder',type=Path,help='input directory containing investigation manifests and source files')
     ap.add_argument('output',type=Path)
     ap.add_argument('--preview',action='store_true')
     args=ap.parse_args()
