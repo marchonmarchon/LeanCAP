@@ -12,7 +12,7 @@
     "leancap.fold/1": ["schema", "model", "sha256", "pivot", "center", "inverse", "radius"],
     "leancap.atlas/1": ["schema", "model", "sha256", "charts", "seams", "folds", "requested", "stop", "unresolved"]
   },
-  "optional_fields": {"leancap.normal/1":["tolerance"],"leancap.enclose/1":["errors"],"leancap.spectrum/1":["offset"],"leancap.planar/1":["box"]},
+  "optional_fields": {"leancap.normal/1":["tolerance"],"leancap.enclose/1":["errors","exact"],"leancap.spectrum/1":["offset"],"leancap.planar/1":["box"]},
   "commands": ["discover","inspect","export","verify","trace","inspect-path","export-path","check-path","count-path","classify","spectrum","batch"],
   "imports": ["LeanCAP.Engine","LeanCAP.Atlas"],
   "public": ["LeanCAP.Cert.Model","LeanCAP.Cert.Data","LeanCAP.Cert.augment","LeanCAP.Engine.fold","LeanCAP.Atlas.Chart","LeanCAP.Atlas.Valid","LeanCAP.Atlas.region","LeanCAP.Atlas.traces","LeanCAP.Atlas.seam","LeanCAP.Atlas.step","LeanCAP.Atlas.isolate"],

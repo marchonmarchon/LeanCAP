@@ -6,7 +6,7 @@ Given a finite system F(x,p) = 0 and an approximate point, LeanCAP can isolate a
 
 ## Mathematical verification in 1.6
 
-See [ENGINE160.md](ENGINE160.md) for spectral bounds in up to eight variables, coefficient uncertainty, three exact bifurcation families and batch verification. After installing, run `leancap batch examples160/published results` to check twelve published systems.
+See [ENGINE160.md](ENGINE160.md) for exact nominal spectra and spectral bounds in up to eight variables, coefficient uncertainty, three exact bifurcation families and batch verification. After installing, run `leancap batch examples160/published results` to check twelve published systems.
 
 ## Jacobians and spectral stability
 
@@ -32,7 +32,7 @@ Run all remaining commands in **Ubuntu**, including the download. This avoids co
 
 ### Install and verify on Ubuntu or WSL
 
-Download the supplied LeanCAP-v1.6.0.zip and its .sha256 sidecar. Put both in your Linux home directory. From WSL you can copy them from your Windows Downloads folder first. This block assumes a fresh installation.
+This block downloads the tagged release and assumes a fresh installation. If you already have the verified source ZIP, extract it and follow the existing checkout instructions below.
 
 ```bash
 (
@@ -47,9 +47,7 @@ Download the supplied LeanCAP-v1.6.0.zip and its .sha256 sidecar. Put both in yo
     curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
     sh elan-init.sh -y --default-toolchain none
   fi
-  cp "$HOME/LeanCAP-v1.6.0.zip" "$HOME/LeanCAP-v1.6.0.zip.sha256" .
-  sha256sum -c LeanCAP-v1.6.0.zip.sha256
-  unzip -q LeanCAP-v1.6.0.zip
+  git clone --depth 1 --branch v1.6.0 https://github.com/marchonmarchon/LeanCAP.git
   cd LeanCAP
   sha256sum -c SHA256SUMS
   elan toolchain install "$(cat lean-toolchain)"
@@ -99,7 +97,7 @@ Keep this directory in place. Reinstall after moving it.
 
 ## Install from an existing checkout and reproduce
 
-If you already cloned the repository, skip the ZIP download. From the project root with the prerequisites above installed, run
+Use the v1.6.0 checkout or the extracted release archive. From the project root with the prerequisites above installed, run
 
     elan toolchain install "$(cat lean-toolchain)"
     lean --version
@@ -176,7 +174,7 @@ Use fresh output paths. Compare the generated original equations to the intended
 
 ## Full historical suite
 
-With the environment activated, run **lake env bash verify.sh** after normal installation. For the cached route use **LEAN_PATH="$(cat .venv/lean-path)" bash verify.sh**. This rebuilds 94 modules and runs the audits and regressions, including the dedicated large-system benchmarks. Allow substantially more time and memory than the default engine installation. CI runs this suite on main, tags and manual dispatch.
+With the environment activated, run **lake env bash verify.sh** after normal installation. For the cached route use **LEAN_PATH="$(cat .venv/lean-path)" bash verify.sh**. This rebuilds 99 modules and runs the audits and regressions, including the dedicated large-system benchmarks. Allow substantially more time and memory than the default engine installation. CI runs this suite on main, tags and manual dispatch.
 
 ## Citation and verification
 

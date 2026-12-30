@@ -13,6 +13,7 @@ def run():
         try:generate(json.dumps(d))
         except ValueError:return
         raise AssertionError(d)
+    reject(read("jordan")|dict(exact="false"))
     nominal=read('hopf')
     for t in [['-1','0'],['2','0'],['0','3'],[0,0],['0']]:
         reject(nominal|dict(tolerance=t))
@@ -34,9 +35,9 @@ def run():
         else:
             assert 'nominal_positive_root' in data
     assert generate(json.dumps(v))[1]['real_part']==['-9/2','-3/2']
-    print('PASS 20 rejection controls, 12 published model proposals and interval endpoints',flush=True)
+    print('PASS 21 rejection controls, 12 published model proposals and interval endpoints',flush=True)
     if '--lean' in sys.argv:
-        for k,old,new in [('hopf','199/100','-1'),('rounding','(-3/2)','(-2)'),
+        for k,old,new in [('jordan','(4)*z^0','(5)*z^0'),('hopf','199/100','-1'),('rounding','(-3/2)','(-2)'),
                            ('published/LorenzStenflo','(62/11)','(63/11)')]:
             src,_=generate(json.dumps(read(k)))
             verify(src,spectral=True,extension=True)

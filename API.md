@@ -57,3 +57,5 @@ The command `leancap spectrum INPUT [--emit NEW.lean] [--preview]` uses leancap.
 ## Added in 1.6.0
 
 The spectrum command accepts leancap.enclose/1, leancap.normal/1 and leancap.cubic-box/1. The command `leancap batch INPUT_DIRECTORY NEW_DIRECTORY` verifies a directory of spectrum-compatible JSON files. [ENGINE160.md](ENGINE160.md) defines limits, guarantees and output. Existing spectrum inputs are unchanged.
+
+In leancap.enclose/1, optional boolean exact requests the polynomial for the set of nominal eigenvalues. Its coefficients are rational strings in descending degree order. This has no effect on the scope of the entrywise perturbation bound.

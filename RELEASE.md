@@ -2,7 +2,7 @@
 
 Dedicated to Mosche and Mitzie.
 
-This local source distribution adds three proof modules, three input schemas and a batch verifier. See [ENGINE160.md](ENGINE160.md) for the supported families and exact limitations. The prior spectral, classification, continuation and fold commands remain available. A release archive does not imply hosted CI, publication or DOI registration.
+This release adds three proof modules, three input schemas and a batch verifier. Its optional exact spectrum proof characterizes the entire set of nominal complex eigenvalues. See [the verification guide](https://github.com/marchonmarchon/LeanCAP/blob/v1.6.0/ENGINE160.md) for the supported families and exact limitations. The prior spectral, classification, continuation and fold commands remain available. A release archive does not imply hosted CI, publication or DOI registration.
 
 ## LeanCAP 1.5.0
 

@@ -39,6 +39,7 @@ jobs:
           lake env python test140.py --lean
           lake env python test150.py --lean
           lake env python test160.py --lean
+          python check_exact.py --lean
           lake env bash -ec 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean AuditEngine160.lean; lean --run Replay160.lean'
           leancap batch examples160/published /tmp/Published160
           leancap batch examples160 /tmp/Examples160
@@ -69,3 +70,30 @@ jobs:
           sha256sum -c SHA256SUMS
       - name: Verify lockfile stability
         run: git diff --exit-code -- lake-manifest.json lean-toolchain requirements.lock
+
+  publish160:
+    needs: verify
+    if: >-
+      github.repository == 'marchonmarchon/LeanCAP' &&
+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      github.event.before == '34567e756996f395fb9f51da3a5e049ec86bfcf8' &&
+      github.event.head_commit.message == 'Release LeanCAP v1.6.0 with checked exact nominal spectra'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Reconstruct the tested archive
+        run: |
+          sha256sum -c SHA256SUMS
+          python3 rc/package.py LeanCAP-v1.6.0.zip
+          sha256sum LeanCAP-v1.6.0.zip > LeanCAP-v1.6.0.zip.sha256
+          sed '/^## LeanCAP 1.5.0/,$d' RELEASE.md > notes.md
+      - name: Publish v1.6.0 at the tested commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          gh release create v1.6.0 --target "$GITHUB_SHA" --title "LeanCAP v1.6.0" --notes-file notes.md LeanCAP-v1.6.0.zip LeanCAP-v1.6.0.zip.sha256

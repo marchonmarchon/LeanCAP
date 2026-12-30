@@ -9,6 +9,7 @@ run_cmd do
       for c in data.constants do
         if c.isAxiom then throwError "generated axiom"
         if let .thmInfo _ := c then
+          count := count + 1
           let s := (((CollectAxioms.collect c.name).run env).run {}).2
           for a in s.axioms do
             unless #[`propext,`Classical.choice,`Quot.sound].contains a do
@@ -18,6 +19,8 @@ run_cmd do
               unless s.visited.contains `LeanCAP.Robust.cubicBox || s.visited.contains `LeanCAP.Robust.cubicGrowth do
                 throwError "missing cubic interval proof"
             else if env.contains `GlobalCheck.M then
+              if env.contains `GlobalCheck.spectralP && !(s.visited.contains `LeanCAP.Enclose.exactSpectrum) then
+                throwError "missing exact spectrum proof"
               for dep in [`GlobalCheck.jacobian,`GlobalCheck.equilibrium,`LeanCAP.Enclose.enclose,
                   `LeanCAP.Enclose.disc] do
                 unless s.visited.contains dep do throwError "missing {dep}"

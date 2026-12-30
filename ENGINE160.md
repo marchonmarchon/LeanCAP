@@ -24,6 +24,14 @@ The proof chooses a largest-magnitude component of a nonzero complex eigenvector
 
 In dimensions up to five the engine may also propose a positive real eigenvalue for the nominal matrix. SymPy finds an exact polynomial factor of degree at most four and a candidate vector. Lean checks a sign bracket, a coordinate equal to one, and the matrix equation at every real root in that bracket. The output nominal_positive_root applies only to M. Its absence implies nothing about stability. The generic enclosure theorem itself has no dimension limit. The CLI limits bound model size, without guaranteeing every legal input finishes.
 
+## Exact complex spectrum
+
+Run `leancap spectrum examples160/jordan.json`. Setting `"exact": true` on an enclosure also returns `nominal_spectrum_polynomial` in descending coefficient order. Its complex zero set equals the eigenvalue set of the nominal Jacobian M. This is an implicit algebraic description. It does not isolate each complex root, certify algebraic multiplicities or describe the exact spectrum of every perturbed matrix.
+
+For example, the four-state test combines a defective block at −2 with a rotation. The answer [1,4,5,4,4] represents (z+2)²(z²+1), so the distinct eigenvalues are −2 and ±i. For repeated diagonal entries the polynomial can have smaller degree than the characteristic polynomial.
+
+SymPy proposes a Smith decomposition of M−zI over rational polynomials. Lean verifies identities for every complex z. The identity L(z)(M−zI) = p(z)I forces p(z) = 0 at every eigenvalue. Conversely (M−zI)v(z) = p(z)u(z) and w(z)ᵀv(z) = 1 supply a nonzero eigenvector at every zero. The transpose here has no conjugation. Lean does not need to trust the decomposition. This opt-in step can be expensive for dense matrices.
+
 ## Cubic coefficient uncertainty
 
 For a monic polynomial z³ + xz² + yz + w, supply three closed intervals for x, y and w, respectively. See examples160/cubic.json and negative.json. The schema is leancap.cubic-box/1 with a coefficients array of three pairs of rational strings. Positive lower endpoints and lower(x) lower(y) > upper(w) certify strict stability. A negative upper(w) certifies growth. Other boxes are rejected as inconclusive. The input intervals must already enclose the coefficients of the desired characteristic polynomial. No mapping from an external model is assumed verified.
@@ -46,6 +54,7 @@ The twelve inputs under examples160/published use the [dysts benchmark](https://
 
     export LEAN_PATH="$PWD:$(cat .venv/lean-path)"
     python test160.py --lean
+    python check_exact.py --lean
     lean AuditEngine160.lean
     lean --run Replay160.lean
     leancap batch examples160 controls

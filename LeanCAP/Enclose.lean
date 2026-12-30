@@ -84,3 +84,37 @@ theorem witness (M : Mat n) (l h : ℝ) (p : ℝ → ℝ) (v : ℝ → Fin n →
     simpa using eq
 
 end LeanCAP.Enclose
+
+namespace LeanCAP.Enclose
+open Finset
+variable {n : ℕ}
+
+/-- A left inverse up to a polynomial scale excludes all spurious eigenvalues.
+A normalized polynomial vector realizes every zero, including multiple zeros. -/
+theorem exactSpectrum (M : Mat n) (p : ℂ → ℂ)
+    (L : ℂ → Fin n → Fin n → ℂ) (u v w : ℂ → Fin n → ℂ)
+    (left : ∀ z i j, (∑ k, L z i k * (M k j : ℂ)) - z * L z i j =
+      if i = j then p z else 0)
+    (unit : ∀ z, ∑ i, w z i * v z i = 1)
+    (right : ∀ z i, (∑ j, (M i j : ℂ) * v z j) - z * v z i = p z * u z i) :
+    ∀ z, Eigen M z ↔ p z = 0 := by
+  intro z
+  constructor
+  · rintro ⟨x,⟨i,hi⟩,hx⟩
+    have key : p z * x i = 0 := by
+      calc
+        p z * x i = ∑ j, (if i = j then p z else 0) * x j := by simp [ite_mul]
+        _ = ∑ j, ((∑ k, L z i k * (M k j : ℂ)) - z * L z i j) * x j := by
+          simp_rw [left]
+        _ = 0 := by
+          simp_rw [sub_mul, sum_sub_distrib, sum_mul, mul_assoc]
+          rw [sum_comm]
+          simp_rw [← mul_sum, hx, mul_left_comm (L z i _) z]
+          simp [mul_sum]
+    exact (mul_eq_zero.mp key).resolve_right hi
+  · intro h
+    refine ⟨v z,?_,fun i => sub_eq_zero.mp ?_⟩
+    · by_contra! hz
+      simpa [hz] using unit z
+    · rw [right,h,zero_mul]
+end LeanCAP.Enclose

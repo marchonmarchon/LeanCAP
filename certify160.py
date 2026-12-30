@@ -12,7 +12,7 @@ def lookup(names,values):
     return els
 
 
-def enclosure(text):
+def enclosure(text, exact=False):
     p,R,rows=parse(text,enclosure=True)
     if any(x<0 for row in R for x in row):
         raise ValueError("errors must be nonnegative")
@@ -29,19 +29,27 @@ def enclosure(text):
     pre.append(matrix('R',R))
     claim=f'Enclosed M R ({lo}) ({hi})'
     pre.extend([f'theorem bounds : {claim} := by',
-                '  apply enclose','  intro i','  fin_cases i <;> norm_num [radius, M, R, Fin.sum_univ_succ]',
-                f'theorem result : Equilibrium ∧ Jacobian ∧ {claim} :=',
-                '  ⟨equilibrium,jacobian,bounds⟩','#print axioms result','end','end GlobalCheck',''])
+                '  apply enclose','  intro i','  fin_cases i <;> norm_num [radius, M, R, Fin.sum_univ_succ]'])
     extra={}
+    proofs=['equilibrium','jacobian','bounds']
+    if exact:
+        from exact160 import certificate
+        lines,goal,coeffs=certificate(M,lookup)
+        pre.extend(lines)
+        claim+=f' ∧ ({goal})'
+        proofs.append('complete')
+        extra['nominal_spectrum_polynomial']=coeffs
     if hi>0 and n<=5:
         from witness160 import propose
         proof=propose(M)
         if proof:
             lines,goal,bracket=proof
-            pre[-6:-4]=lines+[
-                f'theorem result : Equilibrium ∧ Jacobian ∧ {claim} ∧ ({goal}) :=',
-                '  ⟨equilibrium,jacobian,bounds,positive⟩']
+            pre.extend(lines)
+            claim+=f' ∧ ({goal})'
+            proofs.append('positive')
             extra['nominal_positive_root']=bracket
+    pre.extend([f'theorem result : Equilibrium ∧ Jacobian ∧ {claim} :=',
+                '  ⟨'+','.join(proofs)+'⟩','#print axioms result','end','end GlobalCheck',''])
     return '\n'.join(pre),dict(**extra,jacobian=[list(map(str,row)) for row in M],radii=list(map(str,radii)),
         real_part=[str(lo),str(hi)],claim='Enclosed')
 
@@ -123,6 +131,11 @@ def generate(text):
         return family(d)
     if d.get('schema')=='leancap.spectrum/1':
         return proposal(text)
+    if d.get('schema')=='leancap.enclose/1' and 'exact' in d:
+        exact=d.pop('exact')
+        if type(exact) is not bool:
+            raise ValueError('exact must be a boolean')
+        return enclosure(json.dumps(d),exact)
     return enclosure(text)
 
 
