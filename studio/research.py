@@ -37,6 +37,7 @@ def parse(b):
 def load_example(key):
     options = {
         "brusselator": "203/brusselator",
+        "coupledHopf": "203/coupledHopf",
         "bautin": "203/bautin",
         "cusp": "203/cusp",
         "floquet": "203/floquet",

@@ -268,6 +268,7 @@ def integrate(d):
 
 def exp_bounds(x):
     """Rational exponential bounds by Taylor and geometric majorant."""
+    x = Q(x)
     require(abs(x) <= 256, "exponent outside enclosure budget")
     # Truncate exp(|x|/256) then square eight times with directed rounding.
     t = abs(x) / 256

@@ -75,6 +75,10 @@ def check_section(key, mu):
     assert Q(p["image"][0]) <= x <= Q(p["image"][1])
     assert Q(p["window"][0]) <= t <= Q(p["window"][1])
     assert v <= Q(p["divUpper"]) < 0
+    assert Q(p["divLower"]) <= v
+    assert Q(r["multiplierLower"]) <= math.exp(v) <= Q(r["multiplierUpper"])
+    assert Q(r["periodBounds"][0]) <= t <= Q(r["periodBounds"][1])
+    assert r["period"] == "minimal" and r["uniqueness"] == "unique in shooting bracket"
     print("PASS independent shooting", mu, len(parts), x, t, math.exp(v), flush=True)
 
 

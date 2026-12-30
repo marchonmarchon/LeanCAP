@@ -108,6 +108,36 @@ def run():
                 assert page.evaluate(
                     "document.documentElement.scrollWidth <= innerWidth+1"
                 ), i
+            page.set_viewport_size({"width": 1380, "height": 920})
+            for key in (
+                "brusselator",
+                "coupledHopf",
+                "rational",
+                "lift",
+                "floquet",
+                "bautin",
+                "cusp",
+                "ricker",
+            ):
+                page.select_option("#example", key)
+                ready()
+                symbolic = key in ("floquet", "bautin", "cusp", "ricker")
+                click("preview" if symbolic else "check")
+                expected = (
+                    "unverified proposal"
+                    if symbolic
+                    else (
+                        "Python algebra"
+                        if key in ("brusselator", "coupledHopf")
+                        else "Python arithmetic"
+                    )
+                )
+                assert expected in page.inner_text("#evidence"), key
+                click("publish")
+                with page.expect_download() as artefact:
+                    click("zip")
+                assert artefact.value.failure() is None
+            print("PASS all eight Alpha 3 examples and evidence exports")
             browser.close()
         http.shutdown()
     print(

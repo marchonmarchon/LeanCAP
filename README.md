@@ -2,11 +2,11 @@
 
 *Dedicated to Mosche and Mitzie.*
 
-Given a finite system F(x,p) = 0 and an approximate point, LeanCAP can isolate a simple fold or certify a connected union of solution arcs. Python proposes certificates. Lean checks the mathematics of each accepted certificate. See [the v1.0 methods manuscript](manuscript/LeanCAP.pdf) and [the public contract](API.md).
+Given a finite system F(x,p) = 0 and an approximate point, LeanDog can isolate a simple fold or certify a connected union of solution arcs. Python proposes certificates. Lean checks the mathematics of each accepted certificate. See [the v1.0 methods manuscript](manuscript/LeanCAP.pdf) and [the public contract](API.md).
 
 ## LeanDog 2.0 Alpha 3
 
-Read the [mathematics and benchmarks](ALPHA2.md). The historical repository name, Lean namespace and earlier model schemas remain compatible.
+Read the [Alpha 3 methods and tests](ALPHA3.md) and [Alpha 2 foundations](ALPHA2.md). The historical repository name, Lean namespace and earlier model schemas remain compatible.
 
 After installation run `source .venv/bin/activate` and `leandog studio`. Open the local URL printed by the command. Read the [studio walkthrough and evidence limits](STUDIO.md) for model exploration, source comparison, independent review and batch studies. The stable release remains [1.11.0](https://github.com/marchonmarchon/LeanCAP/releases/tag/v1.11.0).
 

@@ -201,5 +201,3 @@ class Taylor:
 
     def bounds(self, box):
         return [[str(Q(l, self.S)), str(Q(h, self.S))] for l, h in box]
-
-

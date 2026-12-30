@@ -631,6 +631,7 @@ function resultPanel() {
     "multiplier_bound",
     "criticality",
     "crossingRate",
+    "firstLyapunov",
     "cycleSide",
     "quarticFocus",
     "exponents",

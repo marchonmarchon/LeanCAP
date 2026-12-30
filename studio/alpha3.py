@@ -150,6 +150,7 @@ theorem result (x : ℝ) : (f {A} {B} x=0 ↔ x={X} ∨ x={Y} ∨ x={Z}) ∧
   · unfold f
     convert ((((hasDerivAt_id' x).const_mul {B}).const_add {A}).sub
       ((hasDerivAt_id' x).pow 3)) using 1 <;> (try funext w) <;> simp <;> ring
+end
 end GlobalCheck
 """
     return src, dict(
