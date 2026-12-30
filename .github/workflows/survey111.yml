@@ -11,91 +11,42 @@ jobs:
     steps:
       - name: Collect and check numerical reporting
         run: |
-          set -eo pipefail
-          mkdir -p study1110
-          cat > study1110/limit.R <<'RCONTROL'
-          # Synthetic linear limit. No refitting or historical data needed.
-          source('starvars/R/predict.VLSTAR.R')
-          test <- function(n, samples){
-            r <- 2*n+10
-            state <- matrix(0,r,n)
-            design <- cbind(1,state)
-            B <- matrix(0,n+1,2*n)
-            B[1,1:n] <- seq_len(n)
-            mock <- list(Data=list(state,design), p=1, constant=TRUE, exo=NULL,
-                         Gtilde=list(rbind(diag(n),diag(n)/2)), B=B,
-                         Bhat=matrix(0,1,n,dimnames=list(NULL,paste0("y",seq_len(n)))),
-                         residuals=matrix(0,r,n), Omega=diag(n), st=rep(0,r),
-                         Gammac=cbind(rep(1,n),rep(0,n)))
-            set.seed(19)
-            ans <- predict.VLSTAR(mock,n.ahead=2,st.num=1,method="bootstrap",B=samples)
-            y <- unname(sapply(ans$forecasts,function(x)x[,1]))
-            stopifnot(all(y[1,]==seq_len(n)),all(y[2,]==2*seq_len(n)))
-            cat('CONTROL',n,samples,paste(y[1,],collapse=','),paste(y[2,],collapse=','),'\n')
-          }
-          for(n in c(3,4,6))for(B in c(2,31,1000))test(n,B)
-          RCONTROL
-          cat > study1110/forecast.R <<'RS'
-          # Paired bootstrap predictions on a single estimated model.
-          options(warn=1)
-          library(zoo)
-          library(xts)
-          library(matrixcalc)
-          library(foreach)
-          library(doSNOW)
-          library(ks)
-          library(quantmod)
-          vech <- matrixcalc::vech
-          # Column naming only. Avoid the unrelated lessR graphics dependencies.
-          to <- function(prefix,n,same.size) paste0(prefix,seq_len(n))
-          for (file in c('rcov','misc','startingVLSTAR','VLSTAR','predict.VLSTAR'))
-              source(paste0('starvars/R/',file,'.R'),local=.GlobalEnv)
-          load('starvars/data/techprices.RData')
-          set.seed(261088)
-          techchol <- rcov(techprices,freq='monthly',make.ret=TRUE,cholesky=TRUE)[['Cholesky Factors']]
-          st <- lag(techchol,1)[-1,]
-          cat('DATA',dim(techchol),'\n')
-          init <- startingVLSTAR(techchol[-1,],p=1,m=2,st=st[,5],n.combi=20,singlecgamma=FALSE,ncores=4)
-          fit <- VLSTAR(techchol[-1,],p=1,m=2,st=st[,5],starting=init,method='NLS',n.iter=30,ncores=4)
-          pred <- function(idx,seed,B=1000){
-              set.seed(seed)
-              z <- predict.VLSTAR(fit,n.ahead=2,st.num=idx,method='bootstrap',B=B)
-              sapply(z$forecasts,function(x)x[,1])
-          }
-          paper <- c(8.370493,3.131276,3.508982,5.188099,1.794161,3.381696)
-          for(seed in c(261088,111,312,2001,51)){
-              x <- pred(5,seed)
-              y <- pred(3,seed)
-              stopifnot(all(is.finite(x)),all(is.finite(y)),identical(x[1,],y[1,]),identical(x,pred(5,seed)))
-              # Independent vectorized reconstruction, columns sampled in package order.
-              set.seed(seed)
-              residual <- fit$residuals
-              err <- sapply(seq_len(6),function(j) vapply(seq_len(1000),function(i)sample(residual[,j],1),numeric(1)))
-              z <- c(1,x[1,])
-              zavg <- z+c(0,colMeans(err))
-              b <- fit$B
-              linear <- drop(z %*% b[,1:6])
-              base <- drop(zavg %*% b[,1:6])
-              nonlin <- drop(zavg %*% b[,7:12])
-              calc <- function(i) linear+base+nonlin*plogis(fit$Gammac[,1]*(x[1,i]-fit$Gammac[,2]))
-              e <- max(abs(c(x[2,]-calc(5),y[2,]-calc(3))))
-              cat('RESAMPLED_LINEAR',seed,sprintf('%.12g',base),'\n')
-              cat('CHECK',e,'BASELINE',sprintf('%.10g',linear),'\n')
-              stopifnot(e<1e-5)
-              for(i in 1:6) cat('PAIR',seed,i,sprintf('%.12g',c(x[1,i],x[2,i],y[2,i],y[2,i]-x[2,i])),'\n')
-              cat('FIRST_STEP_LINF',max(abs(x[1,]-paper)),'\n')
-          }
-          print(sessionInfo())
-          RS
-          set -eu
-          export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 TZ=UTC
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends r-base-core r-cran-xts r-cran-quantmod r-cran-ks r-cran-matrixcalc r-cran-dosnow r-cran-mass r-cran-optimparallel > /tmp/deps
-          git init -q starvars
-          for rev in 6baf13ef5e9388f56a7d28737db0df8713bab90e 49525dfc591c72162cac2cbc59abf30d05608450; do
-            git -C starvars fetch --depth=1 https://github.com/cran/starvars.git "$rev"
-            git -C starvars checkout -q FETCH_HEAD
-            echo "REV $rev"
-            Rscript --vanilla study1110/limit.R
-            Rscript --vanilla study1110/forecast.R
-          done
+          python3 - <<'PY'
+          import re,sys,json,subprocess,tempfile,hashlib,concurrent.futures
+          from pathlib import Path
+          from fractions import Fraction
+          from urllib.request import urlopen
+          def sample(pair):
+              repo,step=pair
+              assert re.fullmatch(r'[\w.-]+/[\w.-]+',repo)
+              with tempfile.TemporaryDirectory() as td:
+                  def git(*args):
+                      return subprocess.check_output(['git','-C',td,*args],timeout=70,stderr=subprocess.DEVNULL)
+                  git('init','-q')
+                  git('fetch','--depth=1','--filter=blob:none','https://github.com/'+repo+'.git','HEAD')
+                  sha=git('rev-parse','FETCH_HEAD').decode().strip()
+                  paths=git('ls-tree','-r','--name-only',sha).decode().splitlines()
+                  pts=[x for x in paths if re.fullmatch(r'[\w./-]+\.(?:in|f90|F90|nml|cfg|py|m|jl|R|toml|yaml|yml|ini|conf|txt|param)',x)]
+                  pts.sort(key=lambda p:(not re.search('time|par[am]|config|case|example|namelist|settings|input|model',p,re.I),p.count('/'),len(p)))
+                  found=[]
+                  for path in pts[:15]:
+                      try:
+                          with urlopen(f'https://raw.githubusercontent.com/{repo}/{sha}/{path}',timeout=10) as res:
+                              b=res.read(250001)
+                          if len(b)>250000:continue
+                      except Exception: continue
+                      for i,line in enumerate(b.decode('utf8','replace').splitlines(),1):
+                          a=re.search(r'(?i)\b(dt|del_?t|delta_?t|time_?step|dt_?\w{1,10}|lsynctime|tstep|timeStepSize)\s*[:=]\s*(\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)\s*(?:$|[;,#%!])',line)
+                          if a and not line.strip().startswith(('#','!','%','//')):
+                              found.append([path,i,a[1],a[2],hashlib.sha256(b).hexdigest()])
+                      if len(found)>4:break
+                  return [repo,sha,len(pts),found[:6]]
+          def job(p):
+              try:print('SOURCE',json.dumps(sample(p)),flush=True)
+              except Exception as e: print('UNAVAILABLE',p[0],type(e).__name__)
+          def main(rows):
+              targets={r['repos'][0]:r['step'] for r in rows if r['repos']}
+              with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:list(pool.map(job,targets.items()))
+          
+          main([{"repos":["BoundaryLayerVercauteren/energy_balance_model"],"step":"1"},{"repos":["oceantracker/oceantracker"],"step":"60"},{"repos":["pilebras/AnDA_weight_idealAMOC"],"step":"1"},{"repos":["tamangsk/EnRDA"],"step":"0.5"},{"repos":["bgailleton/CHONK"],"step":"1000"},{"repos":["ECCC-ASTD-MRD/gem"],"step":"7200"},{"repos":["ben1post/xarray-simlab-ode","ben1post/phydra"],"step":"0.1"},{"repos":["ESCOMP/CAM"],"step":"30"},{"repos":["iow-esm/components.cclm"],"step":"150"},{"repos":["ESCOMP/CDEPS"],"step":"1"},{"repos":["NOAA-EMC/WW3"],"step":"60"},{"repos":["ESCOMP/ctsm"],"step":"1"},{"repos":["shoernig/code_subgrid_scale"],"step":"10"},{"repos":["beharrop/E3SM"],"step":"30"},{"repos":["Ali1990dashti/GeoMeshPy"],"step":"1"},{"repos":["alexeedm/pytorch-fortran","ecmwf/infero","fchollet/keras","Cambridge-ICCS/fortran-pytorch-lib","BerkeleyLab/inference-engine"],"step":"20"},{"repos":["dalesteam/dales"],"step":"5"},{"repos":["NVIDIA/NVTX","slcs-jsc/mptrac"],"step":"180"},{"repos":["NCAR/Parallel-SnowModel","NCAR/peak_memusage"],"step":"3"},{"repos":["slcs-jsc/mptrac"],"step":"1800"},{"repos":["petermlakar/DELWAVE"],"step":"360"},{"repos":["sea-mat/air-sea","mclark04/CSML_Python","mclark04/CSLM_MATLAB"],"step":"600"},{"repos":["tolenius/ACDC","tolenius/J-GAIN"],"step":"45"},{"repos":["Niko-ich/FEniCS-full-Stokes"],"step":"0.25"},{"repos":["wrf-model/WRF"],"step":"7.5"},{"repos":["CLIMADA-project/climada_petals","ecmwf/cdsapi","fmfn/BayesianOptimization"],"step":"24"},{"repos":["dudek313/torchclim"],"step":"30"},{"repos":["ElmerCSC/elmerfem"],"step":"1"},{"repos":["FVCOM-GitHub/FVCOM"],"step":"0.075"},{"repos":["mywave/WAM"],"step":"5"},{"repos":["JRowanJordan/CalvingMIP"],"step":"0.005"},{"repos":["Clapinet/SpuriousMixingSEA"],"step":"180"},{"repos":["CICE-Consortium/CICE-svn-trunk"],"step":"1"},{"repos":["wrf-model/WRF"],"step":"5"},{"repos":["VUB-HYDR/2024_Taranu_etal_GMD"],"step":"30"},{"repos":["Fortran-FOSS-Programmers/ford"],"step":"600"},{"repos":["lmcmichael/S12_CGILS_LES_forcing","lmcmichael/ParticleModel","lmcmichael/SAM_SHIP_TRACK_STATS"],"step":"2"},{"repos":["jjzwilliam/AMCLIM"],"step":"15"},{"repos":["open-atmos/wrf-partmc"],"step":"20"},{"repos":["fabm-model/fabm"],"step":"60"},{"repos":["USDA-ARS-NWRC/basin_setup","USDA-ARS-NWRC/katana","USDA-ARS-NWRC/smrf","USDA-ARS-NWRC/awsm","UofU-Cryosphere/isnoda"],"step":"1"},{"repos":["ClimateGlobalChange/squadgen"],"step":"15"},{"repos":["CVMix/CVMix-description"],"step":"720"},{"repos":["EnnaDelfen/SUHMO"],"step":"1"}])
+          PY
