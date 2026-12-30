@@ -286,4 +286,75 @@ theorem publishedInputs :
     (3508982/1000000 : ℝ) - 1794161/1000000 = 1714821/1000000 ∧
     (3508982/1000000 : ℝ) ≠ 1794161/1000000 := by norm_num
 
+
+/-- Return maps can describe sections of flows in any state space.
+The trajectory and closing hypotheses are separate obligations. -/
+theorem returnHopf {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (F : ℝ → E → E) (P D : ℝ → ℝ → ℝ) (μ a b : ℝ)
+    (hm : 0 < μ) (ha : 0 < a) (hb : 0 < b)
+    (ct : Continuous (D μ))
+    (factor : ∀ r, P μ r - r = r * D μ r)
+    (err : ∀ r, 0 ≤ r → r^2 ≤ 2*a*μ/b →
+      |D μ r - (a*μ-b*r^2)| ≤ a*μ/4)
+    (close : ∀ r, 0 < r → r^2 ≤ 2*a*μ/b → P μ r = r →
+      ∃ T : ℝ, 0 < T ∧ ∃ X : ℝ → E, X 0 ≠ X (T/2) ∧ Function.Periodic X T ∧
+        ∀ t, HasDerivAt X (F μ (X t)) t) :
+    ∃ r : ℝ, 0 < r ∧ a*μ/(2*b) ≤ r^2 ∧ r^2 ≤ 2*a*μ/b ∧ P μ r = r ∧
+      ∃ T : ℝ, 0 < T ∧ ∃ X : ℝ → E, X 0 ≠ X (T/2) ∧ Function.Periodic X T ∧
+        ∀ t, HasDerivAt X (F μ (X t)) t := by
+  let l := √(a*μ/(2*b))
+  let u := √(2*a*μ/b)
+  have hl : 0 < l := by unfold l; positivity
+  have hu : 0 < u := by unfold u; positivity
+  have el : l^2=a*μ/(2*b) := Real.sq_sqrt (by positivity)
+  have eu : u^2=2*a*μ/b := Real.sq_sqrt (by positivity)
+  have pl : b*l^2=a*μ/2 := by rw [el]; field_simp
+  have pu : b*u^2=2*a*μ := by rw [eu]; field_simp
+  have sq : l^2 ≤ u^2 := le_of_mul_le_mul_left (by rw [pl,pu]; nlinarith [mul_pos ha hm]) hb
+  have lu : l ≤ u := by nlinarith
+  have dl := (abs_le.mp (err l hl.le (sq.trans_eq eu))).1
+  have du := (abs_le.mp (err u hu.le eu.le)).2
+  obtain ⟨r,hr,e⟩ := intermediate_value_Icc' lu ct.continuousOn
+    (show (0:ℝ) ∈ Set.Icc (D μ u) (D μ l) from
+      ⟨by linarith [mul_pos ha hm],by linarith [mul_pos ha hm]⟩)
+  have pos := hl.trans_le hr.1
+  have top : r^2 ≤ 2*a*μ/b := by rw [← eu]; nlinarith [hr.2]
+  have fix : P μ r = r := sub_eq_zero.mp (by rw [factor,e,mul_zero])
+  exact ⟨r,pos,by rw [← el]; nlinarith [hr.1],top,fix,close r pos top fix⟩
+
+/-- Linearized transverse evolution in a scalar autonomous equation. -/
+theorem multiplier (f : ℝ → ℝ) (s d T : ℝ) (hs : f s=0)
+    (hd : HasDerivAt f d s) (h : 0 < s) (hm : 0 < d) (ht : 0 < T) :
+    HasDerivAt (fun x => -2*x*f x) (-2*s*d) s ∧
+    ∃ V : ℝ → ℝ, V 0=1 ∧ (∀ t, HasDerivAt V (-2*s*d*V t) t) ∧
+      V T = exp (-2*s*d*T) ∧ 0 < V T ∧ V T < 1 := by
+  refine ⟨?_,fun t => exp (-2*s*d*t),by simp,?_,rfl,Real.exp_pos _,?_⟩
+  · convert (((hasDerivAt_id' s).const_mul (-2:ℝ)).mul hd) using 1 <;> simp [hs]
+  · intro t
+    convert ((hasDerivAt_id' t).const_mul (-2*s*d)).exp using 1 <;> simp [mul_comm]
+  · apply Real.exp_lt_one_iff.mpr
+    have hp : 0 < 2*s*d*T := by positivity
+    linarith
+
+/-- Perturbations in squared radius shrink as long as both points stay in the certified interval. -/
+theorem radialStability (f : ℝ → ℝ) (l h s : ℝ) (hs : f s=0)
+    (inside : s ∈ Set.Icc l h) (mono : StrictMonoOn f (Set.Icc l h))
+    (S : ℝ → ℝ) (I : Set ℝ) (conv : Convex ℝ I)
+    (valid : ∀ t ∈ I, S t ∈ Set.Icc l h)
+    (pos : ∀ t ∈ I, 0 ≤ S t)
+    (ode : ∀ t ∈ I, HasDerivAt S (-2*S t*f (S t)) t) :
+    AntitoneOn (fun t => (S t-s)^2) I := by
+  have d (t : ℝ) (ht : t ∈ I) :
+      HasDerivAt (fun u => (S u-s)^2) (-4*S t*((S t-s)*f (S t))) t := by
+    convert ((ode t ht).sub_const s).pow 2 using 1 <;> simp <;> ring
+  apply antitoneOn_of_hasDerivWithinAt_nonpos conv (f' := fun t => -4*S t*((S t-s)*f (S t)))
+  · exact fun t ht => (d t ht).continuousAt.continuousWithinAt
+  · exact fun t ht => (d t (interior_subset ht)).hasDerivWithinAt
+  · intro t ht
+    have hi := interior_subset ht
+    apply mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg (by norm_num) (pos t hi))
+    rcases le_total s (S t) with w|w
+    · exact mul_nonneg (sub_nonneg.mpr w) (hs ▸ mono.monotoneOn inside (valid t hi) w)
+    · exact mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr w) (hs ▸ mono.monotoneOn (valid t hi) inside w)
+
 end LeanCAP.Dynamics

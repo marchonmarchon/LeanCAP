@@ -77,31 +77,50 @@ def memberships(eqs,goals,x):
 
 
 def partition(p,t):
-    # Enclose the tails by shifting beyond all roots of the derivatives.
-    f=asdict(p,t)
-    df=asdict(s.diff(p,t),t)
-    B=Q(1)
+    """Exact integer Bernstein coefficients, with one common positive scale per cell."""
+    from math import comb,factorial
+    poly=s.Poly(p,t,domain='QQ')
+    n=poly.degree()
+    require(1<=n<=10,'degree outside isolation budget')
+    scale,integral=poly.clear_denoms(convert=True)
+    raw=list(reversed(list(map(int,integral.all_coeffs()))))
+    def shift(a):
+        return [sum(raw[i]*comb(i,j)*a**(i-j) for i in range(j,n+1)) for j in range(n+1)]
+    B=1
     for _ in range(45):
-        tails=[s.Poly(p.subs(t,sign*(t+s.Rational(B))),t) for sign in (-1,1)]
-        if all(all(v*r.TC()>0 for v in r.coeffs()) for r in tails): break
+        left,right=shift(-B),shift(B)
+        if all(v*((-1)**(n-j))*raw[n]>0 for j,v in enumerate(left)) and all(v*raw[n]>0 for v in right):break
         B*=2
     else: raise ValueError('tail budget')
+    def tail(row,sign):
+        return s.Poly.from_list([s.Rational(v*sign**i,scale)
+                                for i,v in enumerate(row)][::-1],t,domain='QQ')
+    tails=[tail(left,-1),tail(right,1)]
+    a=[v*(2*B)**i*factorial(i)*factorial(n-i) for i,v in enumerate(left)]
+    initial=[sum(comb(i,j)*a[j] for j in range(i+1)) for i in range(n+1)]
     cells=[]
-    def split(a,b,k):
+    def split(l,h,b,k):
         require(k<24 and len(cells)<96,'root isolation inconclusive')
-        u,v=enclosure(f,[(a,b)])
-        l,h=enclosure(df,[(a,b)])
-        if u>0 or v<0: cells.append((a,b,0,1 if u>0 else -1))
-        elif (l>0 or h<0) and value(f,[a])*value(f,[b])<0:
-            cells.append((a,b,1,1 if l>0 else -1))
-        else:
-            for j in range(2,14):
-                c=a+(b-a)/j
-                if value(f,[c]): break
-            split(a,c,k+1)
-            split(c,b,k+1)
-    split(-B,B,0)
-    return cells,tails,B
+        if min(b)>0 or max(b)<0:
+            cells.append((l,h,0,1 if b[0]>0 else -1))
+            return
+        if b[0]*b[-1]<0 and (all(x<y for x,y in zip(b,b[1:])) or all(x>y for x,y in zip(b,b[1:]))):
+            cells.append((l,h,1,1 if b[-1]>0 else -1))
+            return
+        for j in range(2,n+3):
+            row=b
+            lo,hi=[],[]
+            for d in range(n,-1,-1):
+                lo.append(row[0]*j**d)
+                hi.append(row[-1]*j**d)
+                row=[(j-1)*x+y for x,y in zip(row,row[1:])]
+            if lo[-1]:break
+        require(lo[-1]!=0,'subdivision endpoint unresolved')
+        c=l+(h-l)/j
+        split(l,c,lo,k+1)
+        split(c,h,hi[::-1],k+1)
+    split(Q(-B),Q(B),initial,0)
+    return cells,tails,Q(B)
 
 
 def roots_proof(p,t,L):
