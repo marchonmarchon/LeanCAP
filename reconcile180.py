@@ -216,6 +216,12 @@ def audit_bridge(d,xs,rows):
 
 
 def certificate(d):
+    if type(d) is dict and d.get('schema')=='leancap.grid/1':
+        from grid1110 import grid
+        return grid(d)
+    if type(d) is dict and d.get('schema') in ('leancap.amplitude/1','leancap.return/1'):
+        from cycles1110 import periodic
+        return periodic(d)
     if type(d) is dict and d.get('schema') in ('leancap.hopf/1','leancap.orbit/1'):
         from polynomial1100 import detect,orbit
         return (detect if d['schema']=='leancap.hopf/1' else orbit)(d)

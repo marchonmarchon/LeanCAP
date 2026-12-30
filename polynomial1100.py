@@ -89,7 +89,7 @@ def partition(p,t):
     B=1
     for _ in range(45):
         left,right=shift(-B),shift(B)
-        if all(v*((-1)**(n-j))*raw[n]>0 for j,v in enumerate(left)) and all(v*raw[n]>0 for v in right):break
+        if left[0] and right[0] and all(v*((-1)**(n-j))*raw[n]>=0 for j,v in enumerate(left)) and all(v*raw[n]>=0 for v in right):break
         B*=2
     else: raise ValueError('tail budget')
     def tail(row,sign):

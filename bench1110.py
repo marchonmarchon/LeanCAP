@@ -51,7 +51,7 @@ def compare():
             answer[fn]=fn(f,t)
             bag.append((perf_counter_ns()-start)/1000)
         a,b=answer[reference],answer[partition]
-        assert a[0]==b[0] and a[2]==b[2] and [r.as_expr() for r in a[1]]==[r.as_expr() for r in b[1]]
+        assert a[0]==b[0] and a[2]==b[2] and [r.as_expr() for r in a[1]]==[r.as_expr() for r in b[1]],(coeff,a,b)
         assert sum(row[2] for row in b[0])==p.count_roots(-s.oo,s.oo)
     print('PAIRED 1000 median us old new ratio',median(old),median(new),median(old)/median(new))
     for f in [-(t-1)*(t+3)/7,t**2-s.Rational(1,1000000),t*(t-1)*(t+1),t**8+1]:

@@ -30,6 +30,7 @@ jobs:
       - name: Verify polynomial systems and periodic orbits
         run: |
           source .venv/bin/activate
+          lake env python test1110.py --lean
           python bench1110.py
           python bench1100.py
           lake env python test1100.py --lean
