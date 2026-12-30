@@ -17,7 +17,8 @@ def check():
             d=case(k)
             src,r=certificate(d)
             print(r,flush=True)
-            if k=='balls':
+            if k=='tube':assert r['conditional'] and r['max_multiplier']=='3/4'
+            elif k=='balls':
                 assert r['minimum']=='5' and r['multipliers']=={'0':'1','1':'2'}
             elif k in ('radial','shoot'):
                 a,b=map(Q,r['interval'])
@@ -34,7 +35,7 @@ def check():
             failures.append(k)
             traceback.print_exc()
     if failures:raise ValueError(failures)
-    for k,edit in [('balls',{'witness':['2','0','1','0']}),('balls',{'witness':['0','0','0','0']}),('radial',{'frequency':'-1'}),('radial',{'decay':['0']}),
+    for k,edit in [('tube',{'error':'1/5'}),('tube',{'jacobian':['0','1']}),('balls',{'witness':['2','0','1','0']}),('balls',{'witness':['0','0','0','0']}),('radial',{'frequency':'-1'}),('radial',{'decay':['0']}),
                    ('shoot',{'coefficients':['-1','2']}),('shoot',{'coefficients':['1','-1']}),
                    ('nearest',{'weights':['0','1']}),
                    ('tie',{'equations':[[['1',2,0],['-2',0,0]],[['1',0,1]]]})]:

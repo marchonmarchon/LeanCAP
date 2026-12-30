@@ -417,4 +417,51 @@ theorem surfaceHopf {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   rw [← e]
   exact mappedOrbit (F (g s)) (P (g s)) (D (g s)) s (w s) pos (freq s pos) (sep s pos) (tangent s pos)
 
+/-- A validated shooting bracket can include integration and derivative errors.
+The return and derivative enclosure must be supplied by the caller. -/
+theorem encloseReturn (P J : ℝ → ℝ) (l h L H e q : ℝ)
+    (lh : l < h) (left : l < L-e) (right : H+e < h)
+    (pl : |P l-L| ≤ e) (ph : |P h-H| ≤ e) (contract : q < 1)
+    (diff : ∀ x ∈ Set.Icc l h, HasDerivAt P (J x) x)
+    (encl : ∀ x ∈ Set.Icc l h, |J x| ≤ q) :
+    ∃ z ∈ Set.Ioo l h, P z=z ∧ |J z| < 1 ∧
+      ∀ y ∈ Set.Icc l h, P y=y → y=z := by
+  let f := fun x => x-P x
+  have d (x : ℝ) (hx : x ∈ Set.Icc l h) : HasDerivAt f (1-J x) x :=
+    (hasDerivAt_id' x).sub (diff x hx)
+  have ct : ContinuousOn f (Set.Icc l h) := fun x hx => (d x hx).continuousAt.continuousWithinAt
+  have mono : StrictMonoOn f (Set.Icc l h) := by
+    apply strictMonoOn_of_hasDerivWithinAt_pos (f' := fun x => 1-J x) (convex_Icc _ _) ct
+    · exact fun x hx => (d x (interior_subset hx)).hasDerivWithinAt
+    · intro x hx; exact sub_pos.mpr ((le_abs_self _).trans_lt ((encl x (interior_subset hx)).trans_lt contract))
+  have lower : f l < 0 := by unfold f; linarith [(abs_le.mp pl).1]
+  have upper : 0 < f h := by unfold f; linarith [(abs_le.mp ph).2]
+  obtain ⟨z,hz,zero⟩ := intermediate_value_Icc lh.le ct
+    (show (0:ℝ) ∈ Set.Icc (f l) (f h) from ⟨lower.le,upper.le⟩)
+  have inner : z ∈ Set.Ioo l h :=
+    ⟨lt_of_le_of_ne hz.1 (by rintro rfl; linarith),lt_of_le_of_ne hz.2 (by rintro rfl; linarith)⟩
+  exact ⟨z,inner,(sub_eq_zero.mp zero).symm,(encl z hz).trans_lt contract,
+    fun y hy e => mono.injOn hy hz ((show f y=0 from sub_eq_zero.mpr e.symm).trans zero.symm)⟩
+
+/-- A row-sum envelope certifies every eigenpair of a transverse monodromy
+matrix, without diagonalizability or real-spectrum assumptions. -/
+theorem transverseSpectrum {n : ℕ} (A : Fin n → Fin n → ℂ) (q : ℝ)
+    (hq : q < 1) (rows : ∀ i, ∑ j, ‖A i j‖ ≤ q)
+    (z : ℂ) (v : Fin n → ℂ) (nz : ∃ i, v i ≠ 0)
+    (eigen : ∀ i, ∑ j, A i j * v j = z*v i) : ‖z‖ < 1 := by
+  obtain ⟨j,hj⟩ := nz
+  obtain ⟨i,_,hi⟩ := Finset.exists_max_image Finset.univ (fun k => ‖v k‖) ⟨j,Finset.mem_univ _⟩
+  have pos : 0 < ‖v i‖ := (norm_pos_iff.mpr hj).trans_le (hi j (Finset.mem_univ _))
+  have b : ‖z‖*‖v i‖ ≤ q*‖v i‖ := by
+    rw [← norm_mul,← eigen i]
+    calc
+      _ ≤ ∑ k, ‖A i k * v k‖ := norm_sum_le _ _
+      _ ≤ ∑ k, ‖A i k‖ * ‖v i‖ := by
+        apply Finset.sum_le_sum
+        intro k hk
+        rw [norm_mul]
+        exact mul_le_mul_of_nonneg_left (hi k hk) (norm_nonneg _)
+      _ ≤ _ := by rw [← Finset.sum_mul]; exact mul_le_mul_of_nonneg_right (rows i) pos.le
+  exact (le_of_mul_le_mul_right b pos).trans_lt hq
+
 end LeanCAP.Dynamics
