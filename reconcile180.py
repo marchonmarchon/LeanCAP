@@ -216,6 +216,9 @@ def audit_bridge(d,xs,rows):
 
 
 def certificate(d):
+    if type(d) is dict and d.get("schema")=="leandog.branch/2":
+        from studio.alpha3 import branch
+        return branch(d)
     if type(d) is dict and d.get("schema")=="leandog.energy/2":
         from studio.energy import energy
         return energy(d)

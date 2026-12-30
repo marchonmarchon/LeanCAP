@@ -34,6 +34,7 @@ jobs:
           test "$(leandog --version)" = "$(leancap --version)"
           python test202.py
           python bench202.py
+          lake env python test203proof.py
           lake env python test202proof.py
           lake env python test200proof.py
           lake env python test200.py --lean
@@ -99,7 +100,7 @@ jobs:
           lake env bash -ec 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean --run ReplayClassification.lean; lean --run ReplayElimination.lean'
           python coverage.py
           sha256sum -c SHA256SUMS
-          python rc/package.py /tmp/LeanDog-v2.0.0-alpha.2.zip
+          python rc/package.py /tmp/LeanDog-v2.0.0-alpha.3.zip
       - name: Reproduce the analytic fixture outside the source tree
         run: bash rc/reproduce.sh
       - name: Check certificate and continuation regressions
