@@ -169,6 +169,63 @@
       "endpoints",
       "error",
       "jacobian"
+    ],
+    "leancap.section/2": [
+      "schema",
+      "field",
+      "interval",
+      "window",
+      "steps",
+      "order",
+      "bits"
+    ],
+    "leancap.picard/2": [
+      "schema",
+      "field",
+      "initial",
+      "radius",
+      "time"
+    ],
+    "leancap.search/2": [
+      "schema",
+      "nominal",
+      "weights",
+      "constraints"
+    ],
+    "leancap.flow/2": [
+      "schema",
+      "field",
+      "initial",
+      "time",
+      "steps",
+      "bits",
+      "order"
+    ],
+    "leancap.map/2": [
+      "schema",
+      "family",
+      "parameter"
+    ],
+    "leancap.stuart/2": [
+      "schema",
+      "field"
+    ],
+    "leancap.model/2": [
+      "schema",
+      "states",
+      "parameters",
+      "rhs",
+      "initial",
+      "steps",
+      "time"
+    ],
+    "leancap.sources/2": [
+      "schema",
+      "doi",
+      "states",
+      "point",
+      "left",
+      "right"
     ]
   },
   "optional_fields": {
@@ -188,6 +245,9 @@
     "leancap.grid/1": [
       "weights",
       "nominal"
+    ],
+    "leancap.map/2": [
+      "rotation"
     ]
   },
   "commands": [

@@ -4,6 +4,10 @@
 
 Given a finite system F(x,p) = 0 and an approximate point, LeanCAP can isolate a simple fold or certify a connected union of solution arcs. Python proposes certificates. Lean checks the mathematics of each accepted certificate. See [the v1.0 methods manuscript](manuscript/LeanCAP.pdf) and [the public contract](API.md).
 
+## Start the 2.0 development build
+
+After installation run `source .venv/bin/activate` and `leancap studio`. Open the local URL printed by the command. Read the [studio walkthrough and evidence limits](STUDIO.md) for model exploration, source comparison, independent review and batch studies. The stable release remains [1.11.0](https://github.com/marchonmarchon/LeanCAP/releases/tag/v1.11.0).
+
 ## New in 1.11
 
 The [mathematical guide](MATH1110.md) gives runnable examples for periodic orbits, return maps, finite equilibrium counts and nonlinear least-squares reconciliation. It identifies the hypotheses that remain for a general differential equation. Exact integer subdivision accelerates scalar root search.
@@ -54,7 +58,7 @@ Run all remaining commands in **Ubuntu**, including the download. This avoids co
 
 ### Install and verify on Ubuntu or WSL
 
-This block downloads the tagged release and assumes a fresh installation. If you already have the verified source ZIP, extract it and follow the existing checkout instructions below.
+This block downloads the development branch and assumes a fresh installation. If you already have the verified source ZIP, extract it and follow the existing checkout instructions below.
 
 ```bash
 (
@@ -112,14 +116,14 @@ Keep this directory in place. Reinstall after moving it.
 | Symptom | What to do |
 | --- | --- |
 | Directory already exists | For an existing installation, use the commands above. For an interrupted installation, resume at the failed step inside the existing directory. |
-| ZIP missing or checksum failed | Check that you downloaded `LeanCAP-v2.0.0-alpha.1.zip` and the matching checksum file. Stop on a mismatch and download a fresh copy before continuing. |
+| ZIP missing or checksum failed | Use the development checkout and verify SHA256SUMS before installation. |
 | Python 3.12 unavailable | On other Ubuntu versions, install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run `uv python install 3.12`. The installer checks `python3`, then `python3.12`, then uv. |
 | Lean or Lake missing | Check [elan](https://github.com/leanprover/elan#installation) and the PATH command above. From the project root, rerun `elan toolchain install "$(cat lean-toolchain)"` and check `lean --version`. |
 | No activation script or `leancap` command | Check the first error from `bash install.sh`. Once installation succeeds, activate the environment from the project root. |
 
 ## Install from an existing checkout and reproduce
 
-Use the v2.0.0-alpha.1 checkout or the extracted release archive. From the project root with the prerequisites above installed, run
+Use the development/v2.0 checkout. From the project root with the prerequisites above installed, run
 
     elan toolchain install "$(cat lean-toolchain)"
     lean --version

@@ -1,41 +1,130 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LeanCAP • Research studio</title>
-<meta name="session" content="__SESSION__">
-<link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
-</head>
-<body>
-<header>
- <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="currentColor" stroke-width="2.5" fill="none" transform="rotate(-35 20 20)"><ellipse cx="20" cy="20" rx="19" ry="10"/><ellipse cx="20" cy="20" rx="12" ry="6"/><circle cx="20" cy="10" r="3" fill="currentColor"/></g></svg>LeanCAP</div>
- <span class="ver">2.0 α1</span><span class="dim">Research studio</span>
- <div class="space"></div><span id="status" role="status">Local session</span>
- <button id="save">Save project</button><button id="open">Open file</button>
- <input id="upload" type="file" accept=".json,.zip" hidden>
-</header>
-<div class="shell">
-<aside>
- <label for="workflow">Workflow</label>
- <select id="workflow"><option>Model research</option><option>Publication audit</option><option>Peer review</option><option>Systematic review</option></select>
- <nav id="tabs"></nav>
- <div class="space"></div>
- <div class="sidefoot"><b>Local workspace</b><p>Inputs stay on this computer. Save a project before closing the session.</p><button id="guide">Research guide</button></div>
-</aside>
-<main>
-<div id="message" hidden role="alert"></div>
-<div class="row heading"><div><div id="kicker"></div><h1 id="title"></h1></div><div class="space"></div>
-<select id="example" aria-label="Load example"><option value="">Load example…</option>
-<optgroup label="Differential equations"><option value="demo">Stuart–Landau oscillator</option><option value="predator">Predator and prey</option><option value="vdp">Van der Pol · μ = 0.5</option><option value="strong">Van der Pol · μ = 1</option><option value="picard">Lean ODE enclosure</option><option value="section">Unit cycle shooting</option><option value="cycle">Sheared cubic cycle</option><option value="amplitude">Four-state orbit</option><option value="hopf">Hopf focus test</option></optgroup>
-<optgroup label="Maps and algebra"><option value="flip">Period doubling</option><option value="circle">Invariant circle</option><option value="coupled">Equilibrium counts</option><option value="grid">Finite minimizers</option><option value="search">Global projection</option><option value="tube">Conditional return</option></optgroup>
-<optgroup label="Source comparisons"><option value="gray">Gray–Scott</option><option value="chem">Chemotaxis</option><option value="repair">Gray–Scott repair</option></optgroup></select></div>
-<section id="page"></section>
-</main>
-</div>
-<dialog id="help"><form method="dialog"><button>Close</button></form><h2>Research guide</h2>
-<h3>Model research</h3><p>Enter autonomous polynomial equations with explicit multiplication and powers up to four. Enter coefficients as rational strings. Explore a numerical trajectory, scan a planar parameter, then choose an applicable certificate. A failed check leaves the claim unresolved.</p>
-<h3>Publication audit</h3><p>Paste one assignment per line. Use dx and dy for derivatives, with explicit scalar operators. Supply the exact point where both fields vanish. Verify the extracted model, compare the spectra, then edit the proposed correction bounds.</p>
-<h3>Peer review</h3><p>Open a LeanCAP ZIP. The reviewer recomputes the report and checks regenerated proofs in fresh Lean processes. Inspect hypotheses and transcription separately. Checksums cannot authenticate the source.</p>
-<h3>Systematic review</h3><p>Open a JSON array of cases. Run the batch, inspect individual cases and export the complete results. Each rejected or unsupported case stays in the denominator.</p>
-<h3>Evidence</h3><p>Only statements in replayed Lean files are kernel checked. An interval result uses Python arithmetic. Numerical trajectories, automated source interpretation and research conclusions remain outside the proof.</p></dialog>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LeanCAP • Research studio</title>
+    <meta name="session" content="__SESSION__" />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <g
+            stroke="currentColor"
+            stroke-width="2.5"
+            fill="none"
+            transform="rotate(-35 20 20)"
+          >
+            <ellipse cx="20" cy="20" rx="19" ry="10" />
+            <ellipse cx="20" cy="20" rx="12" ry="6" />
+            <circle cx="20" cy="10" r="3" fill="currentColor" />
+          </g></svg
+        >LeanCAP
+      </div>
+      <span class="ver">2.0 α1</span><span class="dim">Research studio</span>
+      <div class="space"></div>
+      <span id="status" role="status">Local session</span>
+      <button id="save">Save project</button
+      ><button id="open">Open file</button>
+      <input id="upload" type="file" accept=".json,.zip" hidden />
+    </header>
+    <div class="shell">
+      <aside>
+        <label for="workflow">Workflow</label>
+        <select id="workflow">
+          <option>Model research</option>
+          <option>Publication audit</option>
+          <option>Peer review</option>
+          <option>Systematic review</option>
+        </select>
+        <nav id="tabs"></nav>
+        <div class="space"></div>
+        <div class="sidefoot">
+          <b>Local workspace</b>
+          <p>
+            Inputs stay on this computer. Save a project before closing the
+            session.
+          </p>
+          <button id="guide">Research guide</button>
+        </div>
+      </aside>
+      <main>
+        <div id="message" hidden role="alert"></div>
+        <div class="row heading">
+          <div>
+            <div id="kicker"></div>
+            <h1 id="title"></h1>
+          </div>
+          <div class="space"></div>
+          <select id="example" aria-label="Load example">
+            <option value="">Load example…</option>
+            <optgroup label="Differential equations">
+              <option value="demo">Stuart–Landau oscillator</option>
+              <option value="predator">Predator and prey</option>
+              <option value="vdp">Van der Pol · μ = 0.5</option>
+              <option value="strong">Van der Pol · μ = 1</option>
+              <option value="picard">Lean ODE enclosure</option>
+              <option value="section">Unit cycle shooting</option>
+              <option value="cycle">Sheared cubic cycle</option>
+              <option value="amplitude">Four-state orbit</option>
+              <option value="hopf">Hopf focus test</option>
+            </optgroup>
+            <optgroup label="Maps and algebra">
+              <option value="flip">Period doubling</option>
+              <option value="circle">Invariant circle</option>
+              <option value="coupled">Equilibrium counts</option>
+              <option value="grid">Finite minimizers</option>
+              <option value="search">Global projection</option>
+              <option value="tube">Conditional return</option>
+            </optgroup>
+            <optgroup label="Source comparisons">
+              <option value="gray">Gray–Scott</option>
+              <option value="chem">Chemotaxis</option>
+              <option value="repair">Gray–Scott repair</option>
+            </optgroup>
+          </select>
+        </div>
+        <section id="page"></section>
+      </main>
+    </div>
+    <dialog id="help">
+      <form method="dialog"><button>Close</button></form>
+      <h2>Research guide</h2>
+      <h3>Model research</h3>
+      <p>
+        Enter autonomous polynomial equations with explicit multiplication and
+        powers up to four. Enter coefficients as rational strings. Explore a
+        numerical trajectory, scan a planar parameter, then choose an applicable
+        certificate. A failed check leaves the claim unresolved.
+      </p>
+      <h3>Publication audit</h3>
+      <p>
+        Paste one assignment per line. Use dx and dy for derivatives, with
+        explicit scalar operators. Supply the exact point where both fields
+        vanish. Verify the extracted model, compare the spectra, then edit the
+        proposed correction bounds.
+      </p>
+      <h3>Peer review</h3>
+      <p>
+        Open a LeanCAP ZIP. The reviewer recomputes the report and checks
+        regenerated proofs in fresh Lean processes. Inspect hypotheses and
+        transcription separately. Checksums cannot authenticate the source.
+      </p>
+      <h3>Systematic review</h3>
+      <p>
+        Open a JSON array of cases. Run the batch, inspect individual cases and
+        export the complete results. Each rejected or unsupported case stays in
+        the denominator.
+      </p>
+      <h3>Evidence</h3>
+      <p>
+        Only statements in replayed Lean files are kernel checked. An interval
+        result uses Python arithmetic. Numerical trajectories, automated source
+        interpretation and research conclusions remain outside the proof.
+      </p>
+    </dialog>
+  </body>
+</html>
