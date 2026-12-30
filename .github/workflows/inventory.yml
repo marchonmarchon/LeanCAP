@@ -44,7 +44,7 @@ jobs:
                           if stack: stack.pop()
                       elif m.group(2) and stack:
                           fn,key=stack[-1],m.group(2)
-                          if not fn or fn in ignore or key in skip or fn.startswith(('plot','geom_','theme','scale_','grid.')): continue
+                          if not fn or fn in {'function','element_text','infobar','pdfDisplay','apply','new','unit'} or fn in ignore or key in skip or fn.startswith(('plot','geom_','theme','scale_','grid.')): continue
                           if len(m[3])>24 or ('e' in m[3].lower() and abs(int(m[3].lower().split('e')[1]))>50):continue
                           hits[fn,key].append((no,str(F(m[3]))))
               return hits
@@ -72,7 +72,7 @@ jobs:
                   _,k,p=path.split('/')
                   if p.lower() in ('rjwrapper.tex','preamble.tex','readme.r'):continue
                   index[k][int(p.endswith('.zip'))].append(p)
-              return [(k,min(a),min(b)) for k,(a,b) in sorted(index.items(),reverse=True) if len(a)==1 and len(b)==1 and 'RJ-2017'<=k<'RJ-2024']
+              return [(k,min(a,key=lambda t:(t.startswith('RJ-'),t)),min(b)) for k,(a,b) in sorted(index.items(),reverse=True) if a and len(b)==1 and 'RJ-2017'<=k<'RJ-2027']
           
           def fetch(row):
               k,a,b=row[:3]
@@ -106,8 +106,15 @@ jobs:
                               print('DATA',json.dumps(result,separators=(',',':')),flush=True)
                               count+=1
                           else:print('NONE',row[0])
-                      if count>=82:break
+                      if count>=96:break
               print('TOTAL',count)
           
           screen()
+          k='RJ-2022-018'
+          _,a,b=next(r for r in inventory() if r[0]==k)
+          z=zipfile.ZipFile(io.BytesIO(get(base+k+'/'+b)))
+          for label,raw in [(a,get(base+k+'/'+a))]+[(p,z.read(p)) for p in z.namelist() if p.lower().endswith('.r') and '__MACOSX' not in p]:
+              for i,line in enumerate(raw.decode(errors='replace').splitlines()):
+                  if 'st.num' in line:print('LOCATOR',label,i+1,line[:145])
+          
           PY
