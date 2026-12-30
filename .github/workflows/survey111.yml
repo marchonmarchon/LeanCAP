@@ -1,0 +1,33 @@
+name: Dynamics study
+on:
+  push:
+    branches: [study/survey-111]
+permissions:
+  contents: read
+jobs:
+  study:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - name: Collect and check numerical reporting
+        run: |
+          python3 - <<'PY'
+          import urllib.request as req,io,zipfile,json,re,collections,hashlib,html,concurrent.futures,time
+          def get(url,cap=10**7):
+              with req.urlopen(req.Request(url,headers={'User-Agent':'LeanCAP academic reproducibility study (github.com/marchonmarchon/LeanCAP)'}),timeout=25) as r:
+                  b=r.read(cap+1)
+                  if len(b)>cap:raise ValueError('size')
+                  return b
+          def page(url):return get(url).decode('utf8',errors='replace')
+          for u in ['https://gmd.copernicus.org/articles/17/','https://gmd.copernicus.org/articles/17/1/2024/gmd-17-1-2024.html','https://npg.copernicus.org/articles/31/287/2024/npg-31-287-2024.html','https://api.github.com/repos/cran/starvars/git/trees/49525dfc591c72162cac2cbc59abf30d05608450?recursive=1']:
+              try:
+                  a=page(u)
+                  print(u,len(a),re.findall('href="([^"]*/articles/[^"]*)"',a)[:6],len(re.findall('/articles/17/[0-9]+/',a)),re.findall('class="([^"]*(?:equation|availability|article-section)[^"]*)"',a)[:7])
+                  if 'starvars' in u: print([e['path'] for e in json.loads(a)['tree'] if e['path'].startswith(('R/','data/'))])
+              except Exception as e:print(e)
+          k='RJ-2022-018'
+          z=zipfile.ZipFile(io.BytesIO(get('https://raw.githubusercontent.com/rjournal/rjournal.github.io/ebcdfa5ed820b6303fea1d59ea669fcd53613aba/articles/'+k+'/'+k+'.zip')))
+          print(z.namelist()[:30])
+          for i,x in enumerate(z.read('starvars.R').decode(errors='replace').splitlines()[:54]):
+              if not x.strip().startswith('#'): print(i+1,x[:140])
+          PY
