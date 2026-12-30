@@ -115,6 +115,7 @@ jobs:
           persist-credentials: false
       - name: Independently reread journal sources
         run: |
+          python3 study1110/recheck.py
           python3 study1100/recheck.py /tmp/fresh.json
           python3 -c 'import json; assert json.load(open("/tmp/fresh.json")) == json.load(open("study1100/matched.json"))'
           python3 study1100/report.py /tmp/fresh.csv

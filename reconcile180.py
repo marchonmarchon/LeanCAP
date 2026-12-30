@@ -216,6 +216,9 @@ def audit_bridge(d,xs,rows):
 
 
 def certificate(d):
+    if type(d) is dict and d.get('schema')=='leancap.projection/1':
+        from projection1110 import project as nearest_projection
+        return nearest_projection(d)
     if type(d) is dict and d.get('schema')=='leancap.grid/1':
         from grid1110 import grid
         return grid(d)

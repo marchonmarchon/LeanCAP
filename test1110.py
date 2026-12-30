@@ -17,7 +17,9 @@ def check():
             d=case(k)
             src,r=certificate(d)
             print(r,flush=True)
-            if k in ('radial','shoot'):
+            if k=='balls':
+                assert r['minimum']=='5' and r['multipliers']=={'0':'1','1':'2'}
+            elif k in ('radial','shoot'):
                 a,b=map(Q,r['interval'])
                 f=lambda t:sum(Q(c)*t**i for i,c in enumerate(d['coefficients']))
                 assert 0<a<=b and f(a)<=0<=f(b) and b-a<=Q(1,10**11)
@@ -32,7 +34,7 @@ def check():
             failures.append(k)
             traceback.print_exc()
     if failures:raise ValueError(failures)
-    for k,edit in [('radial',{'frequency':'-1'}),('radial',{'decay':['0']}),
+    for k,edit in [('balls',{'witness':['2','0','1','0']}),('balls',{'witness':['0','0','0','0']}),('radial',{'frequency':'-1'}),('radial',{'decay':['0']}),
                    ('shoot',{'coefficients':['-1','2']}),('shoot',{'coefficients':['1','-1']}),
                    ('nearest',{'weights':['0','1']}),
                    ('tie',{'equations':[[['1',2,0],['-2',0,0]],[['1',0,1]]]})]:

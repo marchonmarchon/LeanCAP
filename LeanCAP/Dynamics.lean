@@ -357,4 +357,64 @@ theorem radialStability (f : ℝ → ℝ) (l h s : ℝ) (hs : f s=0)
     · exact mul_nonneg (sub_nonneg.mpr w) (hs ▸ mono.monotoneOn inside (valid t hi) w)
     · exact mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr w) (hs ▸ mono.monotoneOn (valid t hi) inside w)
 
+/-- Algebraic diagnostic for the bootstrap implementation. The first block
+is outside the average and also appears in each simulated full predictor. -/
+theorem bootstrapDifference (base : ℝ) {n : ℕ}
+    (linear interaction : Fin n → ℝ) :
+    (base + (∑ i, (linear i + interaction i)) / (n:ℝ)) -
+    (base + (∑ i, interaction i) / (n:ℝ)) =
+    (∑ i, linear i) / (n:ℝ) := by
+  rw [Finset.sum_add_distrib]; ring
+
+theorem bootstrapLinearLimit {n : ℕ} (hn : 0<n) (a : ℝ) :
+    a + (∑ _i : Fin n, a + (0:ℝ)) / (n:ℝ) = 2*a := by
+  have h : (n:ℝ) ≠ 0 := by positivity
+  simp [nsmul_eq_mul]
+  field_simp
+  <;> ring
+
+/-- A scalar Poincare contraction with an interval-invariant return map.
+This gives an error bound after every number of section crossings. -/
+theorem iterateBound (P : ℝ → ℝ) (I : Set ℝ) (q z : ℝ)
+    (hq : 0 ≤ q) (hz : z ∈ I) (fix : P z = z)
+    (inv : ∀ x ∈ I, P x ∈ I)
+    (bound : ∀ x ∈ I, ∀ y ∈ I, |P x-P y| ≤ q*|x-y|)
+    (x : ℝ) (hx : x ∈ I) (n : ℕ) :
+    P^[n] x ∈ I ∧ |P^[n] x-z| ≤ q^n*|x-z| := by
+  induction n with
+  | zero => simpa using hx
+  | succ n ih =>
+    rw [Function.iterate_succ_apply']
+    have h := bound _ ih.1 z hz
+    rw [fix] at h
+    refine ⟨inv _ ih.1,h.trans ?_⟩
+    rw [pow_succ',mul_assoc]
+    exact mul_le_mul_of_nonneg_left ih.2 hq
+
+/-- Arbitrarily small periodic solutions on nonlinear invariant surfaces.
+Only tangency on the selected circles is needed, in any ambient dimension. -/
+theorem surfaceHopf {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (F : ℝ → E → E) (P : ℝ → ℝ × ℝ → E)
+    (D : ℝ → ℝ × ℝ → (ℝ × ℝ →L[ℝ] E))
+    (g w : ℝ → ℝ) (hg : Continuous g) (mono : StrictMono g) (g0 : g 0 = 0)
+    (freq : ∀ s, 0 < s → 0 < w s)
+    (sep : ∀ s, 0 < s → P (g s) (√s,0) ≠ P (g s) (-√s,0))
+    (tangent : ∀ s, 0 < s → ∀ u v : ℝ, u^2+v^2=s →
+      HasFDerivAt (P (g s)) (D (g s) (u,v)) (u,v) ∧
+      D (g s) (u,v) (-(w s)*v,w s*u) = F (g s) (P (g s) (u,v))) :
+    ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧ ∀ μ ∈ Set.Ioo 0 δ,
+      ∃ s ∈ Set.Ioo 0 ε, g s=μ ∧ ∃ T : ℝ, 0<T ∧ T*w s=2*π ∧
+        ∃ X : ℝ → E, X 0 ≠ X (T/2) ∧ Function.Periodic X T ∧
+          ∀ t, HasDerivAt X (F μ (X t)) t := by
+  intro ε he
+  refine ⟨g ε,by simpa [g0] using mono he,?_⟩
+  intro μ hμ
+  obtain ⟨s,_,e⟩ := intermediate_value_Icc he.le hg.continuousOn
+    (show μ ∈ Set.Icc (g 0) (g ε) from ⟨by rw [g0]; exact hμ.1.le,hμ.2.le⟩)
+  have pos : 0 < s := mono.lt_iff_lt.mp (by rw [e,g0]; exact hμ.1)
+  have top : s < ε := mono.lt_iff_lt.mp (by rw [e]; exact hμ.2)
+  refine ⟨s,⟨pos,top⟩,e,?_⟩
+  rw [← e]
+  exact mappedOrbit (F (g s)) (P (g s)) (D (g s)) s (w s) pos (freq s pos) (sep s pos) (tangent s pos)
+
 end LeanCAP.Dynamics
