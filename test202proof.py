@@ -2,13 +2,20 @@ from pathlib import Path
 import json
 from reconcile180 import certificate,replay
 
+failures=[]
 for k,old,new in [
+    ('logistic','|d2 x| < 1','|d2 x| > 1'),
     ('forced','Function.Periodic y 1','¬ Function.Periodic y 1'),
 ]:
     d=json.loads(Path('examples202',k+'.json').read_text())
     src,r=certificate(d)
     print('BEGIN',k,r,flush=True)
-    print(replay(src)[-350:],flush=True)
+    try:
+        print(replay(src)[-350:],flush=True)
+    except ValueError as e:
+        print(str(e)[:10000],flush=True)
+        failures.append(k)
+        continue
     assert old in src
     try:
         replay(src.replace(old,new,1))
@@ -17,3 +24,5 @@ for k,old,new in [
         print('REJECTED',k,flush=True)
     else:
         raise AssertionError(k)
+
+assert not failures,failures

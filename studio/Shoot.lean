@@ -46,7 +46,7 @@ theorem dissipate {a b q k : ℝ} (hk : 0 < k) (hb : 0 ≤ b) (gap : k+2*b ≤ a
       (((dy t ht).sub (dz t ht)).pow 2) using 1 <;> simp [drive] <;> ring
   have m : AntitoneOn V (Icc (0:ℝ) 1) := by
     apply antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc _ _) (f' := D)
-      (fun t ht => (d t ht).continuousWithinAt) (fun t ht => d t (interior_subset ht))
+      (fun t ht => (d t ht).continuousWithinAt) (fun t ht => (d t (interior_subset ht)).mono interior_subset)
     intro t ht
     have h := interior_subset ht
     have s : k ≤ a+b*(y t+z t) := by

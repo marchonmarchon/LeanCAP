@@ -190,7 +190,7 @@ def main(cmd):
             result = batch(d, a.lean)
         else:
             require(
-                d["schema"] in ("leancap.flow/2", "leancap.section/2"),
+                d["schema"] in ("leancap.flow/2", "leancap.section/2","leandog.variational/2","leandog.refine/2"),
                 "flow or section required",
             )
             result = compute(d)[0]

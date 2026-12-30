@@ -248,6 +248,9 @@ def proofs(d):
 
 
 def compute(d, check=False):
+    if d["schema"] in ("leandog.variational/2","leandog.refine/2"):
+        from studio.integrate import variational,refine
+        return (variational if d["schema"]=="leandog.variational/2" else refine)(d),{},{}
     schema = d["schema"]
     if schema in ("leancap.flow/2", "leancap.section/2"):
         r = (integrate if schema == "leancap.flow/2" else shoot)(d)

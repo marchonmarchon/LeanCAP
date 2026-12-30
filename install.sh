@@ -33,7 +33,7 @@ export PATH="$PWD/.venv/bin:$PATH"
 .venv/bin/python -m pip check
 if [[ ${1:-} != --cached ]]; then
   unset LEAN_PATH
-  lake exe cache get
+  lake exe cache get || { sleep 8; lake exe cache get; }
   paths=$(lake env printenv LEAN_PATH)
   LEAN_PATH=$(python3 -c 'import os,sys; print(os.pathsep.join(os.path.abspath(p) for p in sys.argv[1].split(os.pathsep) if p))' "$paths")
   export LEAN_PATH

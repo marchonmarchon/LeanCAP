@@ -32,44 +32,84 @@ class Taylor:
             for row in field
         ]
 
-    def point(self, v):
-        z = v * self.S
-        return z // 1, -(-z // 1)
+        # Topologically sorted monomial DAG shared by the vector field and Jacobian.
+        self.bits = bits
+        self.nodes = []
+        slots = {(i,): i for i in range(n)}
+        def slot(p):
+            if not p:
+                return n
+            if p not in slots:
+                left,right=slot(p[:1]),slot(p[1:])
+                slots[p]=n+1+len(self.nodes)
+                self.nodes.append((left,right))
+            return slots[p]
+        self.output=[[(c,slot(p)) for c,p in row] for row in self.rows]
+        self.jac=[]
+        for row in self.rows:
+            entries={}
+            for (a,b),p in row:
+                for i in sorted(set(p)):
+                    k=p.count(i)
+                    j=p.index(i)
+                    entries.setdefault(i,[]).append(((a,b),p[:j]+p[j+1:],k))
+            self.jac.append(entries)
 
-    def times(self, a, b):
-        x, y = a
-        u, v = b
-        p = (x * u, x * v, y * u, y * v)
-        return min(p) // self.S, -(-max(p) // self.S)
+    def point(self, v):
+        z = v*self.S
+        return z//1, -(-z//1)
+
+    def times(self,a,b):
+        x,y=a
+        u,v=b
+        if x>=0:
+            lo=x*u if u>=0 else y*u
+            hi=y*v if v>=0 else x*v
+        elif y<=0:
+            lo=x*v if v>=0 else y*v
+            hi=y*u if u>=0 else x*u
+        elif u>=0:
+            lo,hi=x*v,y*v
+        elif v<=0:
+            lo,hi=y*u,x*u
+        else:
+            lo,hi=min(x*v,y*u),max(x*u,y*v)
+        return lo>>self.bits,-((-hi)>>self.bits)
 
     def coeff(self, initial, degree):
-        # Lazily share monomial jets across all coordinates.
-        jets = [[v] for v in initial]
-        cache = {(): [(self.S, self.S)] + [(0, 0)] * degree}
-
-        def term(idx, k):
-            if len(idx) == 1:
-                return jets[idx[0]][k]
-            row = cache.setdefault(idx, [])
-            while len(row) <= k:
-                m = len(row)
-                l = h = 0
-                for j in range(m + 1):
-                    a, b = self.times(jets[idx[0]][j], term(idx[1:], m - j))
-                    l += a
-                    h += b
-                row.append((l, h))
-            return row[k]
-
+        jets=[[v] for v in initial]
+        jets.append([(self.S,self.S)]+[(0,0)]*degree)
+        n=len(initial)+1
+        jets.extend([] for _ in self.nodes)
+        mul=self.times
         for k in range(degree):
-            for row, jet in zip(self.rows, jets):
-                l = h = 0
-                for c, idx in row:
-                    a, b = self.times(c, term(idx, k))
-                    l += a
-                    h += b
-                jet.append((l // (k + 1), -(-h // (k + 1))))
-        return jets
+            for i,(a,b) in enumerate(self.nodes,n):
+                left,right=jets[a],jets[b]
+                l=h=0
+                # Symmetric convolution halves the work for squares.
+                for j in range((k//2+1) if a==b else k+1):
+                    x,y=mul(left[j],right[k-j])
+                    l+=x
+                    h+=y
+                    if a==b and 2*j!=k:
+                        l+=x
+                        h+=y
+                jets[i].append((l,h))
+            for i,row in enumerate(self.output):
+                l=h=0
+                for c,m in row:
+                    v=jets[m][k]
+                    if c[0]==c[1] and c[0]%self.S==0:
+                        scale=c[0]>>self.bits
+                        x,y=(v if scale>=0 else (v[1],v[0]))
+                        l+=scale*x
+                        h+=scale*y
+                    else:
+                        x,y=mul(c,v)
+                        l+=x
+                        h+=y
+                jets[i].append((l//(k+1),-(-h//(k+1))))
+        return jets[:n-1]
 
     def advance(self, box, dt):
         step = self.point(dt)
@@ -117,15 +157,12 @@ class Taylor:
             b += center[i][0]
             for j, (l, h) in enumerate(box):
                 dl = dh = 0
-                for c, idx in row:
-                    if j not in idx:
-                        continue
-                    seq = list(idx)
-                    seq.remove(j)
+                if j!=i and j not in self.jac[i]: continue
+                for c, seq, multiplicity in self.jac[i].get(j,()):
                     for m in seq:
                         c = self.times(c, box[m])
-                    dl += idx.count(j) * c[0]
-                    dh += idx.count(j) * c[1]
+                    dl += multiplicity*c[0]
+                    dh += multiplicity*c[1]
                 u, v = self.times(step, (dl, dh))
                 eye = self.S if i == j else 0
                 x, y = self.times(
@@ -223,27 +260,32 @@ def shoot(d):
     def passage(u, v):
         box = [(f.point(u)[0], f.point(v)[1]), (0, 0)]
         require(f.coeff(box, 1)[1][1][0] > 0, "initial section not transverse")
+        start_speed=f.coeff(box,1)[1][1][1]
+        first=True
         hits = []
         acc = 0
         for i in range(n):
             if i * dt == start:
                 require(box[1][1] < 0, "window begins too late or enclosure too wide")
             box, tube, speeds = f.advance(box, dt)
+            if 2*i<n and tube[1][0]<=0<=tube[1][1] and tube[0][0]<=v*f.S and tube[0][1]>=u*f.S:
+                if i!=0 or speeds[1][0]<=0:
+                    first=False
             div = f.times(f.point(dt), divergence(tube))[1]
             if i * dt >= start:
                 require(speeds[1][0] > 0, "window lacks upward transversality")
                 if tube[1][0] <= 0 <= tube[1][1]:
-                    hits.append((tube[0], acc + max(0, div), i))
+                    hits.append((tube[0], acc + max(0, div), i, speeds[1][0]))
             acc += div
         require(box[1][0] > 0 and hits, "crossing not enclosed")
         return (
-            (min(x[0] for x, _, _ in hits), max(x[1] for x, _, _ in hits)),
-            max(b for _, b, _ in hits),
-            [str(hits[0][2] * dt), str((hits[-1][2] + 1) * dt)],
+            (min(x[0] for x, *_ in hits), max(x[1] for x, *_ in hits)),
+            max(h[1] for h in hits),
+            [str(hits[0][2] * dt), str((hits[-1][2] + 1) * dt)],first,Q(start_speed,min(h[3] for h in hits)),
         )
 
-    a, _, _ = passage(l, l)
-    b, _, _ = passage(r, r)
+    a, *_ = passage(l, l)
+    b, *_ = passage(r, r)
     require(
         (a[0] > l * f.S and b[1] < r * f.S) or (a[1] < l * f.S and b[0] > r * f.S),
         "no strict displacement sign change",
@@ -254,7 +296,7 @@ def shoot(d):
     for _ in range(127):
         u, v = todo.pop()
         try:
-            image, bound, window = passage(u, v)
+            image, bound, window,first,ratio = passage(u, v)
         except ValueError:
             mid = (u + v) / 2
             todo.extend([(u, mid), (mid, v)])
@@ -265,6 +307,9 @@ def shoot(d):
                 window=window,
                 image=f.bounds([image])[0],
                 divUpper=str(Q(bound, f.S)),
+                halfPeriodExcluded=first,
+                # Liouville determinant times initial/final normal speed.
+                slopeUpper=str(ratio/(1-Q(bound,f.S))) if bound<0 else None,
             )
         )
         if not todo:
@@ -275,6 +320,54 @@ def shoot(d):
                 stability="attracting"
                 if all(Q(p["divUpper"]) < 0 for p in pieces)
                 else "unresolved",
-                period="return time, possibly a multiple",
+                period="minimal" if all(p['halfPeriodExcluded'] for p in pieces) else "return time, possibly a multiple",
+                multiplierUpper=str(max(1/(1-Q(p['divUpper'])) for p in pieces)) if all(Q(p['divUpper'])<0 for p in pieces) else None,
+                uniqueness="unique in shooting bracket" if all(p['slopeUpper'] and Q(p['slopeUpper'])<1 for p in pieces) else "unresolved",
             )
     raise ValueError("incomplete section cover")
+
+
+def variational(d):
+    """Append the columns of Y' = DF(x)Y, Y(0)=I, to the state vector."""
+    n=len(d['field'])
+    require(n in (1,2) and len(d['initial'])==n,'one or two states for the augmented flow')
+    field=[[term+[0]*(n*n) for term in row] for row in d['field']]
+    initial=d['initial'][:]
+    for j in range(n):
+        for i,row in enumerate(d['field']):
+            out=[]
+            for powers,c in poly(row,n).items():
+                for k,m in enumerate(powers):
+                    if m and c:
+                        e=list(powers)+[0]*(n*n)
+                        e[k]-=1
+                        e[n+j*n+k]=1
+                        out.append([str(c*m),*e])
+            field.append(out or [['0']+[0]*(n+n*n)])
+            initial.append(str(int(i==j)))
+    r=integrate(dict(d,schema='leancap.flow/2',field=field,initial=initial))
+    r['jacobian']=[r['path'][-1]['box'][n+j*n:n+(j+1)*n] for j in range(n)]
+    r['layout']='state followed by columns of the fundamental matrix'
+    return r
+
+
+def refine(d):
+    """Restart at increased order, step count and precision until target endpoint width."""
+    require(set(d)=={'schema','flow','width'} and q(d['width'])>0,'positive target width')
+    f=d['flow']
+    attempts=[]
+    for _ in range(5):
+        note={k:f[k] for k in ('order','bits','steps')}
+        attempts.append(note)
+        try:
+            result=integrate(f)
+            width=max(Q(b)-Q(a) for a,b in result['path'][-1]['box'])
+            note['width']=str(width)
+            if width<=q(d['width']):
+                return dict(result,attempts=attempts)
+        except ValueError as exc:
+            note['reason']=str(exc)
+        g=dict(f,bits=min(256,f['bits']+32),order=min(18,f['order']+2),steps=min(512,2*f['steps']))
+        if f==g: break
+        f=g
+    raise ValueError('unresolved endpoint target: '+str(attempts))
