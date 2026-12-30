@@ -60,12 +60,15 @@ jobs:
                   return [id,tex,code,hashlib.sha256(a).hexdigest(),hashlib.sha256(b).hexdigest(),pairs]
           
           def inventory():
-              tree=json.loads(get('https://api.github.com/repos/rjournal/rjournal.github.io/git/trees/'+rev+'?recursive=1'))
-              assert not tree['truncated']
+              import subprocess,tempfile
+              with tempfile.TemporaryDirectory() as td:
+                  def git(*args): return subprocess.check_output(['git','-C',td,*args])
+                  git('init','-q')
+                  git('fetch','--filter=blob:none','--depth=1','https://github.com/rjournal/rjournal.github.io.git',rev)
+                  paths=git('ls-tree','-r','-z','--name-only',rev,'articles').decode().split('\\0')
               index=defaultdict(lambda:[[],[]])
-              for f in tree['tree']:
-                  path=f['path']
-                  if not re.fullmatch(r'articles/RJ-20\d\d-\d{3}/[^/]+\.(?:tex|R)',path) or f.get('size',0)>800000:continue
+              for path in paths:
+                  if not re.fullmatch(r'articles/RJ-20\d\d-\d{3}/[^/]+\.(?:tex|R)',path):continue
                   _,k,p=path.split('/')
                   if p.lower() in ('rjwrapper.tex','preamble.tex','readme.r'):continue
                   index[k][int(p.endswith('.R'))].append(p)
