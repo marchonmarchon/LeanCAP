@@ -1,4 +1,10 @@
-# LeanCAP 1.6.0
+# LeanCAP 1.7.0
+
+Dedicated to Mosche and Mitzie.
+
+Compare paired two- or three-state polynomial models with `leancap audit`. The evidence directory includes nominal equation identities, spectral proofs, input hashes and human-readable and JSON reports. Cubic boxes now handle weak stability and additional growth regimes. Two paired case studies and 23 literature-linked benchmark models are included. See [the audit guide](https://github.com/marchonmarchon/LeanCAP/blob/v1.7.0/AUDIT170.md) for syntax and trust boundaries.
+
+## LeanCAP 1.6.0
 
 Dedicated to Mosche and Mitzie.
 

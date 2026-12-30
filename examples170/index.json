@@ -1,0 +1,348 @@
+{
+  "revision": "94fb593460b4ebc437c77e681fa06ed0b48b8fb2",
+  "repository": "https://github.com/GilpinLab/dysts",
+  "cases": [
+    {
+      "model": "ACTAttractor",
+      "doi": "10.1016/0375-9601(81)90239-5",
+      "parameters": {
+        "alpha": "1.8",
+        "beta": "-0.07",
+        "delta": "1.5",
+        "mu": "0.02"
+      },
+      "states": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "model": "Arneodo",
+      "doi": "10.1016/0375-9601(80)90342-4",
+      "parameters": {
+        "a": "-5.5",
+        "b": "4.5",
+        "c": "1",
+        "d": "-1"
+      },
+      "states": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "model": "Bouali2",
+      "doi": "10.1142/s0218127499000535",
+      "parameters": {
+        "a": "3",
+        "b": "2.2",
+        "bb": "0",
+        "c": "0",
+        "g": "1",
+        "m": "-0.0026667",
+        "y0": "1"
+      },
+      "states": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "model": "ChenLee",
+      "doi": "10.1016/j.chaos.2003.12.034",
+      "parameters": {
+        "a": "5",
+        "b": "-10",
+        "c": "-0.38"
+      },
+      "states": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "model": "ChuaCubic",
+      "doi": "10.1142/S0218127496001454",
+      "parameters": {
+        "alpha": "10",
+        "beta": "16",
+        "c": "-0.143"
+      },
+      "states": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "model": "Dadras",
+      "doi": "10.1016/j.physleta.2009.07.088",
+      "parameters": {
+        "c": "2",
+        "e": "9",
+        "o": "2.7",
+        "p": "3",
+        "r": "1.7"
+      },
+      "states": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "model": "DequanLi",
+      "doi": "10.1016/j.physleta.2007.07.045",
+      "parameters": {
+        "a": "40",
+        "c": "1.833",
+        "d": "0.16",
+        "eps": "0.65",
+        "f": "20",
+        "k": "65"
+      },
+      "states": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "model": "GenesioTesi",
+      "doi": "10.1016/0005-1098(92)90177-h",
+      "parameters": {
+        "a": "0.44",
+        "b": "1.1",
+        "c": "1"
+      },
+      "states": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "model": "Gissinger",
+      "doi": "10.1140/epjb/e2012-20799-5",
+      "parameters": {
+        "gamma": "0.9",
+        "mu": "0.119",
+        "nu": "0.1"
+      },
+      "states": [
+        "q",
+        "d",
+        "v"
+      ]
+    },
+    {
+      "model": "HenonHeiles",
+      "doi": "10.1086/109234",
+      "parameters": {
+        "lam": "1"
+      },
+      "states": [
+        "x",
+        "y",
+        "px",
+        "py"
+      ]
+    },
+    {
+      "model": "HyperBao",
+      "doi": "10.1088/0256-307x/25/7/018",
+      "parameters": {
+        "a": "36",
+        "b": "3",
+        "c": "20",
+        "d": "0.1",
+        "e": "21"
+      },
+      "states": [
+        "x",
+        "y",
+        "z",
+        "w"
+      ]
+    },
+    {
+      "model": "HyperLu",
+      "doi": "10.1016/j.physa.2005.09.039",
+      "parameters": {
+        "a": "36",
+        "b": "3",
+        "c": "20",
+        "d": "1.3"
+      },
+      "states": [
+        "x",
+        "y",
+        "z",
+        "w"
+      ]
+    },
+    {
+      "model": "HyperPang",
+      "doi": "10.1016/j.cam.2010.11.029",
+      "parameters": {
+        "a": "36",
+        "b": "3",
+        "c": "20",
+        "d": "2"
+      },
+      "states": [
+        "x",
+        "y",
+        "z",
+        "w"
+      ]
+    },
+    {
+      "model": "HyperWang",
+      "doi": "10.1590/s0103-97332009000500007",
+      "parameters": {
+        "a": "10",
+        "b": "40",
+        "c": "2.5",
+        "d": "10.6",
+        "e": "4"
+      },
+      "states": [
+        "x",
+        "y",
+        "z",
+        "w"
+      ]
+    },
+    {
+      "model": "Liu",
+      "doi": "10.1016/j.chaos.2004.02.060",
+      "parameters": {
+        "a": "10",
+        "b": "40",
+        "c": "2.5",
+        "h": "4",
+        "k": "1"
+      },
+      "states": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "model": "Lorenz",
+      "doi": "10.1175/1520-0469(1963)020<0130:dnf>2.0.co;2",
+      "parameters": {
+        "beta": "2.667",
+        "rho": "28",
+        "sigma": "10"
+      },
+      "states": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "model": "LuChen",
+      "doi": "10.1142/s0218127402004620",
+      "parameters": {
+        "a": "36",
+        "b": "3",
+        "c": "18"
+      },
+      "states": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "model": "Malasoma",
+      "doi": "10.1016/S0375-9601(99)00819-1",
+      "parameters": {
+        "a": "2.05"
+      },
+      "states": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "model": "MooreSpiegel",
+      "doi": "10.1086/148562",
+      "parameters": {
+        "a": "10",
+        "b": "4",
+        "eps": "9"
+      },
+      "states": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "model": "NewtonLiepnik",
+      "doi": "10.1016/0375-9601(81)90165-1",
+      "parameters": {
+        "a": "0.4",
+        "b": "0.175"
+      },
+      "states": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "model": "Qi",
+      "doi": "10.1016/j.physleta.2007.10.082",
+      "parameters": {
+        "a": "45",
+        "b": "10",
+        "c": "1",
+        "d": "10"
+      },
+      "states": [
+        "x",
+        "y",
+        "z",
+        "w"
+      ]
+    },
+    {
+      "model": "QiChen",
+      "doi": "10.1016/j.chaos.2006.09.012",
+      "parameters": {
+        "a": "38",
+        "b": "2.666",
+        "c": "80"
+      },
+      "states": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "model": "RabinovichFabrikant",
+      "doi": "10.1007/bf01034469",
+      "parameters": {
+        "a": "1.1",
+        "g": "0.87"
+      },
+      "states": [
+        "x",
+        "y",
+        "z"
+      ]
+    }
+  ]
+}

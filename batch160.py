@@ -4,7 +4,7 @@ from pathlib import Path
 from certify160 import generate
 from classify import ROOT
 
-def batch(folder,output):
+def batch(folder,output,*,comparison=""):
     reports={}
     sections=[]
     headers=set()
@@ -19,7 +19,7 @@ def batch(folder,output):
         sections.append(('section\n'+'\n'.join(body)+'\nend\n').replace('GlobalCheck',name))
         reports[p.name]=dict(namespace=name,**data)
     if not sections:raise ValueError('empty directory')
-    src='\n'.join(sorted(headers))+'\n'+''.join(sections)
+    src='\n'.join(sorted(headers))+'\n'+''.join(sections)+comparison
     with tempfile.TemporaryDirectory() as d:
         env=os.environ.copy()
         env['LEAN_PATH']=os.pathsep.join([d,str(ROOT)]+[str(Path(p).resolve()) for p in env.get('LEAN_PATH','').split(os.pathsep) if p])

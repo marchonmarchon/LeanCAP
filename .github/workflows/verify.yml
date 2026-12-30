@@ -27,6 +27,16 @@ jobs:
           use-mathlib-cache: "false"
       - name: Install locked dependencies and build engine
         run: bash install.sh
+      - name: Verify paired audits and linked corpus
+        run: |
+          source .venv/bin/activate
+          python test170.py
+          for model in gray-scott chemotaxis; do
+            leancap audit "examples170/$model.json" "/tmp/$model"
+            (cd "/tmp/$model" && sha256sum -c SHA256SUMS)
+            grep -q 'theorem difference1' "/tmp/$model/verified/GlobalCheck.lean"
+          done
+          leancap batch examples170/corpus /tmp/Corpus170
       - name: Verify global equilibrium counts
         run: |
           source .venv/bin/activate
@@ -49,7 +59,7 @@ jobs:
           lake env bash -ec 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean --run ReplayClassification.lean; lean --run ReplayElimination.lean'
           python coverage.py
           sha256sum -c SHA256SUMS
-          python rc/package.py /tmp/LeanCAP-v1.6.0.zip
+          python rc/package.py /tmp/LeanCAP-v1.7.0.zip
       - name: Reproduce the analytic fixture outside the source tree
         run: bash rc/reproduce.sh
       - name: Check certificate and continuation regressions
@@ -71,13 +81,13 @@ jobs:
       - name: Verify lockfile stability
         run: git diff --exit-code -- lake-manifest.json lean-toolchain requirements.lock
 
-  publish160:
+  publish170:
     needs: verify
     if: >-
       github.repository == 'marchonmarchon/LeanCAP' &&
       github.event_name == 'push' && github.ref == 'refs/heads/main' &&
-      github.event.before == '34567e756996f395fb9f51da3a5e049ec86bfcf8' &&
-      github.event.head_commit.message == 'Release LeanCAP v1.6.0 with checked exact nominal spectra'
+      github.event.before == '8f9964bf7c9464546797308f09118d6f8192b9f1' &&
+      github.event.head_commit.message == 'Release LeanCAP v1.7.0 with polynomial model audits'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -88,12 +98,12 @@ jobs:
       - name: Reconstruct the tested archive
         run: |
           sha256sum -c SHA256SUMS
-          python3 rc/package.py LeanCAP-v1.6.0.zip
-          sha256sum LeanCAP-v1.6.0.zip > LeanCAP-v1.6.0.zip.sha256
-          sed '/^## LeanCAP 1.5.0/,$d' RELEASE.md > notes.md
-      - name: Publish v1.6.0 at the tested commit
+          python3 rc/package.py LeanCAP-v1.7.0.zip
+          sha256sum LeanCAP-v1.7.0.zip > LeanCAP-v1.7.0.zip.sha256
+          sed '/^## LeanCAP 1.6.0/,$d' RELEASE.md > notes.md
+      - name: Publish v1.7.0 at the tested commit
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
-          gh release create v1.6.0 --target "$GITHUB_SHA" --title "LeanCAP v1.6.0" --notes-file notes.md LeanCAP-v1.6.0.zip LeanCAP-v1.6.0.zip.sha256
+          gh release create v1.7.0 --target "$GITHUB_SHA" --title "LeanCAP v1.7.0" --notes-file notes.md LeanCAP-v1.7.0.zip LeanCAP-v1.7.0.zip.sha256
