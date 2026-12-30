@@ -1,0 +1,59 @@
+name: Check published LeanCAP 1.9 archive
+on:
+  push:
+    branches: [verification/archive-190]
+    paths: [.github/workflows/archive190.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Inspect public release and Zenodo metadata
+        run: |
+          set -eu
+          curl --fail --retry 2 -LsS https://github.com/marchonmarchon/LeanCAP/releases/download/v1.9.0/LeanCAP-v1.9.0.zip -o source.zip
+          echo 'a5ee41691ccd89f624c6df8a9b2c3d1043ba0525a6b3c8cb3d5c6d164202dad7  source.zip' | sha256sum -c -
+          python3 - <<'PY'
+          import json, re, urllib.request as req, io, zipfile, hashlib
+          def get(url):
+              with req.urlopen(req.Request(url,headers={'User-Agent':'LeanCAP/1.9 release verification (https://github.com/marchonmarchon/LeanCAP)'}),timeout=30) as f:
+                  return f.geturl(), f.read().decode()
+          ids=set()
+          for url in ['https://zenodo.org/badge/latestdoi/1514739977','https://zenodo.org/badge/1514739977.svg','https://api.datacite.org/dois?query=LeanCAP&page%5Bsize%5D=100','https://zenodo.org/api/records?q=LeanCAP&allversions=true']:
+              try:
+                  addr,data=get(url)
+                  print(url,addr)
+                  if 'datacite' in url:
+                      for row in json.loads(data)['data']:
+                          a=row['attributes']
+                          if 'marchonmarchon/leancap' in json.dumps(a).lower():
+                              print(row['id'],a.get('version'),a['titles'])
+                              ids.update(re.findall(r'zenodo\.(\d+)',row['id']))
+                  else:
+                      ids.update(re.findall(r'(?:zenodo\.|records/)(\d+)',addr+' '+data))
+              except Exception as e: print(url,str(e))
+          print('candidate records',sorted(ids))
+          for key in sorted(ids,reverse=True)[:15]:
+              try:
+                  r=json.loads(get('https://zenodo.org/api/records/'+key)[1])
+                  m=r['metadata']
+                  print(key,m['title'],m.get('version'),r.get('doi'),r.get('conceptdoi'),m.get('related_identifiers'),[x['key'] for x in r['files']])
+                  if m.get('version') in ['v1.9.0','1.9.0'] and 'marchonmarchon/leancap' in json.dumps(m).lower() and r.get('doi') and r['files']:
+                      entry=r['files'][0]
+                      with req.urlopen(entry['links']['self'],timeout=90) as response:
+                          raw=response.read()
+                      if 'md5:'+hashlib.md5(raw).hexdigest()!=entry['checksum']: raise ValueError('archive checksum mismatch')
+                      def contents(z):
+                          return {p.split('/',1)[1]:hashlib.sha256(z.read(p)).hexdigest() for p in z.namelist() if not p.endswith('/')}
+                      with zipfile.ZipFile(io.BytesIO(raw)) as archive, zipfile.ZipFile('source.zip') as source:
+                          zen,gh=contents(archive),contents(source)
+                          print('Zenodo files',len(zen),'release files',len(gh),'extra',sorted(zen.keys()-gh.keys()))
+                          if gh != zen: raise ValueError('missing or changed files')
+                      print('CONFIRMED',r['doi'])
+                      break
+              except Exception as e: print(key,str(e))
+          else: raise SystemExit('No matching public Zenodo record verified')
+          PY
