@@ -1,0 +1,33 @@
+{
+  "schema": "leancap.reconcile/1",
+  "source": "Synthetic full-dimensional control",
+  "vary": {
+    "a": [
+      "0",
+      "0",
+      "1",
+      "1"
+    ],
+    "b": [
+      "0",
+      "0",
+      "1",
+      "1"
+    ],
+    "c": [
+      "0",
+      "0",
+      "1",
+      "1"
+    ]
+  },
+  "target": {
+    "bands": [
+      [
+        "1",
+        "a+b+c",
+        "2"
+      ]
+    ]
+  }
+}

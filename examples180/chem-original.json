@@ -1,0 +1,80 @@
+{
+  "schema": "leancap.reconcile/1",
+  "source": "10.1007/s11538-023-01225-5 archived matrix at fixed base, vary e and chi",
+  "vary": {
+    "e": [
+      "0.05",
+      "0.01",
+      "1",
+      "1"
+    ],
+    "chi": [
+      "0",
+      "0",
+      "5",
+      "1"
+    ]
+  },
+  "target": {
+    "audit": {
+      "schema": "leancap.audit/1",
+      "doi": "10.1007/s11538-023-01225-5",
+      "states": [
+        "x",
+        "y",
+        "z"
+      ],
+      "point": [
+        "0",
+        "0",
+        "0"
+      ],
+      "left": {
+        "source": "https://doi.org/10.1007/s11538-023-01225-5 Eqs. 3, 14–20, large packing limit, linearized mode",
+        "language": "r",
+        "rhs": [
+          "-q*x+chi*q*y",
+          "440*x+(2200*(-1+2*e*v*w)-q)*y+2200*e*v^2*z",
+          "440*x-4400*e*v*w*y+(-q-2200*e*v^2)*z"
+        ],
+        "parameters": {
+          "e": "0.05",
+          "v": "0.8",
+          "w": "12.5",
+          "q": "1",
+          "chi": "0"
+        },
+        "ranges": {
+          "chi": [
+            "0",
+            "0.0001"
+          ]
+        }
+      },
+      "right": {
+        "source": "https://github.com/mileknz/RD_chemotaxis/blob/f42990fb637aff545ce4479abe07225b78cc620b/Fig9_eigenvalues.m#L12-L14 archived matrix times perturbation",
+        "language": "matlab",
+        "rhs": [
+          "-q*x+chi*q*y",
+          "440*x+(-q+2200*(-1+2*v*w))*y+2200*v.^2*e*z",
+          "440*x-2*2200*v*w*y+(-q+2200*(-v^2)*e)*z"
+        ],
+        "parameters": {
+          "e": "0.05",
+          "v": "0.8",
+          "w": "12.5",
+          "q": "1",
+          "chi": "0"
+        },
+        "ranges": {
+          "chi": [
+            "0",
+            "0.0001"
+          ]
+        }
+      }
+    },
+    "adjust": "right",
+    "tolerance": "0"
+  }
+}

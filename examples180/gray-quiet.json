@@ -1,0 +1,20 @@
+{
+  "schema": "leancap.reconcile/1",
+  "source": "10.1371/journal.pcbi.1011589 uniform kinetic Jacobian at (1,0), f=0.06230",
+  "vary": {
+    "k": [
+      "0.06268",
+      "0.06",
+      "0.065",
+      "1"
+    ]
+  },
+  "target": {
+    "quiet2": [
+      "-0.06230",
+      "0",
+      "0",
+      "-0.06230-k"
+    ]
+  }
+}

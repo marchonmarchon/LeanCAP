@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If using LeanCAP, cite this software version and identify the certificate checked."
 title: "LeanCAP"
-version: "1.7.0"
+version: "1.8.0"
 authors:
   - family-names: Delfin
     given-names: March

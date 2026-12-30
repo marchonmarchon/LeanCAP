@@ -1,0 +1,20 @@
+{
+  "schema": "leancap.reconcile/1",
+  "source": "10.1007/s11538-023-01225-5 lower block at q=1, chi=0, e=0.05, common multiplier m",
+  "vary": {
+    "m": [
+      "1",
+      "0",
+      "1",
+      "1"
+    ]
+  },
+  "target": {
+    "quiet2": [
+      "44000*m-2201",
+      "70.4",
+      "-44000*m",
+      "-71.4"
+    ]
+  }
+}

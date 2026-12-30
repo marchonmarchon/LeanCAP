@@ -1,4 +1,10 @@
-# LeanCAP 1.7.0
+# LeanCAP 1.8.0
+
+Dedicated to Mosche and Mitzie.
+
+The new `leancap reconcile` command checks feasibility, robust boxes, global minimum corrections, identifiability and impossibility on bounded affine problems in up to three real parameters. Includes paired Gray–Scott and chemotaxis examples, closed-half-plane spectral targets for two-by-two matrices and independent rejection tests. See the [guide](https://github.com/marchonmarchon/LeanCAP/blob/v1.8.0/RECONCILE180.md) for assumptions and limitations.
+
+## LeanCAP 1.7.0
 
 Dedicated to Mosche and Mitzie.
 
