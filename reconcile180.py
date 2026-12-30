@@ -216,6 +216,9 @@ def audit_bridge(d,xs,rows):
 
 
 def certificate(d):
+    if type(d) is dict and d.get('schema')=='leancap.system/1':
+        from polynomial1100 import count
+        return count(d)
     if type(d) is dict and d.get('schema')=='leancap.family/1':
         from family190 import family
         return family(d)
