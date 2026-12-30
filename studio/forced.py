@@ -59,7 +59,7 @@ def forced(d):
         cond=f'd{name} x0 < {F} x0 ({name} x0)' if side==1 else f'{F} x0 ({name} x0) < d{name} x0'
         lines += [f'def {name} (x0 : ℝ) := {expr(p)}', f'def d{name} (x0 : ℝ) := {expr(dp)}',
                   f'theorem diff{name} (x0 : ℝ) : HasDerivAt {name} (d{name} x0) x0 := by',
-                  f'  convert {der} using 1 <;> simp [{name},d{name}] <;> ring',
+                  f'  convert {der} using 1 <;> (try funext w) <;> simp [{name},d{name}] <;> ring',
                   f'theorem fence{name} (x0 : ℝ) (h : x0 ∈ Icc (0:ℝ) 1) : {cond} := by',
                   '  have hl := h.1; have hu := h.2',*['  '+w for w in signs(UNIT)],
                   f'  have pos : 0 < {expr(gap)} := by','    '+positive(gap,UNIT,True),

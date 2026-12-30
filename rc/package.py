@@ -23,7 +23,7 @@ with ZipFile(sys.argv[1], "x") as archive:
     for name, data in sorted(files.items()):
         entry = ZipInfo("LeanCAP/" + name, (1980, 1, 1, 0, 0, 0))
         entry.create_system = 3
-        exe = name.endswith(".sh") or name in ("leancap", "rc/launcher")
+        exe = name.endswith(".sh") or name in ("leancap", "leandog", "rc/launcher")
         entry.external_attr = (0o100755 if exe else 0o100644) << 16
         archive.writestr(entry, data)
 print(sha256(Path(sys.argv[1]).read_bytes()).hexdigest(), sys.argv[1])

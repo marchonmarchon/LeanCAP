@@ -44,7 +44,7 @@ def cycle(d):
     der=derivative(sum(s.Rational(c)*x**i for (i,),c in p.items()),[x],[],["(hasDerivAt_id' x0)"],'x0')
     L=start()+[f'def f (x0 : ℝ) := {expr(p)}',f'def df (x0 : ℝ) := {expr(dp)}',
          'theorem diff (x0 : ℝ) : HasDerivAt f (df x0) x0 := by',
-         f'  convert {der} using 1 <;> simp [f,df] <;> ring']
+         f'  convert {der} using 1 <;> (try funext w) <;> simp [f,df] <;> ring']
     dom=lambda j:'Set.Icc '+ ' '.join(map(lit,boxes[j%n]))
     bound=Q(1)
     L+=['def g0 (x : ℝ) := x','def d0 (_ : ℝ) : ℝ := 1']

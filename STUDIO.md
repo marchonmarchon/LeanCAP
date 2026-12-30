@@ -1,10 +1,10 @@
-# LeanCAP Studio 2.0 alpha
+# LeanDog Studio 2.0 alpha
 
 Run `bash install.sh` in the checkout on Linux or WSL with the prerequisites in [README](README.md). Then run
 
 ```sh
 source .venv/bin/activate
-leancap studio --port 8765
+leandog studio --port 8765
 ```
 
 Open [the local studio](http://127.0.0.1:8765). Stop it with Ctrl+C. Save work before closing. The service accepts only the displayed loopback host and checks origin and a per-session token. Keep it local. It has no multiuser authentication. Calculations use at most two concurrent worker processes, each with a five-minute timeout in the studio. The numerical commands may also run directly in the shell.

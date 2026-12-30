@@ -1,1 +1,1 @@
-"""LeanCAP graphical research workspace and validated flows."""
+"""LeanDog graphical research workspace and validated flows."""

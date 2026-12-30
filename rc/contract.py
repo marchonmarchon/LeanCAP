@@ -1,4 +1,4 @@
-"""LeanCAP 1.0 contract tests. Run under Python 3.12 from any directory."""
+"""LeanDog 1.0 contract tests. Run under Python 3.12 from any directory."""
 import hashlib,json,subprocess,sys,tomllib
 from pathlib import Path
 from fractions import Fraction
@@ -7,7 +7,7 @@ root=p.parent
 cfg=json.loads((p/'contract.json').read_text())
 def cli(*args):
     return subprocess.check_output([sys.executable,'-S',str(root/'leancap'),*args],text=True)
-assert cli('--version').strip()=='LeanCAP '+cfg['version']
+assert cli('--version').strip()=='LeanDog '+cfg['version']
 for cmd in cfg['commands']:
     helptext=cli(cmd,'--help')
     assert 'input' in helptext and cmd in helptext

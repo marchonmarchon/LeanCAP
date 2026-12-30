@@ -66,7 +66,7 @@ def arc(d):
                   '  apply hasDerivAt_pi.mpr; intro i; fin_cases i']
         for z in p:
             der=derivative(z,[t],[],["(hasDerivAt_id' t)"],'t')
-            lines += [f'  · convert {der} using 1 <;> simp [p{j},dp{j}] <;> ring']
+            lines += [f'  · convert {der} using 1 <;> (try funext w) <;> simp [p{j},dp{j}] <;> ring']
         lines += [f'theorem piece{j} (x : Space) (hx : x ∈ closedBall ({vec(list(map(lit,point)))} : Space) {lit(error)}) :',
                   f'    ∃ z ∈ closedBall ({vec(list(map(lit,end)))} : Space) {a}, Reach F {b} x z := by',
                   f'  have bounds : ∀ t ∈ Icc 0 {b}, ∀ i, Bound 0 {a} (fun z => F (p{j} t+z) i - dp{j} t i) {lit(L)} {lit(K)} := by',

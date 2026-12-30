@@ -1,0 +1,6 @@
+#!/usr/bin/env python3
+"""The LeanDog CLI shares its implementation with the legacy entry point."""
+from pathlib import Path
+import runpy
+
+runpy.run_path(str(Path(__file__).resolve().with_name('leancap')), run_name='__main__')

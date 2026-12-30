@@ -1,12 +1,14 @@
-# LeanCAP 2.0.0-alpha.1
+# LeanDog 2.0.0-alpha.2
 
 *Dedicated to Mosche and Mitzie.*
 
 Given a finite system F(x,p) = 0 and an approximate point, LeanCAP can isolate a simple fold or certify a connected union of solution arcs. Python proposes certificates. Lean checks the mathematics of each accepted certificate. See [the v1.0 methods manuscript](manuscript/LeanCAP.pdf) and [the public contract](API.md).
 
-## Start the 2.0 development build
+## LeanDog 2.0 Alpha 2
 
-After installation run `source .venv/bin/activate` and `leancap studio`. Open the local URL printed by the command. Read the [studio walkthrough and evidence limits](STUDIO.md) for model exploration, source comparison, independent review and batch studies. The stable release remains [1.11.0](https://github.com/marchonmarchon/LeanCAP/releases/tag/v1.11.0).
+Read the [mathematics and benchmarks](ALPHA2.md). The historical repository name, Lean namespace and earlier model schemas remain compatible.
+
+After installation run `source .venv/bin/activate` and `leandog studio`. Open the local URL printed by the command. Read the [studio walkthrough and evidence limits](STUDIO.md) for model exploration, source comparison, independent review and batch studies. The stable release remains [1.11.0](https://github.com/marchonmarchon/LeanCAP/releases/tag/v1.11.0).
 
 ## New in 1.11
 
@@ -64,8 +66,8 @@ This block downloads the development branch and assumes a fresh installation. If
 (
   set -euo pipefail
   cd "$HOME"
-  mkdir LeanCAP-2.0.0-alpha.1
-  cd LeanCAP-2.0.0-alpha.1
+  mkdir LeanCAP-2.0.0-alpha.2
+  cd LeanCAP-2.0.0-alpha.2
   sudo apt-get update
   sudo apt-get install -y ca-certificates curl git unzip zstd python3.12 python3.12-venv
   export PATH="$HOME/.elan/bin:$HOME/.local/bin:$PATH"
@@ -89,7 +91,7 @@ This block downloads the development branch and assumes a fresh installation. If
 )
 ```
 
-Expect Lean **4.28.0** and **LeanCAP 2.0.0-alpha.1**. The [population model](examples/outbreak/README.md) has two starting guesses. Preview should print approximately
+Expect Lean **4.28.0** and **LeanDog 2.0.0-alpha.2**. The [population model](examples/outbreak/README.md) has two starting guesses. Preview should print approximately
 
 ```text
 Candidate x = 1.137805201614, r = 0.559525012446
@@ -104,7 +106,7 @@ The setup block runs in a subshell. After it finishes, or whenever you open a ne
 
 ```bash
 export PATH="$HOME/.elan/bin:$HOME/.local/bin:$PATH"
-cd "$HOME/LeanCAP-2.0.0-alpha.1/LeanCAP" &&
+cd "$HOME/LeanCAP-2.0.0-alpha.2/LeanCAP" &&
   source .venv/bin/activate &&
   leancap --version
 ```
@@ -135,7 +137,7 @@ Expect Lean 4.28.0. Then run
     source .venv/bin/activate &&
     leancap --version
 
-Expect LeanCAP 2.0.0-alpha.1. In a new shell, run `source .venv/bin/activate` from the project root. To check reproducibility run
+Expect LeanDog 2.0.0-alpha.2. In a new shell, run `source .venv/bin/activate` from the project root. To check reproducibility run
 
     bash rc/reproduce.sh
 
@@ -204,7 +206,7 @@ With the environment activated, run **lake env bash verify.sh** after normal ins
 
 ## Citation and verification
 
-Cite March Delfin, *LeanCAP*, version 2.0.0-alpha.1, and give the commit and model or certificate you used. See [CITATION.cff](CITATION.cff), [release notes](RELEASE.md) and [hosted checks](https://github.com/marchonmarchon/LeanCAP/actions/workflows/verify.yml).
+Cite March Delfin, *LeanDog*, version 2.0.0-alpha.2, and give the commit and model or certificate you used. See [CITATION.cff](CITATION.cff), [release notes](RELEASE.md) and [hosted checks](https://github.com/marchonmarchon/LeanCAP/actions/workflows/verify.yml).
 
 ## License
 

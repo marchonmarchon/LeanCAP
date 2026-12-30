@@ -252,7 +252,7 @@ async function load(d) {
     return;
   }
   if (!d || typeof d.schema !== "string")
-    throw Error("Expected a LeanCAP case or array of cases");
+    throw Error("Expected a LeanDog case or array of cases");
   if (d.schema === "leancap.model/2") return runModel(d);
   setData(d);
   go(
@@ -571,7 +571,7 @@ function explorePage() {
     explorePage();
   });
   bind("svg", () =>
-    download("LeanCAP.svg", $("graph").innerHTML, "image/svg+xml"),
+    download("LeanDog.svg", $("graph").innerHTML, "image/svg+xml"),
   );
   bind("csv", () =>
     download(
@@ -627,7 +627,7 @@ function resultPanel() {
     "radius",
     "scope",
     "stability",
-    "period_pi",
+    "period","multiplier_bound","multiplierUpper","uniqueness","squared_contraction","period_pi",
     "exponent",
     "squared_radius",
     "radial_multiplier",
@@ -679,7 +679,7 @@ function resultPanel() {
   );
 }
 function editCase(title, note, more = "", buttons = "") {
-  const interval = ["leancap.flow/2", "leancap.section/2"].includes(active());
+  const interval = ["leancap.flow/2", "leancap.section/2","leandog.refine/2","leandog.variational/2"].includes(active());
   $("page").innerHTML =
     '<div class="grid"><div>' +
     more +
@@ -724,7 +724,7 @@ function certPage() {
   const from = card(
     "Build from the explorer",
     formula() +
-      '<label for="method">Claim or computation</label><select id="method"><option value="stuart">Stuart–Landau cycle</option><option value="picard">Lean solution box</option><option value="flow">Validated trajectory</option><option value="section">Planar return and stability</option><option value="spectrum">Equilibrium spectrum</option><option value="system">Equilibrium count</option></select>' +
+      '<label for="method">Claim or computation</label><select id="method"><option value="stuart">Stuart–Landau cycle</option><option value="track">Linked Taylor certificate</option><option value="energy">Lyapunov search</option><option value="variational">Variational flow</option><option value="picard">Lean solution box</option><option value="flow">Validated trajectory</option><option value="section">Planar return and stability</option><option value="spectrum">Equilibrium spectrum</option><option value="system">Equilibrium count</option></select>' +
       actions(btn("prepare", "Build input")),
   );
   if (data.schema === "leancap.model/2") {
@@ -750,6 +750,9 @@ function certPage() {
         "leancap." + m + (["system", "spectrum"].includes(m) ? "/1" : "/2"),
       field,
     };
+    if(["track","energy","variational"].includes(m))d.schema="leandog."+m+"/2";
+    if(m==="track")Object.assign(d,{initial:model.initial,step:"1/32",steps:2,order:2});
+    if(m==="variational")Object.assign(d,{initial:model.initial,time:"1/4",steps:16,order:9,bits:96});
     if (m === "picard")
       Object.assign(d, {
         initial: model.initial,
@@ -949,7 +952,7 @@ function publishPage() {
   bind("zip", async () => {
     const v = await api("export", data, { check });
     download(
-      "LeanCAP-evidence.zip",
+      "LeanDog-evidence.zip",
       Uint8Array.from(atob(v.zip), (c) => c.charCodeAt(0)),
       "application/zip",
     );
@@ -1086,7 +1089,7 @@ $("open").onclick = () => $("upload").click();
 $("save").onclick = () =>
   task(() =>
     download(
-      "LeanCAP-project.json",
+      "LeanDog-project.json",
       fmt(
         tab === 7
           ? JSON.parse($("collection").value)

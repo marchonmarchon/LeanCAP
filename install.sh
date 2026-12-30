@@ -44,5 +44,6 @@ mkdir -p .venv/bin
 printf '%s\n' "$LEAN_PATH" >.venv/lean-path
 cp rc/launcher .venv/bin/leancap
 chmod +x .venv/bin/leancap
+cp .venv/bin/leancap .venv/bin/leandog
 bash build_engine.sh
 .venv/bin/leancap --version

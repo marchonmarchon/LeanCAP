@@ -1,14 +1,14 @@
 cff-version: 1.2.0
-message: "If using LeanCAP, cite this software version and identify the certificate checked."
-title: "LeanCAP"
-version: "2.0.0-alpha.1"
+message: "If using LeanDog, cite this software version and identify the certificate checked."
+title: "LeanDog"
+version: "2.0.0-alpha.2"
 authors:
   - family-names: Delfin
     given-names: March
 type: software
 repository-code: "https://github.com/marchonmarchon/LeanCAP"
 abstract: >-
-  LeanCAP generates certificates for folds, continuation, equilibrium counts and spectra
+  LeanDog generates certificates for folds, continuation, equilibrium counts and spectra
   in finite nonlinear systems and checks them in Lean 4.
 keywords:
   - Lean 4

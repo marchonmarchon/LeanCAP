@@ -36,6 +36,13 @@ def parse(b):
 
 def load_example(key):
     options = {
+        "forced":"202/forced",
+        "track":"202/track",
+        "logistic":"202/logistic",
+        "adaptive":"202/adaptive",
+        "variational":"202/variational",
+        "energy":"202/energy",
+
         "structural": "180/chem-repair",
         "cycle": "200/stuart",
         "flip": "200/flip",
@@ -346,7 +353,7 @@ def package(d, check):
     for k, v in logs.items():
         files[k + ".log"] = v.encode()
     files["methods.tex"] = (
-        r"\paragraph{Computational methods} LeanCAP 2.0 development build. "
+        r"\paragraph{Computational methods} LeanDog 2.0 development build. "
         + r"Input SHA-256 \texttt{"
         + sha(raw)
         + "}. Evidence level: "
@@ -354,7 +361,7 @@ def package(d, check):
         + ". See report.json for scope and assumptions.\n"
     ).encode()
     files["README.txt"] = (
-        b"Open this ZIP in LeanCAP Studio Review or run leancap review FILE.zip. Only regenerated local proofs are executed. Inspect the input and theorem statements independently.\n"
+        b"Open this ZIP in LeanDog Studio Review or run leancap review FILE.zip. Only regenerated local proofs are executed. Inspect the input and theorem statements independently.\n"
     )
     if "path" in r:
         files["trajectory.svg"] = trajectory_figure(r)
