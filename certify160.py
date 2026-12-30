@@ -156,24 +156,10 @@ def cubic_box(d):
     elif A<0 or B<0 or c>A*B:
         # A quiet cubic needs nonnegative x,y,z and z <= x*y.
         claim='Growing'
-        if A<0:
-            contradiction=f'exact (show ({A}:ℝ) < 0 by norm_num).not_ge (hx.trans _hA)'
-        elif B<0:
-            contradiction=f'exact (show ({B}:ℝ) < 0 by norm_num).not_ge (hy.trans _hB)'
-        else:
-            contradiction=f"""have upper := mul_le_mul _hA _hB hy (hx.trans _hA)
-  exact (show ({A}:ℝ)*({B}) < ({c}) by norm_num).not_ge (hc.trans (hz.trans upper))"""
-        proof=f"""apply growth
-  intro h
-  obtain ⟨hx,hy,_,hz⟩ := (hurwitz x y z).mp h
-  {contradiction}"""
+        proof='exact separatedGrowth _hA _hB hc (by norm_num)'
     elif min(a,b,c)>=0 and C<=a*b:
         claim='Quiet'
-        proof=f"""apply (hurwitz x y z).mpr
-  have px : 0 ≤ x := le_trans (by norm_num) ha
-  have py : 0 ≤ y := le_trans (by norm_num) hb
-  refine ⟨px,py,le_trans (by norm_num) hc,?_⟩
-  exact hC.trans (le_trans (by norm_num : ({C}:ℝ) ≤ ({a})*({b})) (mul_le_mul ha hb (by norm_num) px))"""
+        proof='exact quietBox ha hb hc hC (by norm_num) (by norm_num) (by norm_num) (by norm_num)'
     else:
         raise ValueError('inconclusive cubic coefficient intervals')
     src=f"""import LeanCAP.Robust

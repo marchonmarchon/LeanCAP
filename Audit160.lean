@@ -16,7 +16,8 @@ run_cmd do
               throwError "unexpected dependency {a}"
           if c.name == `GlobalCheck.result then
             if env.contains `LeanCAP.Robust.cubicBox then
-              unless s.visited.contains `LeanCAP.Robust.cubicBox || s.visited.contains `LeanCAP.Robust.cubicGrowth do
+              unless s.visited.contains `LeanCAP.Robust.cubicBox || s.visited.contains `LeanCAP.Robust.cubicGrowth ||
+                  s.visited.contains `LeanCAP.Robust.separatedGrowth || s.visited.contains `LeanCAP.Robust.quietBox do
                 throwError "missing cubic interval proof"
             else if env.contains `GlobalCheck.M then
               if env.contains `GlobalCheck.spectralP && !(s.visited.contains `LeanCAP.Enclose.exactSpectrum) then

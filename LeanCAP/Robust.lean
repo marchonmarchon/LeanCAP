@@ -20,6 +20,25 @@ theorem cubicGrowth {a b c u : ℝ} (hc : c ≤ u) (neg : u < 0) :
   intro h
   exact neg.not_ge (((hurwitz a b c).mp h).2.2.1.trans hc)
 
+/-- Exclude every quiet cubic by separating the box from the Hurwitz region. -/
+theorem separatedGrowth {x y z A B c : ℝ} (hx : x ≤ A) (hy : y ≤ B)
+    (hz : c ≤ z) (sep : A < 0 ∨ B < 0 ∨ A*B < c) :
+    Growing (cubic x y z) := by
+  apply growth
+  intro h
+  obtain ⟨px,py,_,gap⟩ := (hurwitz x y z).mp h
+  rcases sep with hA | hB | hC
+  · exact hA.not_ge (px.trans hx)
+  · exact hB.not_ge (py.trans hy)
+  · exact hC.not_ge (hz.trans (gap.trans (mul_le_mul hx hy py (px.trans hx))))
+
+/-- Allow equality at the stability boundary without claiming strict decay. -/
+theorem quietBox {x y z a b c C : ℝ} (hx : a ≤ x) (hy : b ≤ y)
+    (hz : c ≤ z) (hu : z ≤ C) (pa : 0 ≤ a) (pb : 0 ≤ b)
+    (pc : 0 ≤ c) (gap : C ≤ a*b) : Quiet (cubic x y z) := by
+  exact (hurwitz x y z).mpr ⟨pa.trans hx, pb.trans hy, pc.trans hz,
+    hu.trans (gap.trans (mul_le_mul hx hy pb (pa.trans hx)))⟩
+
 def lorenz (s r b x y z : ℝ) :=
   (s*(y-x),r*x-x*z-y,x*y-b*z)
 
