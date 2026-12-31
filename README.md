@@ -6,6 +6,8 @@ Given a finite system F(x,p) = 0 and an approximate point, LeanDog can isolate a
 
 ## LeanDog 2.0 Beta 1
 
+Start with the [Beta 1 walkthrough](BETA1.md). Import an equation excerpt, find a suitable check, run a parameter study or export a reproducible solver package.
+
 Read the [Alpha 3 methods and tests](ALPHA3.md) and [Alpha 2 foundations](ALPHA2.md). The historical repository name, Lean namespace and earlier model schemas remain compatible.
 
 After installation run `source .venv/bin/activate` and `leandog studio`. Open the local URL printed by the command. Read the [studio walkthrough and evidence limits](STUDIO.md) for model exploration, source comparison, independent review and batch studies. The stable release remains [1.11.0](https://github.com/marchonmarchon/LeanCAP/releases/tag/v1.11.0).

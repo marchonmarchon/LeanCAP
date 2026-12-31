@@ -22,6 +22,7 @@ def read(s):
     d=json.loads((p/s).read_text())
     assert set(d)==set(cfg['schemas'][d['schema']])
     return d
+for ex in (root/"examplesBeta").glob("*.json"): read(ex)
 for ex in (root/"examples203").glob("*.json"): read(ex)
 for ex in (root/"examples202").glob("*.json"): read(ex)
 for ex in (root/"examples130").glob("*.json"): read(ex)

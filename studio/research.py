@@ -36,8 +36,10 @@ def parse(b):
 
 def load_example(key):
     options = {
-        "source":"Beta/source",
-        "diffusion":"Beta/diffusion",
+        "source": "Beta/source",
+        "automatic": "Beta/auto",
+        "locate": "Beta/locate",
+        "diffusion": "Beta/diffusion",
         "brusselator": "203/brusselator",
         "coupledHopf": "203/coupledHopf",
         "bautin": "203/bautin",
@@ -162,16 +164,20 @@ def explore(d):
     )
     # Compile fixed powers once. Only integer indices and validated exponents
     # are used here, never the original input expressions.
-    terms = [[(float(Q(c)),tuple((i,v) for i,v in enumerate(k) if v)) for c,*k in row] for row in rows]
+    terms = [
+        [(float(Q(c)), tuple((i, v) for i, v in enumerate(k) if v)) for c, *k in row]
+        for row in rows
+    ]
+
     def f(z):
-        values=[]
+        values = []
         for row in terms:
-            total=[]
-            for c,powers in row:
-                product=1
-                for i,power in powers:
-                    product*=z[i] if power==1 else z[i]**power
-                total.append(c*product)
+            total = []
+            for c, powers in row:
+                product = 1
+                for i, power in powers:
+                    product *= z[i] if power == 1 else z[i] ** power
+                total.append(c * product)
             values.append(sum(total))
         return values
 
@@ -199,7 +205,6 @@ def explore(d):
 
 def sweep(d):
     """Planar equilibrium search by multistart Newton. No completeness claim."""
-    from nonlinear190 import poly
 
     model = d["model"]
     k = d["parameter"]
@@ -212,26 +217,42 @@ def sweep(d):
     out = []
     seeds = []
     import sympy as sp
+
     field(model)  # validate names, dimensions and nominal values
-    names={name:sp.Symbol(name) for name in model["states"]+list(model["parameters"])}
-    fixed={names[key]:sp.Rational(q(value)) for key,value in model["parameters"].items() if key!=k}
-    x,y=[names[key] for key in model["states"]]
-    compiled=[]
+    names = {
+        name: sp.Symbol(name) for name in model["states"] + list(model["parameters"])
+    }
+    fixed = {
+        names[key]: sp.Rational(q(value))
+        for key, value in model["parameters"].items()
+        if key != k
+    }
+    x, y = [names[key] for key in model["states"]]
+    compiled = []
     for line in model["rhs"]:
-        expr=expression(line.replace("^","**"),"python",names).xreplace(fixed)
-        terms=sp.Poly(expr,x,y).terms()
-        require(len(terms)<=16 and all(sum(m)<=4 for m,c in terms),"scan supports up to 16 terms and degree four")
-        compiled.append([(m,list(map(Q,sp.Poly(c,names[k]).all_coeffs()))) for m,c in terms])
-    def evaluate(row,value):
-        result=[]
-        for powers,coefs in row:
-            c=coefs[0]
-            for cn in coefs[1:]:c=c*value+cn
-            if c:result.append((float(c),*powers))
+        expr = expression(line.replace("^", "**"), "python", names).xreplace(fixed)
+        terms = sp.Poly(expr, x, y).terms()
+        require(
+            len(terms) <= 16 and all(sum(m) <= 4 for m, c in terms),
+            "scan supports up to 16 terms and degree four",
+        )
+        compiled.append(
+            [(m, list(map(Q, sp.Poly(c, names[k]).all_coeffs()))) for m, c in terms]
+        )
+
+    def evaluate(row, value):
+        result = []
+        for powers, coefs in row:
+            c = coefs[0]
+            for cn in coefs[1:]:
+                c = c * value + cn
+            if c:
+                result.append((float(c), *powers))
         return result
+
     for i in range(41):
-        v=round(float(a+(b-a)*i/40),8)
-        p,r=[evaluate(row,Q(format(v,".8f"))) for row in compiled]
+        v = round(float(a + (b - a) * i / 40), 8)
+        p, r = [evaluate(row, Q(format(v, ".8f"))) for row in compiled]
 
         def val(P, x, y):
             return (
@@ -278,7 +299,7 @@ def proofs(d):
     if schema == "leancap.audit/1":
         report, models = analyze(d)
         return {k: generate(json.dumps(m))[0] for k, m in models.items()}, report
-    if schema in ("leancap.spectrum/1","leancap.enclose/1"):
+    if schema in ("leancap.spectrum/1", "leancap.enclose/1"):
         src, r = generate(json.dumps(d))
     else:
         src, r = certificate(d)
@@ -286,13 +307,19 @@ def proofs(d):
 
 
 def compute(d, check=False):
-    if d["schema"]=="leandog.auto/2":
+    if d["schema"] == "leandog.locate/2":
+        from studio.assist import locate
+
+        return locate(d), {}, {}
+    if d["schema"] == "leandog.auto/2":
         from studio.assist import automatic
-        return automatic(d,check)
-    if d["schema"]=="leandog.source/2":
+
+        return automatic(d, check)
+    if d["schema"] == "leandog.source/2":
         from studio.exchange import extract as read_source
-        imported=read_source(d)
-        return dict(explore(imported),imported=imported),{},{}
+
+        imported = read_source(d)
+        return dict(explore(imported), imported=imported), {}, {}
     if d["schema"] in ("leandog.hopf/2", "leandog.lift/2", "leandog.timed/2"):
         from studio.analytic import hopf, lifted, timed
 
@@ -399,6 +426,7 @@ def package(d, check):
     theorem_names = {
         k: re.findall(r"^theorem ([^ \n]+)", v, re.M) for k, v in src.items()
     }
+    files["CITATION.cff"] = (ROOT / "CITATION.cff").read_bytes()
     files["statements.json"] = encode(theorem_names)
     for k, v in src.items():
         files[k + ".lean"] = v.encode()
@@ -415,9 +443,10 @@ def package(d, check):
     files["README.txt"] = (
         b"Open this ZIP in LeanDog Studio Review or run leancap review FILE.zip. Only regenerated local proofs are executed. Inspect the input and theorem statements independently.\n"
     )
-    if d["schema"] in ("leancap.model/2","leandog.source/2"):
+    if d["schema"] in ("leancap.model/2", "leandog.source/2"):
         from studio.exchange import exports
-        files.update(exports(r.get('imported',d)))
+
+        files.update(exports(r.get("imported", d)))
     if "path" in r:
         files["trajectory.svg"] = trajectory_figure(r)
         out = io.StringIO()
@@ -429,6 +458,7 @@ def package(d, check):
         files["trajectory.csv"] = out.getvalue().encode()
     # Keep report-derived tables independent of preview/replay status.
     from studio.exchange import tables
+
     files.update(tables(r))
     files["SHA256SUMS"] = "".join(
         sha(v) + "  " + k + "\n" for k, v in sorted(files.items())
@@ -465,8 +495,42 @@ def review(data):
     expected, r = package(d, False)
     with zipfile.ZipFile(io.BytesIO(expected)) as z:
         fixed = set(z.namelist()) - {"SHA256SUMS", "methods.tex", "report.json"}
+        env = parse(files["environment.json"])
+        current = parse(z.read("environment.json"))
+        if env.get("version") == "2.0.0-alpha.3":
+            historical = dict(
+                current,
+                version="2.0.0-alpha.3",
+                source_manifest="13ad7c32cd1cf7d7b66468cfaedd3ede49dcccf9e47116c406d160aaacd323fd",
+            )
+            require(
+                env == historical
+                and d["schema"]
+                not in {
+                    "leandog.locate/2",
+                    "leandog.auto/2",
+                    "leandog.diffusion/2",
+                    "leandog.source/2",
+                },
+                "unrecognized Alpha 3 environment",
+            )
+            fixed -= {
+                "CITATION.cff",
+                "results.csv",
+                "results.tex",
+                "rhs.py",
+                "rhs.jl",
+                "rhs.m",
+                "rhs.R",
+                "variables.csv",
+            }
+        else:
+            require(
+                env == current,
+                "use the producing version to replay this source manifest",
+            )
         require(
-            all(files.get(k) == z.read(k) for k in fixed),
+            all(files.get(k) == z.read(k) for k in fixed if k != "environment.json"),
             "regenerated evidence differs",
         )
     old = report.get("status")
@@ -500,5 +564,6 @@ def review(data):
         input=d,
         checks=list(logs),
         previous=old,
+        submittedVersion=env["version"],
         scope="Regenerated from input. Logs and prose have no authority. Authorship is unverified.",
     )

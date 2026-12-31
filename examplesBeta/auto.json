@@ -1,0 +1,4 @@
+{
+ "schema":"leandog.auto/2","goal":"auto","width":"0.000001",
+ "model":{"schema":"leancap.model/2","states":["x","y"],"parameters":{"a":"1"},"initial":["0","0"],"rhs":["-a*x-y","x-a*y"],"time":"1","steps":100}
+}

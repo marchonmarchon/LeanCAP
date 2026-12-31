@@ -311,6 +311,35 @@
     "leandog.ricker/2": [
       "schema",
       "ratio"
+    ],
+    "leandog.auto/2": [
+      "schema",
+      "goal",
+      "width",
+      "model"
+    ],
+    "leandog.diffusion/2": [
+      "schema",
+      "point",
+      "field",
+      "diffusion",
+      "modes"
+    ],
+    "leandog.source/2": [
+      "schema",
+      "locator",
+      "language",
+      "text",
+      "states",
+      "initial",
+      "time",
+      "steps"
+    ],
+    "leandog.locate/2": [
+      "schema",
+      "parameter",
+      "interval",
+      "model"
     ]
   },
   "optional_fields": {

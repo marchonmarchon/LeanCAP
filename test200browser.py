@@ -48,12 +48,44 @@ def run():
                 page.request.post("http://" + http.address + "/api", data={}).status
                 == 403
             )
+            click("importModel")
+            click("exampleSource")
+            click("parseModel")
+            assert "B = 2" in page.input_value("#parameters")
+            assert "sha256" in page.inner_text("#page")
+            click("run")
+            page.select_option("#component", "1")
+            assert "y" in page.inner_text("#graph")
+            page.select_option("#par", "B")
+            page.fill("#min", "1")
+            page.fill("#max", "3")
+            click("locate")
+            assert "supercritical" in page.inner_text("#evidence")
+            click("tab1")
+            with page.expect_download() as native:
+                click("exchange")
+            assert native.value.suggested_filename == "LeanDog-model.zip"
+            click("proof")
+            click("suggest")
+            assert "Local solution" in page.inner_text("#plan")
+            page.select_option("#goal", "stability")
+            click("suggest")
+            assert "Unresolved" in page.inner_text("#plan")
+            if "--lean" in sys.argv:
+                page.select_option("#goal", "segment")
+                click("automatic")
+                assert "Lean replay" in page.inner_text("#evidence")
+            click("tab0")
+            click("restore")
             click("tab0")
             page.fill("#initial", "0.06, 0")
             click("run")
             click("time")
             click("scan")
             assert page.locator("circle[data-i]").count() >= 41
+            with page.expect_download() as scan:
+                click("csv")
+            assert "trace,determinant" in scan.value.path().read_text().splitlines()[0]
             click("proof")
             click("prepare")
             click("preview")

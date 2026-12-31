@@ -1,0 +1,40 @@
+{
+  "schema": "leandog.locate/2",
+  "parameter": "B",
+  "interval": [
+    "1",
+    "3"
+  ],
+  "model": {
+    "schema": "leancap.model/2",
+    "states": [
+      "x",
+      "y"
+    ],
+    "initial": [
+      "1/2",
+      "2"
+    ],
+    "parameters": {
+      "A": "1",
+      "B": "2"
+    },
+    "rhs": [
+      "A - (B+1) * x + x**(2) * y",
+      "B * x - x**(2) * y"
+    ],
+    "time": "10",
+    "steps": 500,
+    "source": {
+      "locator": "Brusselator, dimensionless example",
+      "language": "latex",
+      "lines": {
+        "A": 1,
+        "B": 2,
+        "dx": 3,
+        "dy": 4
+      },
+      "sha256": "92658337862b98765615c83cbb595257d85a36c6f117d647a400740ac12bc524"
+    }
+  }
+}

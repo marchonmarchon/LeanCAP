@@ -36,10 +36,12 @@ def worker(a):
     d = a.get("data")
     if op == "import":
         from studio.exchange import extract as read_source
+
         return read_source(d)
     if op == "plan":
         from studio.assist import select
-        return select(d['model'],d['goal'],d['width'])
+
+        return select(d["model"], d["goal"], d["width"])
     if op == "parse":
         return parse(d)
     if op == "example":
@@ -99,12 +101,13 @@ def batch(items, check=False):
             return dict(status=r["status"], report=r)
         except Exception as exc:
             from studio.assist import guidance
+
             return dict(status="unresolved", reason=str(exc)[:500], next=guidance(exc))
 
     with ThreadPoolExecutor(max_workers=2) as pool:
-        keys=[encode(x) for x in items]
-        unique=dict(zip(keys,items))
-        results=dict(zip(unique,pool.map(run,unique.values())))
+        keys = [encode(x) for x in items]
+        unique = dict(zip(keys, items))
+        results = dict(zip(unique, pool.map(run, unique.values())))
         return [results[key] for key in keys]
 
 
@@ -161,7 +164,11 @@ class Handler(BaseHTTPRequestHandler):
                 result = isolated(a)
             self.send(encode(result))
         except Exception as exc:
-            self.send(encode(dict(error=str(exc)[:2000])), code=400)
+            from studio.assist import guidance
+
+            self.send(
+                encode(dict(error=str(exc)[:1800] + " " + guidance(exc))), code=400
+            )
 
 
 def serve(port):
@@ -183,11 +190,15 @@ def main(cmd):
     ap.add_argument("input", type=Path)
     if cmd != "review":
         ap.add_argument("output", type=Path)
-    if cmd in ("survey","auto","bundle"):
+    if cmd in ("survey", "auto", "bundle"):
         ap.add_argument("--lean", action="store_true")
-    if cmd=="auto":
-        ap.add_argument('--goal',default='auto',choices=['auto','interval','segment','decay','cycle','stability'])
-        ap.add_argument('--width',default='0.000001')
+    if cmd == "auto":
+        ap.add_argument(
+            "--goal",
+            default="auto",
+            choices=["auto", "interval", "segment", "decay", "cycle", "stability"],
+        )
+        ap.add_argument("--width", default="0.000001")
     a = ap.parse_args()
     try:
         raw = a.input.read_bytes()
@@ -199,22 +210,33 @@ def main(cmd):
             )
             return
         d = parse(raw)
-        if cmd=="bundle":
-            payload=isolated(dict(action='export',data=d,check=a.lean))
-            with a.output.open("xb") as f:f.write(base64.b64decode(payload['zip']))
-            print(payload['report']['status'])
+        if cmd == "bundle":
+            payload = isolated(dict(action="export", data=d, check=a.lean))
+            with a.output.open("xb") as f:
+                f.write(base64.b64decode(payload["zip"]))
+            print(payload["report"]["status"])
             return
-        if cmd=="convert":
-            result=isolated(dict(action="import",data=d))
-        elif cmd=="auto":
-            case=dict(schema="leandog.auto/2",model=d,goal=a.goal,width=a.width)
-            result=isolated(dict(action="check" if a.lean else "preview",data=case))
-            result["input"]=case
+        if cmd == "convert":
+            result = isolated(dict(action="import", data=d))
+        elif cmd == "auto":
+            case = dict(schema="leandog.auto/2", model=d, goal=a.goal, width=a.width)
+            result = isolated(dict(action="check" if a.lean else "preview", data=case))
+            result["input"] = case
         elif cmd == "survey":
             result = batch(d, a.lean)
         else:
             require(
-                d["schema"] in ("leancap.flow/2", "leancap.section/2","leandog.variational/2","leandog.refine/2","leandog.hopf/2","leandog.lift/2","leandog.timed/2"),
+                d["schema"]
+                in (
+                    "leancap.flow/2",
+                    "leancap.section/2",
+                    "leandog.variational/2",
+                    "leandog.refine/2",
+                    "leandog.locate/2",
+                    "leandog.hopf/2",
+                    "leandog.lift/2",
+                    "leandog.timed/2",
+                ),
                 "flow or section required",
             )
             result = compute(d)[0]

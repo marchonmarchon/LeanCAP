@@ -253,6 +253,12 @@ async function load(d) {
   }
   if (!d || typeof d.schema !== "string")
     throw Error("Expected a LeanDog case or array of cases");
+  if (d.schema === "leandog.source/2") {
+    const imported = await api("import", d);
+    setData(imported);
+    go(0);
+    return;
+  }
   if (d.schema === "leancap.model/2") return runModel(d);
   setData(d);
   go(
@@ -268,6 +274,24 @@ function formula() {
     '<div class="formula">' +
     model.rhs.map((r, i) => esc(model.states[i] + "′ = " + r)).join("<br>") +
     "</div>"
+  );
+}
+function sourcePanel() {
+  return card(
+    "Import equations",
+    "<p>Paste one assignment per line. Use dx for the derivative of x. Declare every parameter with a decimal or fraction.</p>" +
+      '<label for="lang">Source notation</label><select id="lang"><option value="python">Python</option><option value="latex">LaTeX</option><option value="julia">Julia</option><option value="matlab">MATLAB</option><option value="r">R</option></select>' +
+      input("locator", "Source and location", "Model notes") +
+      '<div class="inputs">' +
+      input("importNames", "States in order", "x, y") +
+      input("importInitial", "Initial state", "0.5, 2") +
+      "</div>" +
+      '<label for="snippet">Equation excerpt</label><textarea id="snippet" rows="6" spellcheck="false">A = 1\nB = 2\ndx = A - (B+1)*x + x**2*y\ndy = B*x - x**2*y</textarea>' +
+      actions(
+        btn("parseModel", "Read equations", true),
+        btn("exampleSource", "LaTeX example"),
+      ) +
+      "<p>Review the imported equations before running. Uses the end time and step count on the left. No source code runs.</p>",
   );
 }
 function modelPage() {
@@ -304,17 +328,48 @@ function modelPage() {
           btn("restore", "Reset example"),
         ),
     ) +
+    "<div>" +
+    sourcePanel() +
     card(
       "Applied system",
       formula() +
         table(["Parameter", "Value"], Object.entries(model.parameters)) +
         "<p>Only applied values feed the other workspaces. Use Compare for manuscript and code assignments.</p>" +
         btn("source", "Import source pair") +
+        (model.source
+          ? "<h3>Original excerpt</h3><p>Check for edits since import.</p>" +
+            pre(model.source)
+          : "") +
         "<details><summary>Applied JSON</summary>" +
         pre(model) +
         "</details>",
     ) +
-    "</div>";
+    "</div></div>";
+  bind("parseModel", async () => {
+    const list = (id) =>
+      $(id)
+        .value.split(",")
+        .map((v) => v.trim());
+    await load({
+      schema: "leandog.source/2",
+      text: $("snippet").value,
+      language: $("lang").value,
+      locator: $("locator").value,
+      states: list("importNames"),
+      initial: list("importInitial"),
+      time: $("duration").value,
+      steps: Number($("steps").value),
+    });
+    $("equations").focus();
+  });
+  bind("exampleSource", async () => {
+    const spec = await api("example", "source");
+    $("lang").value = spec.language;
+    $("snippet").value = spec.text;
+    $("locator").value = spec.locator;
+    $("importNames").value = spec.states.join(", ");
+    $("importInitial").value = spec.initial.join(", ");
+  });
   bind("run", () => runModel(readModel()));
   bind("restore", () => runModel(structuredClone(demo)));
   bind("source", () => navigate(3));
@@ -335,6 +390,7 @@ function readModel() {
     throw Error("Expected one unique parameter assignment per line");
   return {
     schema: "leancap.model/2",
+    ...(model.source ? { source: model.source } : {}),
     states: list("stateNames", ","),
     parameters: Object.fromEntries(pairs),
     rhs: list("equations", "\n"),
@@ -362,7 +418,10 @@ function draw() {
     $("graph").textContent = "No roots located.";
     return;
   }
-  const coords = points.map((p) => (phase ? [p[1], p[2]] : [p[0], p[1]]));
+  const index = Number($("component").value);
+  const coords = points.map((p) =>
+    phase ? [p[1], p[2]] : [p[0], p[index + 1]],
+  );
   let [a, b, c, d] = [
     Math.min(...coords.map((p) => p[0])),
     Math.max(...coords.map((p) => p[0])),
@@ -414,7 +473,7 @@ function draw() {
     '<text x="335" y="435" text-anchor="middle">' +
     esc(phase ? model.states[0] : sweeping ? scan.key : "Time") +
     '</text><text x="66" y="16">' +
-    esc(model.states[phase ? 1 : 0]) +
+    esc(model.states[phase ? 1 : index]) +
     "</text>";
   if (!sweeping)
     s +=
@@ -492,6 +551,11 @@ function explorePage() {
       actions(
         btn("phase", "Phase plane"),
         btn("time", "Time series"),
+        '<select id="component" aria-label="Vertical coordinate for time series or scan">' +
+          model.states
+            .map((v, i) => '<option value="' + i + '">' + esc(v) + "</option>")
+            .join("") +
+          "</select>",
         ...(scan ? [btn("branch", "Parameter scan")] : []),
         '<div class="space"></div>',
         tag("Numerical"),
@@ -510,7 +574,9 @@ function explorePage() {
         "</div>" +
         actions(
           btn("svg", "Export SVG"),
-          btn("csv", "Trajectory CSV"),
+          btn("csv", mode === "scan" ? "Equilibria CSV" : "Trajectory CSV"),
+          btn("importModel", "Import equations"),
+          btn("exchange", "Export solver files"),
           btn("proof", "Choose certificate", true),
         ),
     ) +
@@ -533,11 +599,20 @@ function explorePage() {
         input("min", "From", "-1") +
         input("max", "To", "1") +
         "</div>" +
-        actions(btn("scan", "Scan 41 values")) +
+        actions(
+          btn("scan", "Scan 41 values"),
+          btn("locate", "Find Hopf points"),
+        ) +
         "<p>Green indicates stable, orange unstable and purple critical. Click a point to select its parameter.</p>",
     ) +
     "</div></div>";
   draw();
+  $("component").onchange = () => {
+    if (mode === "phase") {
+      mode = "time";
+    }
+    draw();
+  };
   bind("apply", () =>
     runModel({
       ...model,
@@ -555,8 +630,22 @@ function explorePage() {
   ])
     bind(id, () => {
       mode = m;
+      $("csv").textContent =
+        mode === "scan" ? "Equilibria CSV" : "Trajectory CSV";
       draw();
     });
+  bind("locate", async () => {
+    const d = {
+      schema: "leandog.locate/2",
+      model,
+      parameter: $("par").value,
+      interval: [$("min").value, $("max").value],
+    };
+    const result = await api("check", d);
+    setData(d);
+    results = result;
+    go(2);
+  });
   bind("scan", async () => {
     let key = $("par").value;
     scan = {
@@ -575,13 +664,37 @@ function explorePage() {
   );
   bind("csv", () =>
     download(
-      "trajectory.csv",
-      [["time", ...model.states], ...plot.path]
+      mode === "scan" ? "equilibria.csv" : "trajectory.csv",
+      (mode === "scan" && scan
+        ? [
+            [
+              scan.key,
+              ...model.states,
+              "classification",
+              "trace",
+              "determinant",
+            ],
+            ...scan.points,
+          ]
+        : [["time", ...model.states], ...plot.path]
+      )
         .map((p) => p.join(","))
         .join("\n"),
       "text/csv",
     ),
   );
+  bind("importModel", () => {
+    go(0);
+    $("snippet").focus();
+  });
+  bind("exchange", async () => {
+    const v = await api("export", model);
+    download(
+      "LeanDog-model.zip",
+      Uint8Array.from(atob(v.zip), (c) => c.charCodeAt(0)),
+      "application/zip",
+    );
+  });
   bind("edit", () => go(0));
   bind("proof", () => {
     setData(model);
@@ -659,6 +772,34 @@ function resultPanel() {
       tag(r.status) +
       "</p>" +
       extra +
+      (r.candidates && r.coordinates
+        ? table(
+            [...r.coordinates, "Crossing rate", "Criticality", "Cycle side"],
+            r.candidates.map((a) => [
+              ...a.point,
+              a.crossingRate,
+              a.criticality,
+              a.cycleSide,
+            ]),
+          )
+        : "") +
+      (r.selection
+        ? "<h3>" +
+          esc(r.selection.method) +
+          "</h3>" +
+          (r.selection.attempts.length
+            ? table(
+                ["Attempt", "Reason", "Next step"],
+                r.selection.attempts.map((a) => [a.method, a.reason, a.next]),
+              )
+            : "")
+        : "") +
+      (r.modes
+        ? table(
+            ["Mode", "Determinant", "Spectrum"],
+            r.modes.map((m) => [m.mode, m.determinant, m.claim]),
+          )
+        : "") +
       table(
         ["Property", "Result"],
         fields
@@ -698,6 +839,7 @@ function editCase(title, note, more = "", buttons = "") {
     "leandog.refine/2",
     "leandog.lift/2",
     "leandog.hopf/2",
+    "leandog.locate/2",
     "leandog.timed/2",
     "leandog.variational/2",
   ].includes(active());
@@ -714,7 +856,13 @@ function editCase(title, note, more = "", buttons = "") {
           ...(interval ? [] : [btn("preview", "Preview")]),
           btn(
             "check",
-            active() === "leandog.hopf/2" ? "Check local conditions" : interval ? "Compute enclosure" : "Check with Lean",
+            ["leandog.locate/2", "leandog.hopf/2"].includes(active())
+              ? "Check local conditions"
+              : active() === "leandog.auto/2"
+                ? "Run selected check"
+                : interval
+                  ? "Compute enclosure"
+                  : "Check with Lean",
             true,
           ),
           buttons,
@@ -743,7 +891,7 @@ function editCase(title, note, more = "", buttons = "") {
 }
 function certPage() {
   const from = card(
-    "Build from the explorer",
+    "Choose a check manually",
     formula() +
       '<label for="method">Claim or computation</label><select id="method"><option value="stuart">Stuart–Landau cycle</option><option value="track">Linked Taylor certificate</option><option value="energy">Lyapunov search</option><option value="variational">Variational flow</option><option value="picard">Lean solution box</option><option value="flow">Validated trajectory</option><option value="section">Planar return and stability</option><option value="spectrum">Equilibrium spectrum</option><option value="system">Equilibrium count</option></select>' +
       actions(btn("prepare", "Build input")),
@@ -753,8 +901,17 @@ function certPage() {
       '<div class="grid">' +
       from +
       card(
-        "Scope",
-        "<p>Check the generated input before running it. Edit the equilibrium point or section window for your system. Interval bounds use Python arithmetic. The Stuart–Landau check requires a rotating cubic in canonical coordinates.</p>",
+        "Find a suitable check",
+        "<p>Choose a research question. Automatic selection tries a cycle, an equilibrium, energy decay and then a short solution interval.</p>" +
+          '<label for="goal">Research question</label><select id="goal"><option value="auto">Which check fits this model?</option><option value="cycle">Is there a rotating cubic cycle?</option><option value="stability">Is the initial equilibrium stable?</option><option value="decay">Does a quadratic energy decay?</option><option value="segment">Can I prove short-time existence?</option><option value="interval">Can I bound the full trajectory?</option></select>' +
+          '<div id="widthBox" hidden>' +
+          input("targetWidth", "Maximum final interval width", "0.000001") +
+          "</div>" +
+          actions(
+            btn("suggest", "Find check"),
+            btn("automatic", "Run selected check", true),
+          ) +
+          '<p>Run replays applicable proofs with Lean. Full trajectories use adaptive Python interval arithmetic.</p><div id="plan" aria-live="polite"></div>',
       ) +
       "</div>";
   } else
@@ -763,6 +920,49 @@ function certPage() {
       "The model above is a shortcut for creating a new input. Checks use only the JSON below.",
       from,
     );
+  if ($("goal")) {
+    const request = () => ({
+      schema: "leandog.auto/2",
+      model,
+      goal: $("goal").value,
+      width: $("targetWidth").value,
+    });
+    $("goal").onchange = () => {
+      $("widthBox").hidden = $("goal").value !== "interval";
+      $("plan").innerHTML = "";
+    };
+    $("targetWidth").oninput = () => {
+      $("plan").innerHTML = "";
+    };
+    bind("suggest", async () => {
+      const plan = await api("plan", request());
+      $("plan").innerHTML =
+        "<h3>" +
+        esc(plan.method) +
+        "</h3>" +
+        (plan.case
+          ? tag(plan.evidence) +
+            "<p>" +
+            esc(plan.scope) +
+            "</p>" +
+            btn("usePlan", "Inspect proposed input")
+          : "") +
+        (plan.attempts.length
+          ? table(
+              ["Attempt", "Reason", "Next step"],
+              plan.attempts.map((a) => [a.method, a.reason, a.next]),
+            )
+          : "");
+      bind("usePlan", () => load(plan.case));
+    });
+    bind("automatic", async () => {
+      const d = request(),
+        response = await api("check", d);
+      setData(d);
+      results = response;
+      go(2);
+    });
+  }
   bind("prepare", async () => {
     const field = await api("field", model),
       m = $("method").value;
@@ -977,7 +1177,11 @@ function publishPage() {
               ? "Numerical"
               : "No replay selected"),
         ) +
-        "</p><p>Download a ZIP with input, report, methods text, checksums and any applicable Lean sources. Verified exports rerun Lean. Use Explore for vector figures.</p>" +
+        "</p>" +
+        (active() === "leancap.model/2"
+          ? "<p>Includes Python, Julia, R and MATLAB solver functions plus ordered parameters and initial values.</p>"
+          : "") +
+        "<p>Download a ZIP with input, report, methods text, checksums and any applicable Lean sources. Verified exports rerun Lean. Use Explore for vector figures.</p>" +
         actions(
           btn("zip", check ? "Replay and export" : "Compute and export", true),
           btn("inspect", "Open reviewer"),
@@ -1049,7 +1253,9 @@ function batchPage() {
                   "</span>" +
                   btn("case" + i, "Inspect " + (i + 1)) +
                   "</div>" +
-                  (r.reason ? pre(r.reason) : ""),
+                  (r.reason
+                    ? pre(r.reason) + "<p>" + esc(r.next || "") + "</p>"
+                    : ""),
               )
               .join("") +
             "</div>" +
