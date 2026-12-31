@@ -1,0 +1,7 @@
+{
+ "schema":"leandog.source/2",
+ "locator":"Brusselator, dimensionless example",
+ "language":"latex",
+ "text":"A = 1\nB = 2\n\\dot{x} = A - (B+1) \\cdot x + x^{2} \\cdot y\n\\dot{y} = B \\cdot x - x^{2} \\cdot y",
+ "states":["x","y"],"initial":["1/2","2"],"time":"10","steps":500
+}

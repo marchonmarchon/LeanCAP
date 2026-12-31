@@ -3,7 +3,7 @@ import sys
 if sys.argv[1:] == ["--version"]:
     print("LeanDog 2.0.0-beta.1")
     raise SystemExit(0)
-if sys.argv[1:2] and sys.argv[1] in ("studio","integrate","review","survey"):
+if sys.argv[1:2] and sys.argv[1] in ("studio","integrate","review","survey","auto","convert","bundle"):
     from studio.server import main
     main(sys.argv.pop(1))
     raise SystemExit(0)
@@ -31,6 +31,6 @@ elif sys.argv[1:2] and sys.argv[1] in ('trace','check-path','export-path','count
     from cap11 import main
 else:
     if len(sys.argv)==1 or sys.argv[1] in ('-h','--help'):
-        print('Research tools: studio, integrate, review, survey. Spectral analysis: spectrum, batch, audit, reconcile, certify, investigate. Global counts: classify. Continuation commands: trace, check-path, export-path, inspect-path, count-path. Use leancap trace --help.')
+        print('Research tools: studio, integrate, review, survey, auto, convert, bundle. Spectral analysis: spectrum, batch, audit, reconcile, certify, investigate. Global counts: classify. Continuation commands: trace, check-path, export-path, inspect-path, count-path. Use leancap trace --help.')
     from cap10 import main
 main()

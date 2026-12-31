@@ -36,6 +36,7 @@ def parse(b):
 
 def load_example(key):
     options = {
+        "source":"Beta/source",
         "diffusion":"Beta/diffusion",
         "brusselator": "203/brusselator",
         "coupledHopf": "203/coupledHopf",
@@ -159,13 +160,20 @@ def explore(d):
         0 < t <= 500 and type(n) is int and 10 <= n <= 5000,
         "time or steps outside budget",
     )
-    terms = [[(float(Q(c)), k) for c, *k in row] for row in rows]
-
+    # Compile fixed powers once. Only integer indices and validated exponents
+    # are used here, never the original input expressions.
+    terms = [[(float(Q(c)),tuple((i,v) for i,v in enumerate(k) if v)) for c,*k in row] for row in rows]
     def f(z):
-        return [
-            sum(c * math.prod(v**i for i, v in zip(k, z) if i) for c, k in row)
-            for row in terms
-        ]
+        values=[]
+        for row in terms:
+            total=[]
+            for c,powers in row:
+                product=1
+                for i,power in powers:
+                    product*=z[i] if power==1 else z[i]**power
+                total.append(c*product)
+            values.append(sum(total))
+        return values
 
     h = float(t / n)
     z = list(map(float, initial))
@@ -203,12 +211,27 @@ def sweep(d):
     require(a < b, "increasing scan range required")
     out = []
     seeds = []
+    import sympy as sp
+    field(model)  # validate names, dimensions and nominal values
+    names={name:sp.Symbol(name) for name in model["states"]+list(model["parameters"])}
+    fixed={names[key]:sp.Rational(q(value)) for key,value in model["parameters"].items() if key!=k}
+    x,y=[names[key] for key in model["states"]]
+    compiled=[]
+    for line in model["rhs"]:
+        expr=expression(line.replace("^","**"),"python",names).xreplace(fixed)
+        terms=sp.Poly(expr,x,y).terms()
+        require(len(terms)<=16 and all(sum(m)<=4 for m,c in terms),"scan supports up to 16 terms and degree four")
+        compiled.append([(m,list(map(Q,sp.Poly(c,names[k]).all_coeffs()))) for m,c in terms])
+    def evaluate(row,value):
+        result=[]
+        for powers,coefs in row:
+            c=coefs[0]
+            for cn in coefs[1:]:c=c*value+cn
+            if c:result.append((float(c),*powers))
+        return result
     for i in range(41):
-        v = round(float(a + (b - a) * i / 40), 8)
-        rows = field(
-            dict(model, parameters={**model["parameters"], k: format(v, ".8f")})
-        )
-        p, r = [[(float(c), *m) for m, c in poly(row, 2).items()] for row in rows]
+        v=round(float(a+(b-a)*i/40),8)
+        p,r=[evaluate(row,Q(format(v,".8f"))) for row in compiled]
 
         def val(P, x, y):
             return (
@@ -255,7 +278,7 @@ def proofs(d):
     if schema == "leancap.audit/1":
         report, models = analyze(d)
         return {k: generate(json.dumps(m))[0] for k, m in models.items()}, report
-    if schema == "leancap.spectrum/1":
+    if schema in ("leancap.spectrum/1","leancap.enclose/1"):
         src, r = generate(json.dumps(d))
     else:
         src, r = certificate(d)
@@ -263,6 +286,13 @@ def proofs(d):
 
 
 def compute(d, check=False):
+    if d["schema"]=="leandog.auto/2":
+        from studio.assist import automatic
+        return automatic(d,check)
+    if d["schema"]=="leandog.source/2":
+        from studio.exchange import extract as read_source
+        imported=read_source(d)
+        return dict(explore(imported),imported=imported),{},{}
     if d["schema"] in ("leandog.hopf/2", "leandog.lift/2", "leandog.timed/2"):
         from studio.analytic import hopf, lifted, timed
 
@@ -385,6 +415,9 @@ def package(d, check):
     files["README.txt"] = (
         b"Open this ZIP in LeanDog Studio Review or run leancap review FILE.zip. Only regenerated local proofs are executed. Inspect the input and theorem statements independently.\n"
     )
+    if d["schema"] in ("leancap.model/2","leandog.source/2"):
+        from studio.exchange import exports
+        files.update(exports(r.get('imported',d)))
     if "path" in r:
         files["trajectory.svg"] = trajectory_figure(r)
         out = io.StringIO()
@@ -394,6 +427,9 @@ def package(d, check):
                 [row["t"], *sum(row["box"], [])] if isinstance(row, dict) else row
             )
         files["trajectory.csv"] = out.getvalue().encode()
+    # Keep report-derived tables independent of preview/replay status.
+    from studio.exchange import tables
+    files.update(tables(r))
     files["SHA256SUMS"] = "".join(
         sha(v) + "  " + k + "\n" for k, v in sorted(files.items())
     ).encode()

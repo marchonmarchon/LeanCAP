@@ -34,6 +34,12 @@ slots = threading.BoundedSemaphore(2)
 def worker(a):
     op = a["action"]
     d = a.get("data")
+    if op == "import":
+        from studio.exchange import extract as read_source
+        return read_source(d)
+    if op == "plan":
+        from studio.assist import select
+        return select(d['model'],d['goal'],d['width'])
     if op == "parse":
         return parse(d)
     if op == "example":
@@ -92,10 +98,14 @@ def batch(items, check=False):
             r = isolated(dict(action="check" if check else "preview", data=d))["report"]
             return dict(status=r["status"], report=r)
         except Exception as exc:
-            return dict(status="unresolved", reason=str(exc)[:500])
+            from studio.assist import guidance
+            return dict(status="unresolved", reason=str(exc)[:500], next=guidance(exc))
 
     with ThreadPoolExecutor(max_workers=2) as pool:
-        return list(pool.map(run, items))
+        keys=[encode(x) for x in items]
+        unique=dict(zip(keys,items))
+        results=dict(zip(unique,pool.map(run,unique.values())))
+        return [results[key] for key in keys]
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -173,8 +183,11 @@ def main(cmd):
     ap.add_argument("input", type=Path)
     if cmd != "review":
         ap.add_argument("output", type=Path)
-    if cmd == "survey":
+    if cmd in ("survey","auto","bundle"):
         ap.add_argument("--lean", action="store_true")
+    if cmd=="auto":
+        ap.add_argument('--goal',default='auto',choices=['auto','interval','segment','decay','cycle','stability'])
+        ap.add_argument('--width',default='0.000001')
     a = ap.parse_args()
     try:
         raw = a.input.read_bytes()
@@ -186,7 +199,18 @@ def main(cmd):
             )
             return
         d = parse(raw)
-        if cmd == "survey":
+        if cmd=="bundle":
+            payload=isolated(dict(action='export',data=d,check=a.lean))
+            with a.output.open("xb") as f:f.write(base64.b64decode(payload['zip']))
+            print(payload['report']['status'])
+            return
+        if cmd=="convert":
+            result=isolated(dict(action="import",data=d))
+        elif cmd=="auto":
+            case=dict(schema="leandog.auto/2",model=d,goal=a.goal,width=a.width)
+            result=isolated(dict(action="check" if a.lean else "preview",data=case))
+            result["input"]=case
+        elif cmd == "survey":
             result = batch(d, a.lean)
         else:
             require(
