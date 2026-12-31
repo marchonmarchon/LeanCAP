@@ -4,6 +4,13 @@ set -euo pipefail
 cd "$(dirname "$0")"
 if [[ $# -gt 1 || (${1:-} != "" && ${1:-} != --cached) ]]; then echo 'usage: bash install.sh [--cached]' >&2; exit 1; fi
 unset PYTHONPATH PYTHONHOME
+if [[ -e .venv || -L .venv ]]; then
+  if [[ -L .venv || ! -f .venv/pyvenv.cfg || ! -x .venv/bin/python ]] ||
+     ! .venv/bin/python -I -c 'import sys; sys.exit(sys.version_info[:2] != (3,12) or sys.prefix == sys.base_prefix)'; then
+    echo "Existing .venv is not a compatible local Python 3.12 environment. Preserve it and install into a fresh checkout." >&2
+    exit 1
+  fi
+fi
 export PATH="$PATH:$HOME/.elan/bin:$HOME/.local/bin"
 if ! command -v lean >/dev/null || ! command -v lake >/dev/null; then
   echo 'Lean and Lake are required. Install elan as described in README.md, then rerun bash install.sh.' >&2
@@ -27,7 +34,9 @@ if [[ -z "$py" || ! -x "$(command -v "$py")" ]]; then
   echo 'Python 3.12 with venv is required. With uv installed, run uv python install 3.12 and retry.' >&2
   exit 1
 fi
-"$py" -m venv .venv
+if [[ ! -d .venv ]]; then
+  "$py" -m venv .venv
+fi
 export PATH="$PWD/.venv/bin:$PATH"
 .venv/bin/python -m pip install --disable-pip-version --only-binary=:all: --require-hashes -r requirements.lock
 .venv/bin/python -m pip check
@@ -46,4 +55,5 @@ cp rc/launcher .venv/bin/leancap
 chmod +x .venv/bin/leancap
 cp .venv/bin/leancap .venv/bin/leandog
 bash build_engine.sh
-.venv/bin/leancap --version
+test "$(.venv/bin/leandog --version)" = "$(.venv/bin/leancap --version)"
+.venv/bin/leandog --version

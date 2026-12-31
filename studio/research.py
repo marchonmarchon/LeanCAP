@@ -463,15 +463,20 @@ def package(d, check):
     files["SHA256SUMS"] = "".join(
         sha(v) + "  " + k + "\n" for k, v in sorted(files.items())
     ).encode()
+    require(len(files) <= 24 and sum(map(len, files.values())) <= 12_000_000,
+            "evidence would exceed review limits. Reduce the input size or number of steps")
     b = io.BytesIO()
     with zipfile.ZipFile(b, "w", zipfile.ZIP_DEFLATED) as z:
         for k, v in files.items():
             item = zipfile.ZipInfo(k)
             z.writestr(item, v, compress_type=zipfile.ZIP_DEFLATED)
+    require(b.tell() <= 4_000_000, "evidence exceeds 4 MB. Reduce the number of steps")
     return b.getvalue(), r
 
 
 def review(data):
+    require(len(data) <= 4_000_000, "evidence exceeds 4 MB")
+    require(zipfile.is_zipfile(io.BytesIO(data)), "expected an evidence ZIP")
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         require(
             len(z.infolist()) <= 24
@@ -480,6 +485,8 @@ def review(data):
             "unsafe archive size or duplicates",
         )
         files = {k: z.read(k) for k in z.namelist()}
+    require({"SHA256SUMS", "input.json", "report.json", "environment.json"} <= files.keys(),
+            "incomplete evidence inventory")
     manifest = files.pop("SHA256SUMS")
     require(
         manifest
@@ -494,10 +501,20 @@ def review(data):
     # Recompute the proposal independently of any incoming assertion or Lean file.
     expected, r = package(d, False)
     with zipfile.ZipFile(io.BytesIO(expected)) as z:
+        citation = z.read("CITATION.cff")
         fixed = set(z.namelist()) - {"SHA256SUMS", "methods.tex", "report.json"}
         env = parse(files["environment.json"])
         current = parse(z.read("environment.json"))
-        if env.get("version") == "2.0.0-alpha.3":
+        if env.get("version") == "2.0.0-beta.1":
+            historical = dict(
+                current,
+                version="2.0.0-beta.1",
+                source_manifest="5867747ba0748bb8eb5ab9a21860ee2c8f0dade21871271d9036d7c6d03c6a4e",
+            )
+            citation = z.read("CITATION.cff").replace(b"2.0.0-rc.1", b"2.0.0-beta.1")
+            require(env == historical and files.get("CITATION.cff") == citation,
+                    "unrecognized Beta 1 environment or citation")
+        elif env.get("version") == "2.0.0-alpha.3":
             historical = dict(
                 current,
                 version="2.0.0-alpha.3",
@@ -530,7 +547,8 @@ def review(data):
                 "use the producing version to replay this source manifest",
             )
         require(
-            all(files.get(k) == z.read(k) for k in fixed if k != "environment.json"),
+            all(files.get(k) == (citation if k == "CITATION.cff" else z.read(k))
+                for k in fixed if k != "environment.json"),
             "regenerated evidence differs",
         )
     old = report.get("status")

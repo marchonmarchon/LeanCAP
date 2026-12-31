@@ -32,6 +32,7 @@ jobs:
         run: |
           source .venv/bin/activate
           test "$(leandog --version)" = "$(leancap --version)"
+          python testRC1.py
           python testBeta.py
           python benchBeta.py
           lake env python testBetaProof.py
@@ -105,7 +106,7 @@ jobs:
           lake env bash -ec 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean --run ReplayClassification.lean; lean --run ReplayElimination.lean'
           python coverage.py
           sha256sum -c SHA256SUMS
-          python rc/package.py /tmp/LeanDog-v2.0.0-beta.1.zip
+          python rc/package.py /tmp/LeanDog-v2.0.0-rc.1.zip
       - name: Reproduce the analytic fixture outside the source tree
         run: bash rc/reproduce.sh
       - name: Check certificate and continuation regressions
@@ -163,3 +164,66 @@ jobs:
           sudo apt-get install --no-install-recommends -y octave r-base-core
           julia --version
           python interopBeta.py
+
+
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      LEAN_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          auto-config: "false"
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "false"
+      - name: Generate the candidate from tracked sources
+        run: |
+          mkdir /tmp/candidate
+          python rc/package.py /tmp/candidate/LeanDog-v2.0.0-rc.1.zip
+          python rc/check_archive.py /tmp/candidate/LeanDog-v2.0.0-rc.1.zip
+          cd /tmp/candidate
+          sha256sum *.zip > SHA256SUMS
+          unzip -q *.zip -d /tmp/unpacked
+      - name: Install outside Git and check deterministic repackaging
+        working-directory: /tmp/unpacked/LeanCAP
+        run: |
+          test ! -e .git
+          sha256sum -c SHA256SUMS --quiet
+          python rc/package.py /tmp/roundtrip.zip
+          cmp /tmp/roundtrip.zip /tmp/candidate/LeanDog-v2.0.0-rc.1.zip
+          bash install.sh
+          source .venv/bin/activate
+          leandog bundle examplesBeta/auto.json /tmp/replayed.zip --lean
+          leandog review /tmp/replayed.zip
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 34ceaf2787b4b0a6b0a3ec4b2483426fc7f38b46
+          path: prior
+          persist-credentials: false
+      - name: Generate real Beta 1 packages and replay them under RC1
+        run: |
+          source /tmp/unpacked/LeanCAP/.venv/bin/activate
+          cd prior
+          python - <<'PY'
+          from pathlib import Path
+          from studio.research import package,load_example
+          for k in ('source','brusselator','adaptive','automatic','diffusion'):
+              Path('/tmp/'+k+'.zip').write_bytes(package(load_example(k),False)[0])
+          PY
+          cd /tmp/unpacked/LeanCAP
+          lake env python testRC1.py /tmp
+      - name: Save source candidate and external checksum
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: LeanDog-2.0.0-rc.1
+          path: /tmp/candidate/
+          if-no-files-found: error

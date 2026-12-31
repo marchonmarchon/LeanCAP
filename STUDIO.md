@@ -1,6 +1,6 @@
-# LeanDog Studio 2.0 Beta 1
+# LeanDog Studio 2.0 RC1
 
-Start with the [Beta 1 walkthrough](BETA1.md) for direct import, automatic selection, solver exports and benchmark scope.
+Read the [RC1 guide](RC1.md) for installation. Use the [Beta 1 walkthrough](BETA1.md) for direct import, automatic selection, solver exports and benchmark scope.
 
 Run `bash install.sh` in the checkout on Linux or WSL with the prerequisites in [README](README.md). Then run
 
