@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If using LeanDog, cite this software version and identify the certificate checked."
 title: "LeanDog"
-version: "2.0.0-alpha.3"
+version: "2.0.0-beta.1"
 authors:
   - family-names: Delfin
     given-names: March

@@ -216,6 +216,9 @@ def audit_bridge(d,xs,rows):
 
 
 def certificate(d):
+    if type(d) is dict and d.get("schema")=="leandog.diffusion/2":
+        from studio.diffusion import generate as modes
+        return modes(d)
     if type(d) is dict and d.get("schema")=="leandog.floquet/2":
         from studio.floquet import floquet
         return floquet(d)
