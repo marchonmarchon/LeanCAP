@@ -7,7 +7,7 @@ with tempfile.TemporaryDirectory() as d:
     t=Path(d);pkg=t/'leandog'
     shutil.copytree(root/'leandog',pkg,ignore=shutil.ignore_patterns('__pycache__'))
     for part in ('Core','Translator'):
-        shutil.copytree(root/part,pkg/part,ignore=shutil.ignore_patterns('__pycache__','*.olean','.lake','lake-manifest.json'))
+        shutil.copytree(root/part,pkg/part,ignore=shutil.ignore_patterns('__pycache__','*.olean','.lake'))
     shutil.copy(root/'LICENSE',t)
     shutil.copy(root/'NOTICE.txt',t)
     shutil.copy(root/'admission.json',pkg)
