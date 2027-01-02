@@ -1,0 +1,858 @@
+{
+  "version": "3.0.0rc1",
+  "default": "withheld",
+  "legacy": {
+    "leancap.amplitude/1": {
+      "status": "withheld",
+      "family": "local bifurcation",
+      "missing": "Require a verified link from the exact field, parameter derivatives and nondegeneracy hypotheses to the bifurcation conclusion",
+      "references": [
+        "cycles1110.py",
+        "reconcile180.py"
+      ]
+    },
+    "leancap.atlas/1": {
+      "status": "withheld",
+      "family": "continuation",
+      "missing": "Require validated coverage of the complete continuation or solution set including endpoints and singularities",
+      "references": [
+        "cap11.py"
+      ]
+    },
+    "leancap.audit/1": {
+      "status": "withheld",
+      "family": "provenance",
+      "missing": "No source-fidelity or historical-verdict transfer theorem",
+      "references": [
+        "audit170.py",
+        "investigate1100.py",
+        "launch3.py",
+        "studio/research.py"
+      ]
+    },
+    "leancap.cubic-box/1": {
+      "status": "withheld",
+      "family": "interval and nonlinear",
+      "missing": "Require a theorem covering the entire domain, singularity exclusions, interval bounds, uniqueness or invariance as applicable",
+      "references": [
+        "audit170.py",
+        "certify160.py"
+      ]
+    },
+    "leancap.enclose/1": {
+      "status": "withheld",
+      "family": "interval and nonlinear",
+      "missing": "Require a theorem covering the entire domain, singularity exclusions, interval bounds, uniqueness or invariance as applicable",
+      "references": [
+        "certify160.py",
+        "check_exact.py",
+        "spectrum.py",
+        "studio/research.py"
+      ]
+    },
+    "leancap.family/1": {
+      "status": "withheld",
+      "family": "interval and nonlinear",
+      "missing": "Require a theorem covering the entire domain, singularity exclusions, interval bounds, uniqueness or invariance as applicable",
+      "references": [
+        "reconcile180.py"
+      ]
+    },
+    "leancap.flow/2": {
+      "status": "withheld",
+      "family": "evolution",
+      "missing": "Require solution existence and validated propagation, event isolation and monodromy where applicable",
+      "references": [
+        "scienceBeta.py",
+        "studio/analytic.py",
+        "studio/assist.py",
+        "studio/integrate.py",
+        "studio/research.py",
+        "studio/server.py"
+      ]
+    },
+    "leancap.fold/1": {
+      "status": "withheld",
+      "family": "continuation",
+      "missing": "Require validated coverage of the complete continuation or solution set including endpoints and singularities",
+      "references": [
+        "cap10.py"
+      ]
+    },
+    "leancap.grid/1": {
+      "status": "withheld",
+      "family": "continuation",
+      "missing": "Require validated coverage of the complete continuation or solution set including endpoints and singularities",
+      "references": [
+        "reconcile180.py"
+      ]
+    },
+    "leancap.hopf/1": {
+      "status": "withheld",
+      "family": "local bifurcation",
+      "missing": "Require a verified link from the exact field, parameter derivatives and nondegeneracy hypotheses to the bifurcation conclusion",
+      "references": [
+        "reconcile180.py"
+      ]
+    },
+    "leancap.investigation/1": {
+      "status": "withheld",
+      "family": "provenance",
+      "missing": "No source-fidelity or historical-verdict transfer theorem",
+      "references": [
+        "investigate1100.py"
+      ]
+    },
+    "leancap.jordan/1": {
+      "status": "withheld",
+      "family": "linearization",
+      "missing": "Requires a proof from the historical schema to the complete mathematical claim. Only separately supplied Core literals qualify.",
+      "references": [
+        "reconcile180.py"
+      ]
+    },
+    "leancap.map/2": {
+      "status": "withheld",
+      "family": "maps",
+      "missing": "Need discrete-time semantics and a unit-circle or orbit theorem",
+      "references": [
+        "reconcile180.py",
+        "studio/proofs.py"
+      ]
+    },
+    "leancap.model/1": {
+      "status": "withheld",
+      "family": "linearization",
+      "missing": "Requires a proof from the historical schema to the complete mathematical claim. Only separately supplied Core literals qualify.",
+      "references": [
+        "cap10.py"
+      ]
+    },
+    "leancap.model/2": {
+      "status": "withheld",
+      "family": "linearization",
+      "missing": "Requires a proof from the historical schema to the complete mathematical claim. Only separately supplied Core literals qualify.",
+      "references": [
+        "launch3.py",
+        "studio/assist.py",
+        "studio/exchange.py",
+        "studio/research.py"
+      ]
+    },
+    "leancap.newton/1": {
+      "status": "withheld",
+      "family": "interval and nonlinear",
+      "missing": "Require a theorem covering the entire domain, singularity exclusions, interval bounds, uniqueness or invariance as applicable",
+      "references": [
+        "cycles1110.py",
+        "reconcile180.py"
+      ]
+    },
+    "leancap.nonlinear/1": {
+      "status": "withheld",
+      "family": "interval and nonlinear",
+      "missing": "Require a theorem covering the entire domain, singularity exclusions, interval bounds, uniqueness or invariance as applicable",
+      "references": [
+        "nonlinear190.py",
+        "reconcile180.py"
+      ]
+    },
+    "leancap.normal/1": {
+      "status": "withheld",
+      "family": "local bifurcation",
+      "missing": "Require a verified link from the exact field, parameter derivatives and nondegeneracy hypotheses to the bifurcation conclusion",
+      "references": [
+        "certify160.py"
+      ]
+    },
+    "leancap.orbit/1": {
+      "status": "withheld",
+      "family": "evolution",
+      "missing": "Require solution existence and validated propagation, event isolation and monodromy where applicable",
+      "references": [
+        "reconcile180.py"
+      ]
+    },
+    "leancap.picard/2": {
+      "status": "withheld",
+      "family": "evolution",
+      "missing": "Require solution existence and validated propagation, event isolation and monodromy where applicable",
+      "references": [
+        "reconcile180.py",
+        "studio/assist.py"
+      ]
+    },
+    "leancap.pieces/1": {
+      "status": "withheld",
+      "family": "interval and nonlinear",
+      "missing": "Require a theorem covering the entire domain, singularity exclusions, interval bounds, uniqueness or invariance as applicable",
+      "references": [
+        "classify.py",
+        "planar.py"
+      ]
+    },
+    "leancap.planar/1": {
+      "status": "withheld",
+      "family": "linearization",
+      "missing": "Requires a proof from the historical schema to the complete mathematical claim. Only separately supplied Core literals qualify.",
+      "references": [
+        "classify.py"
+      ]
+    },
+    "leancap.projection/1": {
+      "status": "withheld",
+      "family": "continuation",
+      "missing": "Require validated coverage of the complete continuation or solution set including endpoints and singularities",
+      "references": [
+        "reconcile180.py",
+        "studio/proofs.py"
+      ]
+    },
+    "leancap.reconcile/1": {
+      "status": "withheld",
+      "family": "provenance",
+      "missing": "No source-fidelity or historical-verdict transfer theorem",
+      "references": [
+        "investigate1100.py",
+        "reconcile180.py",
+        "studio/research.py"
+      ]
+    },
+    "leancap.return/1": {
+      "status": "withheld",
+      "family": "evolution",
+      "missing": "Require solution existence and validated propagation, event isolation and monodromy where applicable",
+      "references": [
+        "reconcile180.py"
+      ]
+    },
+    "leancap.search/2": {
+      "status": "withheld",
+      "family": "evolution",
+      "missing": "Require solution existence and validated propagation, event isolation and monodromy where applicable",
+      "references": [
+        "reconcile180.py"
+      ]
+    },
+    "leancap.section/2": {
+      "status": "withheld",
+      "family": "evolution",
+      "missing": "Require solution existence and validated propagation, event isolation and monodromy where applicable",
+      "references": [
+        "studio/integrate.py",
+        "studio/research.py",
+        "studio/server.py"
+      ]
+    },
+    "leancap.sources/2": {
+      "status": "withheld",
+      "family": "provenance",
+      "missing": "No source-fidelity or historical-verdict transfer theorem",
+      "references": [
+        "studio/research.py",
+        "studio/server.py"
+      ]
+    },
+    "leancap.spectrum/1": {
+      "status": "withheld",
+      "family": "linearization",
+      "missing": "Requires a proof from the historical schema to the complete mathematical claim. Only separately supplied Core literals qualify.",
+      "references": [
+        "audit170.py",
+        "certify160.py",
+        "spectrum.py",
+        "studio/assist.py",
+        "studio/diffusion.py",
+        "studio/research.py"
+      ]
+    },
+    "leancap.square/1": {
+      "status": "withheld",
+      "family": "linearization",
+      "missing": "Requires a proof from the historical schema to the complete mathematical claim. Only separately supplied Core literals qualify.",
+      "references": [
+        "nonlinear190.py",
+        "reconcile180.py"
+      ]
+    },
+    "leancap.stommel/1": {
+      "status": "withheld",
+      "family": "interval and nonlinear",
+      "missing": "Require a theorem covering the entire domain, singularity exclusions, interval bounds, uniqueness or invariance as applicable",
+      "references": [
+        "classify.py"
+      ]
+    },
+    "leancap.stuart/2": {
+      "status": "withheld",
+      "family": "local bifurcation",
+      "missing": "Require a verified link from the exact field, parameter derivatives and nondegeneracy hypotheses to the bifurcation conclusion",
+      "references": [
+        "reconcile180.py",
+        "studio/assist.py"
+      ]
+    },
+    "leancap.system/1": {
+      "status": "withheld",
+      "family": "linearization",
+      "missing": "Requires a proof from the historical schema to the complete mathematical claim. Only separately supplied Core literals qualify.",
+      "references": [
+        "reconcile180.py"
+      ]
+    },
+    "leancap.triangular/1": {
+      "status": "withheld",
+      "family": "linearization",
+      "missing": "Requires a proof from the historical schema to the complete mathematical claim. Only separately supplied Core literals qualify.",
+      "references": [
+        "reconcile180.py"
+      ]
+    },
+    "leancap.tube/1": {
+      "status": "withheld",
+      "family": "continuation",
+      "missing": "Require validated coverage of the complete continuation or solution set including endpoints and singularities",
+      "references": [
+        "reconcile180.py"
+      ]
+    },
+    "leancap.verification/1": {
+      "status": "withheld",
+      "family": "provenance",
+      "missing": "No source-fidelity or historical-verdict transfer theorem",
+      "references": [
+        "results121.py"
+      ]
+    },
+    "leandog.analysis/4": {
+      "status": "withheld",
+      "family": "extended analysis",
+      "missing": "Each operation must prove its own domain and conclusion",
+      "references": [
+        "analysis4.py",
+        "audit5.py",
+        "challengeB.py",
+        "studio/research.py",
+        "verifyB2.py",
+        "verifyB3.py",
+        "verifyB5.py"
+      ]
+    },
+    "leandog.auto/2": {
+      "status": "withheld",
+      "family": "provenance",
+      "missing": "No source-fidelity or historical-verdict transfer theorem",
+      "references": [
+        "studio/research.py",
+        "studio/server.py",
+        "verifyB5.py"
+      ]
+    },
+    "leandog.auto/5": {
+      "status": "withheld",
+      "family": "provenance",
+      "missing": "No source-fidelity or historical-verdict transfer theorem",
+      "references": [
+        "audit5.py",
+        "independent5.py",
+        "verify5.py",
+        "verifyB5.py"
+      ]
+    },
+    "leandog.branch/2": {
+      "status": "withheld",
+      "family": "continuation",
+      "missing": "Require validated coverage of the complete continuation or solution set including endpoints and singularities",
+      "references": [
+        "reconcile180.py"
+      ]
+    },
+    "leandog.cusp/2": {
+      "status": "withheld",
+      "family": "local bifurcation",
+      "missing": "Require a verified link from the exact field, parameter derivatives and nondegeneracy hypotheses to the bifurcation conclusion",
+      "references": [
+        "reconcile180.py"
+      ]
+    },
+    "leandog.cycle/2": {
+      "status": "withheld",
+      "family": "evolution",
+      "missing": "Require solution existence and validated propagation, event isolation and monodromy where applicable",
+      "references": [
+        "reconcile180.py"
+      ]
+    },
+    "leandog.diffusion/2": {
+      "status": "withheld",
+      "family": "spatial",
+      "missing": "Need PDE reduction, admissible modes, spatial boundary conditions and a justified tail bound",
+      "references": [
+        "reconcile180.py",
+        "studio/research.py"
+      ]
+    },
+    "leandog.energy/2": {
+      "status": "withheld",
+      "family": "interval and nonlinear",
+      "missing": "Require a theorem covering the entire domain, singularity exclusions, interval bounds, uniqueness or invariance as applicable",
+      "references": [
+        "reconcile180.py",
+        "studio/assist.py"
+      ]
+    },
+    "leandog.floquet/2": {
+      "status": "withheld",
+      "family": "evolution",
+      "missing": "Require solution existence and validated propagation, event isolation and monodromy where applicable",
+      "references": [
+        "reconcile180.py"
+      ]
+    },
+    "leandog.forced/2": {
+      "status": "withheld",
+      "family": "evolution",
+      "missing": "Require solution existence and validated propagation, event isolation and monodromy where applicable",
+      "references": [
+        "reconcile180.py"
+      ]
+    },
+    "leandog.hopf/2": {
+      "status": "withheld",
+      "family": "local bifurcation",
+      "missing": "Require a verified link from the exact field, parameter derivatives and nondegeneracy hypotheses to the bifurcation conclusion",
+      "references": [
+        "studio/assist.py",
+        "studio/research.py",
+        "studio/server.py"
+      ]
+    },
+    "leandog.lift/2": {
+      "status": "withheld",
+      "family": "spatial",
+      "missing": "Need PDE reduction, admissible modes, spatial boundary conditions and a justified tail bound",
+      "references": [
+        "studio/research.py",
+        "studio/server.py"
+      ]
+    },
+    "leandog.locate/2": {
+      "status": "withheld",
+      "family": "continuation",
+      "missing": "Require validated coverage of the complete continuation or solution set including endpoints and singularities",
+      "references": [
+        "studio/research.py",
+        "studio/server.py"
+      ]
+    },
+    "leandog.math/3": {
+      "status": "withheld",
+      "family": "linearization",
+      "missing": "Requires a proof from the historical schema to the complete mathematical claim. Only separately supplied Core literals qualify.",
+      "references": [
+        "audit5.py",
+        "benchmark3.py",
+        "edge3.py",
+        "ingest3.py",
+        "math3.py",
+        "studio/research.py",
+        "verify3.py",
+        "verifyA2.py",
+        "verifyB4.py",
+        "verifyB5.py"
+      ]
+    },
+    "leandog.reference/5": {
+      "status": "withheld",
+      "family": "provenance",
+      "missing": "No source-fidelity or historical-verdict transfer theorem",
+      "references": [
+        "review3.py"
+      ]
+    },
+    "leandog.refine/2": {
+      "status": "withheld",
+      "family": "continuation",
+      "missing": "Require validated coverage of the complete continuation or solution set including endpoints and singularities",
+      "references": [
+        "studio/assist.py",
+        "studio/research.py",
+        "studio/server.py"
+      ]
+    },
+    "leandog.ricker/2": {
+      "status": "withheld",
+      "family": "maps",
+      "missing": "Need discrete-time semantics and a unit-circle or orbit theorem",
+      "references": [
+        "reconcile180.py"
+      ]
+    },
+    "leandog.science/3": {
+      "status": "withheld",
+      "family": "linearization",
+      "missing": "Requires a proof from the historical schema to the complete mathematical claim. Only separately supplied Core literals qualify.",
+      "references": [
+        "audit5.py",
+        "comparison3.py",
+        "extract5.py",
+        "launch3.py",
+        "leandog/__init__.py",
+        "science3.py",
+        "studio/research.py",
+        "verifyA2.py",
+        "verifyB2.py",
+        "verifyB3.py",
+        "verifyB6.py",
+        "verifyB7.py"
+      ]
+    },
+    "leandog.source/2": {
+      "status": "withheld",
+      "family": "provenance",
+      "missing": "No source-fidelity or historical-verdict transfer theorem",
+      "references": [
+        "studio/assist.py",
+        "studio/exchange.py",
+        "studio/research.py",
+        "verifyB5.py"
+      ]
+    },
+    "leandog.study/5": {
+      "status": "withheld",
+      "family": "provenance",
+      "missing": "No source-fidelity or historical-verdict transfer theorem",
+      "references": [
+        "audit5.py",
+        "launch3.py",
+        "leandog/__init__.py"
+      ]
+    },
+    "leandog.timed/2": {
+      "status": "withheld",
+      "family": "evolution",
+      "missing": "Require solution existence and validated propagation, event isolation and monodromy where applicable",
+      "references": [
+        "studio/research.py",
+        "studio/server.py"
+      ]
+    },
+    "leandog.track/2": {
+      "status": "withheld",
+      "family": "continuation",
+      "missing": "Require validated coverage of the complete continuation or solution set including endpoints and singularities",
+      "references": [
+        "reconcile180.py"
+      ]
+    },
+    "leandog.variational/2": {
+      "status": "withheld",
+      "family": "evolution",
+      "missing": "Require solution existence and validated propagation, event isolation and monodromy where applicable",
+      "references": [
+        "studio/research.py",
+        "studio/server.py"
+      ]
+    }
+  },
+  "obligations": {
+    "family": "Universal parameter coverage and guard preservation",
+    "box": "Enclosures, existence and inward boundary semantics",
+    "threshold": "Matrix hypotheses and next-generation spectral radius relation",
+    "spatial": "Admissibility and complete spectral tail",
+    "bifurcation": "Fixed branch and nondegeneracy",
+    "roots": "Isolation and completeness, including excluded divisors",
+    "hillBox": "Analytic interval enclosures and domains",
+    "Lyapunov": "Positive definiteness and decrease over the claimed set",
+    "RK4": "Validated trajectory error and existence",
+    "Turing": "Spatial reduction and continuous or discrete band coverage",
+    "continuation/Bratu": "Validated solution branch coverage and fold transversality",
+    "higher-dimensional stability": "General characteristic polynomial and root location",
+    "source comparison": "Semantic equivalence, parameter order and guards",
+    "arithmetic only": "Sign lemmas alone cannot establish the model-level claim"
+  },
+  "admitted": {
+    "planar-polynomial-spectrum": {
+      "core": "36bda88d74c3adde73798312d41bcb711e6d6f160379c8d0a105c6e0642a71ea",
+      "labels": [
+        "stable",
+        "neutral",
+        "growing"
+      ],
+      "input": "one explicit .ld literal",
+      "theorems": [
+        "val_real",
+        "derivative",
+        "class_sound",
+        "judge_sound",
+        "sound",
+        "unique_label"
+      ],
+      "scope": "equilibrium and spectral label only",
+      "entry": "verify_model"
+    },
+    "exact-matrix-spectrum": {
+      "core": "5240355a5b63c9a61d47756c085a7363b1e5d49c795962bb071896271d163bde",
+      "extension": "d3da035acf370d96e4f42c453570b00b5274719cc092493fb871b72f3fe3de4b",
+      "labels": [
+        "stable",
+        "neutral",
+        "growing"
+      ],
+      "input": "M : followed by 1, 2 or 3 square rows of exact rational pairs",
+      "theorems": [
+        "Trusted.Exact.hurwitz",
+        "Trusted.Exact.cubic_sound",
+        "Trusted.Exact.matrix_sound",
+        "Trusted.Exact.sound",
+        "Trusted.Exact.unique_label"
+      ],
+      "scope": "continuous-time characteristic determinant only",
+      "entry": "verify_model"
+    },
+    "triangular-matrix-spectrum": {
+      "core": "fa0b98c071a2869ffc7ac9aecbf7d4a4f08d0001215cb4d76f825f89888aa91a",
+      "extension": "39ba3d262b2e543a4c19bde7f095c18e816e245caf2c4f3269d4a79c0a8c73ed",
+      "input": "M : full square rational matrix. Route for four or more rows.",
+      "scope": "positive finite order, upper or lower triangular, continuous time",
+      "entry": "verify_model",
+      "labels": [
+        "stable",
+        "neutral",
+        "growing"
+      ],
+      "theorems": [
+        "Trusted.Tri.factor",
+        "Trusted.Tri.roots",
+        "Trusted.Tri.entry_exact",
+        "Trusted.Tri.label_sound",
+        "Trusted.Tri.sound",
+        "Trusted.Tri.unique_label",
+        "Trusted.Batch.parsed",
+        "Trusted.Batch.unpack",
+        "Trusted.Batch.sound"
+      ],
+      "batch": "324d6d6a05f9a9b6422904d21dc8d4a43552ff263960eb0dceb8603009211ebe",
+      "binding": "Trusted.Tri.Certified (Trusted.Batch.render inputTable) with exact byte comparison"
+    },
+    "lyapunov-matrix-stability": {
+      "core": "dc7fed3aba69e0dabcf9e4f02821b8105d5858faa7613c269f889435dff06969",
+      "extension": "09facdcbede69284c242843b8e7a095dd160b5e8532f68149ae3539e79e7c0cc",
+      "uses": "fa0b98c071a2869ffc7ac9aecbf7d4a4f08d0001215cb4d76f825f89888aa91a",
+      "scope": "Strict continuous-time spectral stability only, explicit rational orders 4 through 10",
+      "entry": "verify_model",
+      "labels": [
+        "stable"
+      ],
+      "theorems": [
+        "Trusted.Lyap.positive",
+        "Trusted.Lyap.eigen_negative",
+        "Trusted.Lyap.stable",
+        "Trusted.Lyap.sound"
+      ],
+      "binding": "Trusted.Lyap.Certified (Trusted.Batch.render inputTable) with exact byte comparison"
+    },
+    "exact-matrix-growth": {
+      "core": "f9e7d665832d081c0c8d884a130c38eccdb005682203b39d564a33c020f4c7c3",
+      "extension": "42c8266c2c4bb690ce2b9f590cf20184b990c3450d6b85d20cece0bec4a44b50",
+      "uses": "dc7fed3aba69e0dabcf9e4f02821b8105d5858faa7613c269f889435dff06969",
+      "entry": "verify_model",
+      "labels": [
+        "growing"
+      ],
+      "theorems": [
+        "Trusted.Growth.root",
+        "Trusted.Growth.tail_eq",
+        "Trusted.Growth.growing",
+        "Trusted.Growth.sound"
+      ],
+      "scope": "Existence of a strictly positive real part for a characteristic root of an explicit continuous-time rational matrix of order 4 through 10",
+      "binding": "Trusted.Growth.Certified (Trusted.Batch.render inputTable) with exact byte comparison"
+    },
+    "exact-matrix-neutral": {
+      "core": "e68d51875a32035e07b931ca9e5414cdfd57ae1bed61893abd9fa58f26c97fc3",
+      "extension": "c62035bb19119cffaac7e276bd22980d027235c5b46af5802fd6ffecf9d2fd03",
+      "uses": "f9e7d665832d081c0c8d884a130c38eccdb005682203b39d564a33c020f4c7c3",
+      "entry": "verify_model",
+      "labels": [
+        "neutral"
+      ],
+      "theorems": [
+        "Trusted.Neutral.transfer",
+        "Trusted.Neutral.nonpos",
+        "Trusted.Neutral.quiet",
+        "Trusted.Neutral.atRoot",
+        "Trusted.Neutral.neutral",
+        "Trusted.Neutral.sound"
+      ],
+      "scope": "Nonpositive spectrum and at least one imaginary-axis root, explicit rational orders 4\u201310"
+    },
+    "polynomial-linearization": {
+      "core": "1b5409578d7db1255c2326775ca158ae1986d814e8fe78bd22131c621b404978",
+      "extension": "26d496d2ec608a9fb6f929e89b3b2be3aeb699e7b1bffc9f1c8e72ece8184b10",
+      "uses": "e68d51875a32035e07b931ca9e5414cdfd57ae1bed61893abd9fa58f26c97fc3",
+      "entry": "verify_model",
+      "labels": [
+        "stable",
+        "neutral",
+        "growing"
+      ],
+      "theorems": [
+        "Trusted.Poly.derivative",
+        "Trusted.Poly.action",
+        "Trusted.Poly.sound"
+      ],
+      "scope": "Exact equilibrium, real Fr\u00e9chet derivative and continuous-time Jacobian spectrum of literal polynomial systems of orders 3\u201310"
+    },
+    "rational-linearization": {
+      "core": "931a88145e558dca7405540d5a03b09642b959ef24b502c90b96a74fb25698a2",
+      "extension": "0dbbd8f126773d888a1ec09223225697669a5b6e26e5c5481d600318287d1a12",
+      "uses": "1b5409578d7db1255c2326775ca158ae1986d814e8fe78bd22131c621b404978",
+      "entry": "verify_model",
+      "labels": [
+        "stable",
+        "neutral",
+        "growing"
+      ],
+      "theorem": "Trusted.RatField.sound"
+    },
+    "interval-enclosure": {
+      "core": "7e8ab8f9c1f5929aa0e42850b017e2eb43f3471eac834d25a080d74b7769d2b1",
+      "extension": "4ce2936facc5563ec021010607637acad91751bb9581679f6956dbfab7f5e4eb",
+      "uses": "931a88145e558dca7405540d5a03b09642b959ef24b502c90b96a74fb25698a2",
+      "entry": "verify_model",
+      "labels": [
+        "enclosed"
+      ],
+      "theorem": "Trusted.Enclosure.enclose"
+    },
+    "root-isolation": {
+      "core": "68eee826e330c18a8058a80ed59f5fc5e6a8b603af0e3ea6857cbfd8bb097362",
+      "extension": "0c3d384457b573161d1ef2675267d098a660c59b545f35bf4897060b3e4b3fa2",
+      "uses": "7e8ab8f9c1f5929aa0e42850b017e2eb43f3471eac834d25a080d74b7769d2b1",
+      "entry": "verify_model",
+      "labels": [
+        "isolated"
+      ],
+      "theorem": "Trusted.Enclosure.isolate"
+    }
+  },
+  "legacy_lean_files": [
+    "Analytic.lean",
+    "Energy.lean",
+    "LeanCAP/Adaptive.lean",
+    "LeanCAP/Atlas.lean",
+    "LeanCAP/Augmented.lean",
+    "LeanCAP/Auto.lean",
+    "LeanCAP/B32Cells.lean",
+    "LeanCAP/B32Data.lean",
+    "LeanCAP/B32Fold.lean",
+    "LeanCAP/B32Rows.lean",
+    "LeanCAP/B32Table.lean",
+    "LeanCAP/BPass.lean",
+    "LeanCAP/BPath.lean",
+    "LeanCAP/Backtrack.lean",
+    "LeanCAP/Banach.lean",
+    "LeanCAP/Bench.lean",
+    "LeanCAP/Benchmark.lean",
+    "LeanCAP/Both.lean",
+    "LeanCAP/Box.lean",
+    "LeanCAP/Bratu.lean",
+    "LeanCAP/Bratu16.lean",
+    "LeanCAP/BratuBounds.lean",
+    "LeanCAP/BratuModel.lean",
+    "LeanCAP/BratuRun.lean",
+    "LeanCAP/CPass.lean",
+    "LeanCAP/CPath.lean",
+    "LeanCAP/Cached.lean",
+    "LeanCAP/Cells.lean",
+    "LeanCAP/CertFold.lean",
+    "LeanCAP/Chain.lean",
+    "LeanCAP/CheckSystem.lean",
+    "LeanCAP/Checks.lean",
+    "LeanCAP/Chemotaxis.lean",
+    "LeanCAP/Classification.lean",
+    "LeanCAP/Columns.lean",
+    "LeanCAP/Concave.lean",
+    "LeanCAP/Consequences.lean",
+    "LeanCAP/Crossing.lean",
+    "LeanCAP/Cubic.lean",
+    "LeanCAP/Discovered.lean",
+    "LeanCAP/Dot.lean",
+    "LeanCAP/Dynamics.lean",
+    "LeanCAP/Elimination.lean",
+    "LeanCAP/Enclose.lean",
+    "LeanCAP/Enclosure.lean",
+    "LeanCAP/Engine.lean",
+    "LeanCAP/Example.lean",
+    "LeanCAP/Fixed.lean",
+    "LeanCAP/Fold.lean",
+    "LeanCAP/FoldData.lean",
+    "LeanCAP/Found3.lean",
+    "LeanCAP/Fredholm.lean",
+    "LeanCAP/FullFold.lean",
+    "LeanCAP/Generated.lean",
+    "LeanCAP/Geometry.lean",
+    "LeanCAP/GlobalBratu.lean",
+    "LeanCAP/GraphCount.lean",
+    "LeanCAP/Grid.lean",
+    "LeanCAP/GridCheck.lean",
+    "LeanCAP/GridMaximum.lean",
+    "LeanCAP/Implicit.lean",
+    "LeanCAP/Ingestion.lean",
+    "LeanCAP/Interval.lean",
+    "LeanCAP/Inverse.lean",
+    "LeanCAP/Jet.lean",
+    "LeanCAP/JetTests.lean",
+    "LeanCAP/Located.lean",
+    "LeanCAP/Location.lean",
+    "LeanCAP/Maximum.lean",
+    "LeanCAP/Mixed.lean",
+    "LeanCAP/Models.lean",
+    "LeanCAP/NormalForms.lean",
+    "LeanCAP/Pack.lean",
+    "LeanCAP/Peak.lean",
+    "LeanCAP/Polynomial.lean",
+    "LeanCAP/RDCells.lean",
+    "LeanCAP/RDData.lean",
+    "LeanCAP/RDFold.lean",
+    "LeanCAP/RDRows.lean",
+    "LeanCAP/RDTable.lean",
+    "LeanCAP/Reaction.lean",
+    "LeanCAP/Rectangular.lean",
+    "LeanCAP/Regular.lean",
+    "LeanCAP/Robust.lean",
+    "LeanCAP/Rows.lean",
+    "LeanCAP/Run.lean",
+    "LeanCAP/Section.lean",
+    "LeanCAP/Shoot.lean",
+    "LeanCAP/SmallFold.lean",
+    "LeanCAP/Sparse.lean",
+    "LeanCAP/SparseTest.lean",
+    "LeanCAP/Spectral.lean",
+    "LeanCAP/Stencil.lean",
+    "LeanCAP/Stitch.lean",
+    "LeanCAP/Strict.lean",
+    "LeanCAP/System.lean",
+    "LeanCAP/Table.lean",
+    "LeanCAP/Through.lean",
+    "LeanCAP/Track.lean",
+    "LeanCAP/Translation8.lean",
+    "LeanCAP/Transport.lean",
+    "LeanCAP/Tube.lean",
+    "LeanCAP/Uniform.lean",
+    "LeanCAP/Witness.lean",
+    "Replay3.lean",
+    "Replay4.lean",
+    "Replay5.lean",
+    "Taxis.lean",
+    "Turing.lean",
+    "VerifiedAD.lean",
+    "studio/Branch.lean",
+    "studio/Flow.lean",
+    "studio/Picard.lean",
+    "studio/Segments.lean",
+    "studio/Shoot.lean"
+  ],
+  "legacy_lean_status": "No old module is a verification entry point. The adapted quadratic argument and digit reader were rechecked inside Trusted.lean."
+}

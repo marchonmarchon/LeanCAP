@@ -1,0 +1,38 @@
+name = "leandogcore"
+defaultTargets = ["Trusted","MatrixCore","Triangular","Batch","Lyapunov","Growth","Neutral","Polynomial","Rational","Enclosure","Isolation"]
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
+[[lean_lib]]
+name = "Trusted"
+
+[[lean_lib]]
+name = "MatrixCore"
+
+[[lean_lib]]
+name = "Triangular"
+
+[[lean_lib]]
+name = "Batch"
+
+[[lean_lib]]
+name = "Lyapunov"
+
+[[lean_lib]]
+name = "Growth"
+
+[[lean_lib]]
+name = "Neutral"
+
+[[lean_lib]]
+name = "Polynomial"
+
+[[lean_lib]]
+name = "Rational"
+
+[[lean_lib]]
+name = "Enclosure"
+
+[[lean_lib]]
+name = "Isolation"

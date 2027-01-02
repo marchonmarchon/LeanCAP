@@ -1,0 +1,9068 @@
+{
+ "Analytic.lean": {
+  "status": "withheld",
+  "sha256": "e05ca594b2b9a71c12eaf83bf28dfc7239963b521658a286887339a7f6741edb",
+  "declaration_candidates": [
+   [
+    "Term",
+    7
+   ],
+   [
+    "eval",
+    17
+   ],
+   [
+    "valid",
+    27
+   ],
+   [
+    "diff",
+    34
+   ],
+   [
+    "correct",
+    44
+   ],
+   [
+    "base",
+    79
+   ],
+   [
+    "row0",
+    80
+   ],
+   [
+    "domain0",
+    81
+   ],
+   [
+    "zero0",
+    82
+   ],
+   [
+    "derivative0",
+    83
+   ],
+   [
+    "row1",
+    89
+   ],
+   [
+    "domain1",
+    90
+   ],
+   [
+    "zero1",
+    91
+   ],
+   [
+    "derivative1",
+    92
+   ],
+   [
+    "mode",
+    105
+   ],
+   [
+    "mode0",
+    106
+   ],
+   [
+    "criterion",
+    113
+   ]
+  ]
+ },
+ "Energy.lean": {
+  "status": "withheld",
+  "sha256": "e8db6f2f3aa0578d46ff64184d8933d274a4e4f100d954aab3729cdade81c615",
+  "declaration_candidates": [
+   [
+    "energy",
+    6
+   ]
+  ]
+ },
+ "LeanCAP/Adaptive.lean": {
+  "status": "withheld",
+  "sha256": "88beb5154dbf79d63a970e58af129228970df8dcd8303e7ad5f5c0e810ad3040",
+  "declaration_candidates": [
+   [
+    "Arc.switch",
+    9
+   ]
+  ]
+ },
+ "LeanCAP/Atlas.lean": {
+  "status": "withheld",
+  "sha256": "0175e080f039d4aab18c878282bb1e93dfcde4e8e6f4466becd32f69e7e6dc8c",
+  "declaration_candidates": [
+   [
+    "Chart",
+    9
+   ],
+   [
+    "graph",
+    13
+   ],
+   [
+    "good",
+    15
+   ],
+   [
+    "rows",
+    17
+   ],
+   [
+    "cachedTest",
+    23
+   ],
+   [
+    "inside",
+    35
+   ],
+   [
+    "zeros",
+    43
+   ],
+   [
+    "arc",
+    44
+   ],
+   [
+    "sectionEq",
+    48
+   ],
+   [
+    "contain",
+    61
+   ],
+   [
+    "traces",
+    83
+   ],
+   [
+    "connected",
+    99
+   ],
+   [
+    "seam",
+    104
+   ],
+   [
+    "region",
+    112
+   ],
+   [
+    "Valid",
+    113
+   ],
+   [
+    "first",
+    117
+   ],
+   [
+    "step",
+    120
+   ],
+   [
+    "projected",
+    135
+   ],
+   [
+    "isolate",
+    138
+   ]
+  ]
+ },
+ "LeanCAP/Augmented.lean": {
+  "status": "withheld",
+  "sha256": "03db62329375a87f56e1c553d9eb3c0b514b434e87de43f72b0fa2534792a993",
+  "declaration_candidates": [
+   [
+    "TurnAt",
+    10
+   ],
+   [
+    "augmented",
+    18
+   ]
+  ]
+ },
+ "LeanCAP/Auto.lean": {
+  "status": "withheld",
+  "sha256": "e083754acea8b98bc67401880a10e10a6b5026dab3650c03670c65dfa8f72c5f",
+  "declaration_candidates": [
+   [
+    "dual",
+    5
+   ],
+   [
+    "dual_ok",
+    14
+   ],
+   [
+    "augment",
+    26
+   ],
+   [
+    "matches_auto",
+    30
+   ]
+  ]
+ },
+ "LeanCAP/B32Cells.lean": {
+  "status": "withheld",
+  "sha256": "7ca95e91a95a062271e1c770e31b864c28e150a7682f9608b311b067ab5516e9",
+  "declaration_candidates": [
+   [
+    "agree",
+    6
+   ],
+   [
+    "c0",
+    8
+   ],
+   [
+    "c1",
+    9
+   ],
+   [
+    "c2",
+    10
+   ],
+   [
+    "c3",
+    11
+   ],
+   [
+    "c4",
+    12
+   ],
+   [
+    "c5",
+    13
+   ],
+   [
+    "c6",
+    14
+   ],
+   [
+    "c7",
+    15
+   ],
+   [
+    "c8",
+    16
+   ],
+   [
+    "c9",
+    17
+   ],
+   [
+    "c10",
+    18
+   ],
+   [
+    "c11",
+    19
+   ],
+   [
+    "c12",
+    20
+   ],
+   [
+    "c13",
+    21
+   ],
+   [
+    "c14",
+    22
+   ],
+   [
+    "c15",
+    23
+   ],
+   [
+    "c16",
+    24
+   ],
+   [
+    "c17",
+    25
+   ],
+   [
+    "c18",
+    26
+   ],
+   [
+    "c19",
+    27
+   ],
+   [
+    "c20",
+    28
+   ],
+   [
+    "c21",
+    29
+   ],
+   [
+    "c22",
+    30
+   ],
+   [
+    "c23",
+    31
+   ],
+   [
+    "c24",
+    32
+   ],
+   [
+    "c25",
+    33
+   ],
+   [
+    "c26",
+    34
+   ],
+   [
+    "c27",
+    35
+   ],
+   [
+    "c28",
+    36
+   ],
+   [
+    "c29",
+    37
+   ],
+   [
+    "c30",
+    38
+   ],
+   [
+    "c31",
+    39
+   ],
+   [
+    "c32",
+    40
+   ],
+   [
+    "c33",
+    41
+   ],
+   [
+    "c34",
+    42
+   ],
+   [
+    "c35",
+    43
+   ],
+   [
+    "c36",
+    44
+   ],
+   [
+    "c37",
+    45
+   ],
+   [
+    "c38",
+    46
+   ],
+   [
+    "c39",
+    47
+   ],
+   [
+    "c40",
+    48
+   ],
+   [
+    "c41",
+    49
+   ],
+   [
+    "c42",
+    50
+   ],
+   [
+    "c43",
+    51
+   ],
+   [
+    "c44",
+    52
+   ],
+   [
+    "c45",
+    53
+   ],
+   [
+    "c46",
+    54
+   ],
+   [
+    "c47",
+    55
+   ],
+   [
+    "c48",
+    56
+   ],
+   [
+    "c49",
+    57
+   ],
+   [
+    "c50",
+    58
+   ],
+   [
+    "c51",
+    59
+   ],
+   [
+    "c52",
+    60
+   ],
+   [
+    "c53",
+    61
+   ],
+   [
+    "c54",
+    62
+   ],
+   [
+    "c55",
+    63
+   ],
+   [
+    "c56",
+    64
+   ],
+   [
+    "c57",
+    65
+   ],
+   [
+    "c58",
+    66
+   ],
+   [
+    "c59",
+    67
+   ],
+   [
+    "c60",
+    68
+   ],
+   [
+    "c61",
+    69
+   ],
+   [
+    "c62",
+    70
+   ],
+   [
+    "c63",
+    71
+   ],
+   [
+    "c64",
+    72
+   ],
+   [
+    "cells",
+    73
+   ]
+  ]
+ },
+ "LeanCAP/B32Data.lean": {
+  "status": "withheld",
+  "sha256": "35a3b46d992813b317bcc8cec249eae5a2bd79bbd128b6fc675feb3eaba7bf75",
+  "declaration_candidates": [
+   [
+    "b0",
+    4
+   ],
+   [
+    "b1",
+    5
+   ],
+   [
+    "b2",
+    6
+   ],
+   [
+    "b3",
+    7
+   ],
+   [
+    "b4",
+    8
+   ],
+   [
+    "b5",
+    9
+   ],
+   [
+    "b6",
+    10
+   ],
+   [
+    "b7",
+    11
+   ],
+   [
+    "b8",
+    12
+   ],
+   [
+    "b9",
+    13
+   ],
+   [
+    "b10",
+    14
+   ],
+   [
+    "b11",
+    15
+   ],
+   [
+    "b12",
+    16
+   ],
+   [
+    "b13",
+    17
+   ],
+   [
+    "b14",
+    18
+   ],
+   [
+    "b15",
+    19
+   ],
+   [
+    "b16",
+    20
+   ],
+   [
+    "b17",
+    21
+   ],
+   [
+    "b18",
+    22
+   ],
+   [
+    "b19",
+    23
+   ],
+   [
+    "b20",
+    24
+   ],
+   [
+    "b21",
+    25
+   ],
+   [
+    "b22",
+    26
+   ],
+   [
+    "b23",
+    27
+   ],
+   [
+    "b24",
+    28
+   ],
+   [
+    "b25",
+    29
+   ],
+   [
+    "b26",
+    30
+   ],
+   [
+    "b27",
+    31
+   ],
+   [
+    "b28",
+    32
+   ],
+   [
+    "b29",
+    33
+   ],
+   [
+    "b30",
+    34
+   ],
+   [
+    "b31",
+    35
+   ],
+   [
+    "b32",
+    36
+   ],
+   [
+    "b33",
+    37
+   ],
+   [
+    "b34",
+    38
+   ],
+   [
+    "b35",
+    39
+   ],
+   [
+    "b36",
+    40
+   ],
+   [
+    "b37",
+    41
+   ],
+   [
+    "b38",
+    42
+   ],
+   [
+    "b39",
+    43
+   ],
+   [
+    "b40",
+    44
+   ],
+   [
+    "b41",
+    45
+   ],
+   [
+    "b42",
+    46
+   ],
+   [
+    "b43",
+    47
+   ],
+   [
+    "b44",
+    48
+   ],
+   [
+    "b45",
+    49
+   ],
+   [
+    "b46",
+    50
+   ],
+   [
+    "b47",
+    51
+   ],
+   [
+    "b48",
+    52
+   ],
+   [
+    "b49",
+    53
+   ],
+   [
+    "b50",
+    54
+   ],
+   [
+    "b51",
+    55
+   ],
+   [
+    "b52",
+    56
+   ],
+   [
+    "b53",
+    57
+   ],
+   [
+    "b54",
+    58
+   ],
+   [
+    "b55",
+    59
+   ],
+   [
+    "b56",
+    60
+   ],
+   [
+    "b57",
+    61
+   ],
+   [
+    "b58",
+    62
+   ],
+   [
+    "b59",
+    63
+   ],
+   [
+    "b60",
+    64
+   ],
+   [
+    "b61",
+    65
+   ],
+   [
+    "b62",
+    66
+   ],
+   [
+    "b63",
+    67
+   ],
+   [
+    "b64",
+    68
+   ],
+   [
+    "data",
+    69
+   ]
+  ]
+ },
+ "LeanCAP/B32Fold.lean": {
+  "status": "withheld",
+  "sha256": "dae5bd25f2481c5012efef801b3bb13f2f96aa04b86067937c65178f56c7ff2c",
+  "declaration_candidates": [
+   [
+    "checked",
+    8
+   ],
+   [
+    "enclosure",
+    11
+   ],
+   [
+    "fold",
+    14
+   ]
+  ]
+ },
+ "LeanCAP/B32Rows.lean": {
+  "status": "withheld",
+  "sha256": "923192ee5be45a6dd542b3fcee846225a359d60872c101cc477211a0d6235fb7",
+  "declaration_candidates": [
+   [
+    "pattern_ok",
+    7
+   ],
+   [
+    "r0",
+    8
+   ],
+   [
+    "r1",
+    9
+   ],
+   [
+    "r2",
+    10
+   ],
+   [
+    "r3",
+    11
+   ],
+   [
+    "r4",
+    12
+   ],
+   [
+    "r5",
+    13
+   ],
+   [
+    "r6",
+    14
+   ],
+   [
+    "r7",
+    15
+   ],
+   [
+    "r8",
+    16
+   ],
+   [
+    "r9",
+    17
+   ],
+   [
+    "r10",
+    18
+   ],
+   [
+    "r11",
+    19
+   ],
+   [
+    "r12",
+    20
+   ],
+   [
+    "r13",
+    21
+   ],
+   [
+    "r14",
+    22
+   ],
+   [
+    "r15",
+    23
+   ],
+   [
+    "r16",
+    24
+   ],
+   [
+    "r17",
+    25
+   ],
+   [
+    "r18",
+    26
+   ],
+   [
+    "r19",
+    27
+   ],
+   [
+    "r20",
+    28
+   ],
+   [
+    "r21",
+    29
+   ],
+   [
+    "r22",
+    30
+   ],
+   [
+    "r23",
+    31
+   ],
+   [
+    "r24",
+    32
+   ],
+   [
+    "r25",
+    33
+   ],
+   [
+    "r26",
+    34
+   ],
+   [
+    "r27",
+    35
+   ],
+   [
+    "r28",
+    36
+   ],
+   [
+    "r29",
+    37
+   ],
+   [
+    "r30",
+    38
+   ],
+   [
+    "r31",
+    39
+   ],
+   [
+    "r32",
+    40
+   ],
+   [
+    "r33",
+    41
+   ],
+   [
+    "r34",
+    42
+   ],
+   [
+    "r35",
+    43
+   ],
+   [
+    "r36",
+    44
+   ],
+   [
+    "r37",
+    45
+   ],
+   [
+    "r38",
+    46
+   ],
+   [
+    "r39",
+    47
+   ],
+   [
+    "r40",
+    48
+   ],
+   [
+    "r41",
+    49
+   ],
+   [
+    "r42",
+    50
+   ],
+   [
+    "r43",
+    51
+   ],
+   [
+    "r44",
+    52
+   ],
+   [
+    "r45",
+    53
+   ],
+   [
+    "r46",
+    54
+   ],
+   [
+    "r47",
+    55
+   ],
+   [
+    "r48",
+    56
+   ],
+   [
+    "r49",
+    57
+   ],
+   [
+    "r50",
+    58
+   ],
+   [
+    "r51",
+    59
+   ],
+   [
+    "r52",
+    60
+   ],
+   [
+    "r53",
+    61
+   ],
+   [
+    "r54",
+    62
+   ],
+   [
+    "r55",
+    63
+   ],
+   [
+    "r56",
+    64
+   ],
+   [
+    "r57",
+    65
+   ],
+   [
+    "r58",
+    66
+   ],
+   [
+    "r59",
+    67
+   ],
+   [
+    "r60",
+    68
+   ],
+   [
+    "r61",
+    69
+   ],
+   [
+    "r62",
+    70
+   ],
+   [
+    "r63",
+    71
+   ],
+   [
+    "r64",
+    72
+   ],
+   [
+    "rows",
+    73
+   ]
+  ]
+ },
+ "LeanCAP/B32Table.lean": {
+  "status": "withheld",
+  "sha256": "952ed4453cd7562a659a26d23f2116341ad0a924ca7c842ed219977f431ebdac",
+  "declaration_candidates": [
+   [
+    "vals",
+    5
+   ],
+   [
+    "j0",
+    6
+   ],
+   [
+    "j1",
+    11
+   ],
+   [
+    "j2",
+    17
+   ],
+   [
+    "j3",
+    23
+   ],
+   [
+    "j4",
+    29
+   ],
+   [
+    "j5",
+    35
+   ],
+   [
+    "j6",
+    41
+   ],
+   [
+    "j7",
+    47
+   ],
+   [
+    "j8",
+    53
+   ],
+   [
+    "j9",
+    59
+   ],
+   [
+    "j10",
+    65
+   ],
+   [
+    "j11",
+    71
+   ],
+   [
+    "j12",
+    77
+   ],
+   [
+    "j13",
+    83
+   ],
+   [
+    "j14",
+    89
+   ],
+   [
+    "j15",
+    95
+   ],
+   [
+    "j16",
+    101
+   ],
+   [
+    "j17",
+    107
+   ],
+   [
+    "j18",
+    113
+   ],
+   [
+    "j19",
+    119
+   ],
+   [
+    "j20",
+    125
+   ],
+   [
+    "j21",
+    131
+   ],
+   [
+    "j22",
+    137
+   ],
+   [
+    "j23",
+    143
+   ],
+   [
+    "j24",
+    149
+   ],
+   [
+    "j25",
+    155
+   ],
+   [
+    "j26",
+    161
+   ],
+   [
+    "j27",
+    167
+   ],
+   [
+    "j28",
+    173
+   ],
+   [
+    "j29",
+    179
+   ],
+   [
+    "j30",
+    185
+   ],
+   [
+    "j31",
+    191
+   ],
+   [
+    "j32",
+    196
+   ],
+   [
+    "j33",
+    203
+   ],
+   [
+    "j34",
+    212
+   ],
+   [
+    "j35",
+    221
+   ],
+   [
+    "j36",
+    230
+   ],
+   [
+    "j37",
+    239
+   ],
+   [
+    "j38",
+    248
+   ],
+   [
+    "j39",
+    257
+   ],
+   [
+    "j40",
+    266
+   ],
+   [
+    "j41",
+    275
+   ],
+   [
+    "j42",
+    284
+   ],
+   [
+    "j43",
+    293
+   ],
+   [
+    "j44",
+    302
+   ],
+   [
+    "j45",
+    311
+   ],
+   [
+    "j46",
+    320
+   ],
+   [
+    "j47",
+    329
+   ],
+   [
+    "j48",
+    338
+   ],
+   [
+    "j49",
+    347
+   ],
+   [
+    "j50",
+    356
+   ],
+   [
+    "j51",
+    365
+   ],
+   [
+    "j52",
+    374
+   ],
+   [
+    "j53",
+    383
+   ],
+   [
+    "j54",
+    392
+   ],
+   [
+    "j55",
+    401
+   ],
+   [
+    "j56",
+    410
+   ],
+   [
+    "j57",
+    419
+   ],
+   [
+    "j58",
+    428
+   ],
+   [
+    "j59",
+    437
+   ],
+   [
+    "j60",
+    446
+   ],
+   [
+    "j61",
+    455
+   ],
+   [
+    "j62",
+    464
+   ],
+   [
+    "j63",
+    473
+   ],
+   [
+    "j64",
+    480
+   ],
+   [
+    "J",
+    483
+   ],
+   [
+    "cols",
+    484
+   ]
+  ]
+ },
+ "LeanCAP/BPass.lean": {
+  "status": "withheld",
+  "sha256": "716e2a89235c225f8444d6bd6e89c2693f1445ff2ca2222bc3cd6da4361fff5b",
+  "declaration_candidates": [
+   [
+    "good0",
+    5
+   ],
+   [
+    "good1",
+    6
+   ],
+   [
+    "good2",
+    7
+   ],
+   [
+    "edge0",
+    8
+   ],
+   [
+    "edge1",
+    9
+   ],
+   [
+    "accepted",
+    10
+   ]
+  ]
+ },
+ "LeanCAP/BPath.lean": {
+  "status": "withheld",
+  "sha256": "574fad0ad383afad7a8fe7595a049b03da680c363afa096525c7c1c44a638deb",
+  "declaration_candidates": [
+   [
+    "phase",
+    4
+   ],
+   [
+    "G",
+    5
+   ],
+   [
+    "p0b0",
+    6
+   ],
+   [
+    "p0b1",
+    7
+   ],
+   [
+    "p0b2",
+    8
+   ],
+   [
+    "p0b3",
+    9
+   ],
+   [
+    "p0b4",
+    10
+   ],
+   [
+    "p0b5",
+    11
+   ],
+   [
+    "p0b6",
+    12
+   ],
+   [
+    "p0b7",
+    13
+   ],
+   [
+    "p0b8",
+    14
+   ],
+   [
+    "p0b9",
+    15
+   ],
+   [
+    "p0b10",
+    16
+   ],
+   [
+    "p0b11",
+    17
+   ],
+   [
+    "p0b12",
+    18
+   ],
+   [
+    "p0b13",
+    19
+   ],
+   [
+    "p0b14",
+    20
+   ],
+   [
+    "p0b15",
+    21
+   ],
+   [
+    "p0b16",
+    22
+   ],
+   [
+    "p0",
+    23
+   ],
+   [
+    "p1b0",
+    29
+   ],
+   [
+    "p1b1",
+    30
+   ],
+   [
+    "p1b2",
+    31
+   ],
+   [
+    "p1b3",
+    32
+   ],
+   [
+    "p1b4",
+    33
+   ],
+   [
+    "p1b5",
+    34
+   ],
+   [
+    "p1b6",
+    35
+   ],
+   [
+    "p1b7",
+    36
+   ],
+   [
+    "p1b8",
+    37
+   ],
+   [
+    "p1b9",
+    38
+   ],
+   [
+    "p1b10",
+    39
+   ],
+   [
+    "p1b11",
+    40
+   ],
+   [
+    "p1b12",
+    41
+   ],
+   [
+    "p1b13",
+    42
+   ],
+   [
+    "p1b14",
+    43
+   ],
+   [
+    "p1b15",
+    44
+   ],
+   [
+    "p1b16",
+    45
+   ],
+   [
+    "p1",
+    46
+   ],
+   [
+    "p2b0",
+    52
+   ],
+   [
+    "p2b1",
+    53
+   ],
+   [
+    "p2b2",
+    54
+   ],
+   [
+    "p2b3",
+    55
+   ],
+   [
+    "p2b4",
+    56
+   ],
+   [
+    "p2b5",
+    57
+   ],
+   [
+    "p2b6",
+    58
+   ],
+   [
+    "p2b7",
+    59
+   ],
+   [
+    "p2b8",
+    60
+   ],
+   [
+    "p2b9",
+    61
+   ],
+   [
+    "p2b10",
+    62
+   ],
+   [
+    "p2b11",
+    63
+   ],
+   [
+    "p2b12",
+    64
+   ],
+   [
+    "p2b13",
+    65
+   ],
+   [
+    "p2b14",
+    66
+   ],
+   [
+    "p2b15",
+    67
+   ],
+   [
+    "p2b16",
+    68
+   ],
+   [
+    "p2",
+    69
+   ],
+   [
+    "rest",
+    75
+   ]
+  ]
+ },
+ "LeanCAP/Backtrack.lean": {
+  "status": "withheld",
+  "sha256": "f7143f045504686264019a8ca706f4b8c58ce05d208443122ba1d6897325a6c2",
+  "declaration_candidates": [
+   [
+    "halve",
+    6
+   ],
+   [
+    "adaptiveStep",
+    16
+   ]
+  ]
+ },
+ "LeanCAP/Banach.lean": {
+  "status": "withheld",
+  "sha256": "948640e38d32da09a3015cd9a102381ba3860f817a6d3089d53001acf57bfe1e",
+  "declaration_candidates": [
+   [
+    "tangent",
+    12
+   ],
+   [
+    "acceleration",
+    13
+   ],
+   [
+    "jets",
+    16
+   ],
+   [
+    "localMinimum",
+    42
+   ],
+   [
+    "simpleFold",
+    78
+   ],
+   [
+    "regularSection",
+    132
+   ],
+   [
+    "Branch.jetsAt",
+    152
+   ]
+  ]
+ },
+ "LeanCAP/Bench.lean": {
+  "status": "withheld",
+  "sha256": "b4ced5c30a65ee25ff670ed3baab13615c219679e1768c9f971f3c699f132691",
+  "declaration_candidates": [
+   [
+    "diffusive",
+    4
+   ],
+   [
+    "bratu",
+    8
+   ],
+   [
+    "model",
+    12
+   ],
+   [
+    "grid",
+    13
+   ]
+  ]
+ },
+ "LeanCAP/Benchmark.lean": {
+  "status": "withheld",
+  "sha256": "d2bce573c093520fc650d3aa6048b5170c852366e2de2a7aa935cd21b03b53cf",
+  "declaration_candidates": [
+   [
+    "l",
+    5
+   ],
+   [
+    "r",
+    6
+   ],
+   [
+    "join",
+    8
+   ],
+   [
+    "Regular",
+    40
+   ],
+   [
+    "benchmark",
+    44
+   ]
+  ]
+ },
+ "LeanCAP/Both.lean": {
+  "status": "withheld",
+  "sha256": "49cd7082ad347798d08b45412312b904d0c92f6a3733e0ec5126de139ba43e0c",
+  "declaration_candidates": [
+   [
+    "sOf",
+    7
+   ],
+   [
+    "orient",
+    9
+   ],
+   [
+    "rel",
+    18
+   ],
+   [
+    "lo",
+    26
+   ],
+   [
+    "hi",
+    27
+   ],
+   [
+    "ending",
+    28
+   ],
+   [
+    "through",
+    30
+   ]
+  ]
+ },
+ "LeanCAP/Box.lean": {
+  "status": "withheld",
+  "sha256": "62cc6db015a70cf0efce6569a81038b0f8600c66e00174886ab6857a20fd95fe",
+  "declaration_candidates": [
+   [
+    "V",
+    7
+   ],
+   [
+    "Bound",
+    10
+   ],
+   [
+    "coord",
+    16
+   ],
+   [
+    "konst",
+    23
+   ],
+   [
+    "Bound.plus",
+    26
+   ],
+   [
+    "Bound.times",
+    34
+   ],
+   [
+    "Bound.relax",
+    47
+   ],
+   [
+    "solve",
+    51
+   ]
+  ]
+ },
+ "LeanCAP/Bratu.lean": {
+  "status": "withheld",
+  "sha256": "d1e8d48d8e0c4c261bee8842fe27769c52179cd203a80a983ca109da814a063e",
+  "declaration_candidates": [
+   [
+    "Sol",
+    9
+   ],
+   [
+    "I",
+    12
+   ],
+   [
+    "roots",
+    13
+   ],
+   [
+    "peak",
+    14
+   ],
+   [
+    "f",
+    15
+   ],
+   [
+    "d",
+    16
+   ],
+   [
+    "dd",
+    17
+   ],
+   [
+    "symmetric",
+    19
+   ],
+   [
+    "classify",
+    32
+   ],
+   [
+    "first",
+    49
+   ],
+   [
+    "second",
+    53
+   ],
+   [
+    "curvature",
+    57
+   ],
+   [
+    "scalar",
+    67
+   ],
+   [
+    "fold",
+    80
+   ],
+   [
+    "nondegenerate",
+    115
+   ]
+  ]
+ },
+ "LeanCAP/Bratu16.lean": {
+  "status": "withheld",
+  "sha256": "6a56ab296b53c4baddf9d0f4c01f8224956659b2a320ff7888d4dbe1ee8ebcc9",
+  "declaration_candidates": [
+   [
+    "Grid",
+    5
+   ],
+   [
+    "pad",
+    6
+   ],
+   [
+    "profile",
+    7
+   ],
+   [
+    "states",
+    8
+   ],
+   [
+    "first",
+    10
+   ],
+   [
+    "classify",
+    12
+   ],
+   [
+    "fold",
+    34
+   ]
+  ]
+ },
+ "LeanCAP/BratuBounds.lean": {
+  "status": "withheld",
+  "sha256": "fc9cdea3372c82e70cb7ae20bee360c796862524200f371d63105662139bd277",
+  "declaration_candidates": [
+   [
+    "peakBound",
+    9
+   ],
+   [
+    "window",
+    19
+   ]
+  ]
+ },
+ "LeanCAP/BratuModel.lean": {
+  "status": "withheld",
+  "sha256": "5fab016714ec63684bc1b818bb020b082867eed10d262000c29479cc6f863f63",
+  "declaration_candidates": [
+   [
+    "grid_matches",
+    6
+   ]
+  ]
+ },
+ "LeanCAP/BratuRun.lean": {
+  "status": "withheld",
+  "sha256": "59514e70bcfc4036abe6452c2b1c60a1d486d0c0b55898c2eeb2ab034c657fdf",
+  "declaration_candidates": [
+   [
+    "E",
+    6
+   ],
+   [
+    "graph",
+    7
+   ],
+   [
+    "residual",
+    8
+   ],
+   [
+    "L",
+    9
+   ],
+   [
+    "graphRoot",
+    11
+   ],
+   [
+    "graphEq",
+    12
+   ],
+   [
+    "physical",
+    15
+   ],
+   [
+    "chart",
+    23
+   ],
+   [
+    "cap",
+    33
+   ],
+   [
+    "size",
+    34
+   ],
+   [
+    "policy",
+    36
+   ],
+   [
+    "accepted",
+    53
+   ],
+   [
+    "knot",
+    73
+   ],
+   [
+    "trace",
+    77
+   ],
+   [
+    "crossing",
+    107
+   ]
+  ]
+ },
+ "LeanCAP/CPass.lean": {
+  "status": "withheld",
+  "sha256": "a37da609a03498bd98e2849c13a33f3745aa31658f01aed8b7276947490ac085",
+  "declaration_candidates": [
+   [
+    "accepted",
+    5
+   ]
+  ]
+ },
+ "LeanCAP/CPath.lean": {
+  "status": "withheld",
+  "sha256": "3522d4cc6c85d30312276349410c48253f1597e54110f416e78ee0c2077a18b2",
+  "declaration_candidates": [
+   [
+    "G",
+    4
+   ],
+   [
+    "p0b0",
+    5
+   ],
+   [
+    "p0b1",
+    6
+   ],
+   [
+    "p0",
+    7
+   ],
+   [
+    "p1b0",
+    13
+   ],
+   [
+    "p1b1",
+    14
+   ],
+   [
+    "p1",
+    15
+   ],
+   [
+    "p2b0",
+    21
+   ],
+   [
+    "p2b1",
+    22
+   ],
+   [
+    "p2",
+    23
+   ],
+   [
+    "p3b0",
+    29
+   ],
+   [
+    "p3b1",
+    30
+   ],
+   [
+    "p3",
+    31
+   ],
+   [
+    "p4b0",
+    37
+   ],
+   [
+    "p4b1",
+    38
+   ],
+   [
+    "p4",
+    39
+   ],
+   [
+    "p5b0",
+    45
+   ],
+   [
+    "p5b1",
+    46
+   ],
+   [
+    "p5",
+    47
+   ],
+   [
+    "p6b0",
+    53
+   ],
+   [
+    "p6b1",
+    54
+   ],
+   [
+    "p6",
+    55
+   ],
+   [
+    "p7b0",
+    61
+   ],
+   [
+    "p7b1",
+    62
+   ],
+   [
+    "p7",
+    63
+   ],
+   [
+    "p8b0",
+    69
+   ],
+   [
+    "p8b1",
+    70
+   ],
+   [
+    "p8",
+    71
+   ],
+   [
+    "p9b0",
+    77
+   ],
+   [
+    "p9b1",
+    78
+   ],
+   [
+    "p9",
+    79
+   ],
+   [
+    "p10b0",
+    85
+   ],
+   [
+    "p10b1",
+    86
+   ],
+   [
+    "p10",
+    87
+   ],
+   [
+    "p11b0",
+    93
+   ],
+   [
+    "p11b1",
+    94
+   ],
+   [
+    "p11",
+    95
+   ],
+   [
+    "p12b0",
+    101
+   ],
+   [
+    "p12b1",
+    102
+   ],
+   [
+    "p12",
+    103
+   ],
+   [
+    "p13b0",
+    109
+   ],
+   [
+    "p13b1",
+    110
+   ],
+   [
+    "p13",
+    111
+   ],
+   [
+    "p14b0",
+    117
+   ],
+   [
+    "p14b1",
+    118
+   ],
+   [
+    "p14",
+    119
+   ],
+   [
+    "p15b0",
+    125
+   ],
+   [
+    "p15b1",
+    126
+   ],
+   [
+    "p15",
+    127
+   ],
+   [
+    "rest",
+    133
+   ]
+  ]
+ },
+ "LeanCAP/Cached.lean": {
+  "status": "withheld",
+  "sha256": "2d9ef73c0b4370e08c9f0fdcb9f83c796485257d1fc6aa8be9d363960a6ab723",
+  "declaration_candidates": [
+   [
+    "tableOK",
+    5
+   ],
+   [
+    "fastRow",
+    8
+   ],
+   [
+    "every",
+    13
+   ],
+   [
+    "cached",
+    19
+   ]
+  ]
+ },
+ "LeanCAP/Cells.lean": {
+  "status": "withheld",
+  "sha256": "9324aa18968e05c3ae1dbf5f61d303d999fbe3ab96d9886454f1d394161de2fc",
+  "declaration_candidates": [
+   [
+    "cells",
+    7
+   ]
+  ]
+ },
+ "LeanCAP/CertFold.lean": {
+  "status": "withheld",
+  "sha256": "45e84a995fdbe9e1e4a88e3f32ae730485c59952b734d9bef3486db77eac4a97",
+  "declaration_candidates": [
+   [
+    "Model",
+    6
+   ],
+   [
+    "border",
+    7
+   ],
+   [
+    "smooth",
+    10
+   ],
+   [
+    "action",
+    14
+   ],
+   [
+    "Matches",
+    25
+   ],
+   [
+    "certifyFold",
+    30
+   ]
+  ]
+ },
+ "LeanCAP/Chain.lean": {
+  "status": "withheld",
+  "sha256": "b59e1f593f43ae2ca45bb50f87ed048a6c1c2dd95c4d85e02903bfa009709ce4",
+  "declaration_candidates": [
+   [
+    "Arc",
+    8
+   ],
+   [
+    "Branch.arc",
+    13
+   ],
+   [
+    "Arc.attach",
+    16
+   ],
+   [
+    "Branch.glue",
+    39
+   ]
+  ]
+ },
+ "LeanCAP/CheckSystem.lean": {
+  "status": "withheld",
+  "sha256": "657b457703911828d26b3483bdc9eca8e01cf2336f75c03c8269cbf36d125561",
+  "declaration_candidates": [
+   [
+    "Vec",
+    4
+   ],
+   [
+    "Sys",
+    5
+   ],
+   [
+    "Data",
+    6
+   ],
+   [
+    "allF",
+    11
+   ],
+   [
+    "sumB",
+    12
+   ],
+   [
+    "mag",
+    14
+   ],
+   [
+    "exactD",
+    15
+   ],
+   [
+    "middle",
+    16
+   ],
+   [
+    "wide",
+    17
+   ],
+   [
+    "jac",
+    18
+   ],
+   [
+    "valid",
+    20
+   ],
+   [
+    "dot",
+    22
+   ],
+   [
+    "res",
+    26
+   ],
+   [
+    "defect",
+    28
+   ],
+   [
+    "rowOK",
+    30
+   ],
+   [
+    "check",
+    33
+   ]
+  ]
+ },
+ "LeanCAP/Checks.lean": {
+  "status": "withheld",
+  "sha256": "e58e7c9faad89fc70eec1577b9b558608c9ae675a5f3652889fb80e431a7caca",
+  "declaration_candidates": [
+   [
+    "centerCert",
+    5
+   ],
+   [
+    "wideCert",
+    6
+   ]
+  ]
+ },
+ "LeanCAP/Chemotaxis.lean": {
+  "status": "withheld",
+  "sha256": "ae7a97aaa2553c0fdbde1e4f26337286205216fa12fe392c40531b757f5360ac",
+  "declaration_candidates": [
+   [
+    "activator",
+    8
+   ],
+   [
+    "inhibitor",
+    9
+   ],
+   [
+    "W",
+    10
+   ],
+   [
+    "equilibrium",
+    12
+   ],
+   [
+    "jacobian",
+    17
+   ],
+   [
+    "difference",
+    33
+   ],
+   [
+    "mode",
+    45
+   ],
+   [
+    "A",
+    48
+   ],
+   [
+    "B",
+    49
+   ],
+   [
+    "C",
+    50
+   ],
+   [
+    "Below",
+    52
+   ],
+   [
+    "criterion",
+    54
+   ],
+   [
+    "homogeneous",
+    75
+   ],
+   [
+    "archived",
+    81
+   ],
+   [
+    "upper20",
+    88
+   ],
+   [
+    "upper5",
+    97
+   ],
+   [
+    "lower20",
+    106
+   ],
+   [
+    "lower5",
+    112
+   ],
+   [
+    "noTaxis",
+    119
+   ],
+   [
+    "reversal",
+    127
+   ],
+   [
+    "lowChi",
+    142
+   ]
+  ]
+ },
+ "LeanCAP/Classification.lean": {
+  "status": "withheld",
+  "sha256": "4b7a438884dc3ff085f334b604c60e4aa3b5ad28ba65419c97ed1efa3705a0a4",
+  "declaration_candidates": [
+   [
+    "regimes",
+    13
+   ],
+   [
+    "singleCount",
+    20
+   ],
+   [
+    "threePieces",
+    35
+   ],
+   [
+    "states",
+    108
+   ],
+   [
+    "temp",
+    111
+   ],
+   [
+    "flow",
+    112
+   ],
+   [
+    "recover",
+    113
+   ],
+   [
+    "peakEq",
+    114
+   ],
+   [
+    "difference",
+    116
+   ],
+   [
+    "reduction",
+    119
+   ],
+   [
+    "countTransfer",
+    135
+   ],
+   [
+    "posDiff",
+    141
+   ],
+   [
+    "negBranch",
+    149
+   ],
+   [
+    "bounds",
+    170
+   ],
+   [
+    "peakMono",
+    184
+   ],
+   [
+    "rising",
+    188
+   ],
+   [
+    "falling",
+    200
+   ],
+   [
+    "extremes",
+    212
+   ],
+   [
+    "classify",
+    236
+   ],
+   [
+    "height",
+    265
+   ],
+   [
+    "certified",
+    267
+   ],
+   [
+    "cell",
+    293
+   ],
+   [
+    "splitCell",
+    295
+   ],
+   [
+    "atPoint",
+    319
+   ],
+   [
+    "emptyCell",
+    328
+   ],
+   [
+    "oneCell",
+    332
+   ],
+   [
+    "closedCount",
+    358
+   ],
+   [
+    "reduceRational",
+    384
+   ]
+  ]
+ },
+ "LeanCAP/Columns.lean": {
+  "status": "withheld",
+  "sha256": "627027a382f38a9917f46463442c07b1a10d320a348810c70d8f5203a1bd9fb4",
+  "declaration_candidates": [
+   [
+    "emptyCell",
+    5
+   ],
+   [
+    "stored",
+    6
+   ],
+   [
+    "compressed",
+    7
+   ],
+   [
+    "compress_eq",
+    10
+   ],
+   [
+    "Cols",
+    23
+   ],
+   [
+    "colOK",
+    24
+   ],
+   [
+    "sparseRow",
+    26
+   ],
+   [
+    "sparseCheck",
+    32
+   ]
+  ]
+ },
+ "LeanCAP/Concave.lean": {
+  "status": "withheld",
+  "sha256": "f2cd16458c689ab50241c5745199ede1a213c32f647dbefef0914da03bc27c10",
+  "declaration_candidates": [
+   [
+    "ant",
+    5
+   ],
+   [
+    "upper",
+    11
+   ],
+   [
+    "da",
+    36
+   ],
+   [
+    "daa",
+    37
+   ],
+   [
+    "dp",
+    38
+   ],
+   [
+    "Aint",
+    39
+   ],
+   [
+    "Pint",
+    40
+   ],
+   [
+    "fall",
+    42
+   ],
+   [
+    "parabola",
+    54
+   ],
+   [
+    "edges",
+    64
+   ]
+  ]
+ },
+ "LeanCAP/Consequences.lean": {
+  "status": "withheld",
+  "sha256": "6040ce324fd2bfb6748cd795a3cf6dc0ea2a4733cb7c7bed308b42df3840522e",
+  "declaration_candidates": [
+   [
+    "TurnAt.null_line",
+    7
+   ],
+   [
+    "TurnAt.transverse",
+    13
+   ],
+   [
+    "TurnAt.nonzero",
+    20
+   ]
+  ]
+ },
+ "LeanCAP/Crossing.lean": {
+  "status": "withheld",
+  "sha256": "ced6d4144e88fd37a530f902d2a12270a44c8a3a21d6061f0909aa12fd5367f7",
+  "declaration_candidates": [
+   [
+    "Fiber",
+    10
+   ],
+   [
+    "Branch.count",
+    14
+   ]
+  ]
+ },
+ "LeanCAP/Cubic.lean": {
+  "status": "withheld",
+  "sha256": "3b6efd7809f92d762e205053ea29b22e162332c0a4d188de2bdb9f9bd0fae0fa",
+  "declaration_candidates": [
+   [
+    "f",
+    7
+   ],
+   [
+    "F",
+    8
+   ],
+   [
+    "P",
+    9
+   ],
+   [
+    "p",
+    10
+   ],
+   [
+    "update",
+    12
+   ],
+   [
+    "cert",
+    16
+   ],
+   [
+    "identify",
+    51
+   ],
+   [
+    "d",
+    60
+   ],
+   [
+    "df",
+    61
+   ],
+   [
+    "dd",
+    63
+   ],
+   [
+    "throughBoth",
+    68
+   ]
+  ]
+ },
+ "LeanCAP/Discovered.lean": {
+  "status": "withheld",
+  "sha256": "0c8e8c0ee0e6892478c33f9a0edce7283449d4eb49970a6a6e131222c9087698",
+  "declaration_candidates": [
+   [
+    "center",
+    6
+   ],
+   [
+    "F",
+    7
+   ],
+   [
+    "T",
+    8
+   ],
+   [
+    "row0",
+    9
+   ],
+   [
+    "row1",
+    11
+   ],
+   [
+    "rows",
+    13
+   ],
+   [
+    "bridge",
+    17
+   ],
+   [
+    "validated",
+    45
+   ]
+  ]
+ },
+ "LeanCAP/Dot.lean": {
+  "status": "withheld",
+  "sha256": "fa7a55729d6bdb7d2c34b735cc5597fc2ff490c64add1e2e02192f7bbafdb8c4",
+  "declaration_candidates": [
+   [
+    "dec",
+    7
+   ],
+   [
+    "center",
+    8
+   ],
+   [
+    "sys",
+    9
+   ],
+   [
+    "mat",
+    10
+   ],
+   [
+    "mat_apply",
+    14
+   ],
+   [
+    "all_true",
+    18
+   ],
+   [
+    "exact_ok",
+    21
+   ],
+   [
+    "sum_ok",
+    23
+   ],
+   [
+    "dot_ok",
+    33
+   ],
+   [
+    "mag_ok",
+    48
+   ],
+   [
+    "wide_ok",
+    57
+   ],
+   [
+    "box_ok",
+    65
+   ],
+   [
+    "jac_ok",
+    72
+   ]
+  ]
+ },
+ "LeanCAP/Dynamics.lean": {
+  "status": "withheld",
+  "sha256": "2da7e7960e33f09444753e808e8a8afa0d596ff4950eb562563de2447709affb",
+  "declaration_candidates": [
+   [
+    "response",
+    10
+   ],
+   [
+    "speed",
+    19
+   ],
+   [
+    "exchange",
+    24
+   ],
+   [
+    "fork",
+    46
+   ],
+   [
+    "fx",
+    79
+   ],
+   [
+    "fy",
+    82
+   ],
+   [
+    "radial",
+    86
+   ],
+   [
+    "crossing",
+    91
+   ],
+   [
+    "cycle",
+    114
+   ],
+   [
+    "trap",
+    144
+   ],
+   [
+    "isolated",
+    174
+   ],
+   [
+    "reducedExchange",
+    185
+   ],
+   [
+    "crossingRadius",
+    206
+   ],
+   [
+    "reducedFork",
+    217
+   ],
+   [
+    "mappedOrbit",
+    238
+   ],
+   [
+    "gateEffect",
+    276
+   ],
+   [
+    "publishedInputs",
+    285
+   ],
+   [
+    "returnHopf",
+    292
+   ],
+   [
+    "multiplier",
+    326
+   ],
+   [
+    "radialStability",
+    340
+   ],
+   [
+    "bootstrapDifference",
+    362
+   ],
+   [
+    "bootstrapLinearLimit",
+    369
+   ],
+   [
+    "iterateBound",
+    378
+   ],
+   [
+    "surfaceHopf",
+    396
+   ],
+   [
+    "encloseReturn",
+    422
+   ],
+   [
+    "transverseSpectrum",
+    448
+   ]
+  ]
+ },
+ "LeanCAP/Elimination.lean": {
+  "status": "withheld",
+  "sha256": "50b52d7ec5796a578d9bdaa361920e0e757495c928953ab0c7d9e476ae2d622f",
+  "declaration_candidates": [
+   [
+    "transfer",
+    7
+   ],
+   [
+    "consequence",
+    30
+   ],
+   [
+    "restricted",
+    36
+   ]
+  ]
+ },
+ "LeanCAP/Enclose.lean": {
+  "status": "withheld",
+  "sha256": "16f415784c7975c5cb5b658d43d8a5153dc60fda6c26830160883af165d24f7d",
+  "declaration_candidates": [
+   [
+    "Mat",
+    15
+   ],
+   [
+    "Eigen",
+    17
+   ],
+   [
+    "InBox",
+    20
+   ],
+   [
+    "radius",
+    22
+   ],
+   [
+    "disc",
+    25
+   ],
+   [
+    "Enclosed",
+    57
+   ],
+   [
+    "enclose",
+    61
+   ],
+   [
+    "witness",
+    72
+   ],
+   [
+    "exactSpectrum",
+    94
+   ]
+  ]
+ },
+ "LeanCAP/Enclosure.lean": {
+  "status": "withheld",
+  "sha256": "15d7def23c67aa0d9a3cd78f502ea37901ac9a2a7d944e0c624bd36e4918f943",
+  "declaration_candidates": [
+   [
+    "A",
+    8
+   ],
+   [
+    "q",
+    9
+   ],
+   [
+    "pack",
+    10
+   ],
+   [
+    "tilt",
+    11
+   ],
+   [
+    "aug",
+    12
+   ],
+   [
+    "Jd",
+    13
+   ],
+   [
+    "pack_le",
+    15
+   ],
+   [
+    "imported",
+    23
+   ],
+   [
+    "update",
+    26
+   ],
+   [
+    "contraction",
+    32
+   ],
+   [
+    "derivative",
+    52
+   ],
+   [
+    "uniform",
+    55
+   ]
+  ]
+ },
+ "LeanCAP/Engine.lean": {
+  "status": "withheld",
+  "sha256": "1cc9070853e87367d1b16a254508d8b69e8abbdbd7f9b45099c20b76c2892158",
+  "declaration_candidates": [
+   [
+    "box",
+    8
+   ],
+   [
+    "fold",
+    13
+   ]
+  ]
+ },
+ "LeanCAP/Example.lean": {
+  "status": "withheld",
+  "sha256": "bcdd0539700a894147fea06cb6fef2e8eff315f5f217b6c3b7d0164e268971f1",
+  "declaration_candidates": [
+   [
+    "F",
+    5
+   ],
+   [
+    "L",
+    6
+   ],
+   [
+    "P",
+    7
+   ],
+   [
+    "A",
+    8
+   ],
+   [
+    "p",
+    9
+   ],
+   [
+    "I",
+    10
+   ],
+   [
+    "update",
+    11
+   ],
+   [
+    "cert",
+    14
+   ],
+   [
+    "parabola",
+    46
+   ]
+  ]
+ },
+ "LeanCAP/Fixed.lean": {
+  "status": "withheld",
+  "sha256": "ec19f2946ab22eac93437bd48fc33b4027ddf52e9fb0b4210353b1b1e0517c1b",
+  "declaration_candidates": [
+   [
+    "D",
+    6
+   ],
+   [
+    "K",
+    7
+   ],
+   [
+    "Box",
+    8
+   ],
+   [
+    "point",
+    13
+   ],
+   [
+    "ratio",
+    14
+   ],
+   [
+    "add",
+    15
+   ],
+   [
+    "neg",
+    16
+   ],
+   [
+    "sub",
+    17
+   ],
+   [
+    "mul",
+    18
+   ],
+   [
+    "squareN",
+    21
+   ],
+   [
+    "small",
+    24
+   ],
+   [
+    "exp",
+    25
+   ],
+   [
+    "safe",
+    26
+   ],
+   [
+    "val",
+    30
+   ],
+   [
+    "Holds",
+    31
+   ],
+   [
+    "dp",
+    32
+   ],
+   [
+    "kp",
+    33
+   ],
+   [
+    "rounded",
+    34
+   ],
+   [
+    "rat",
+    41
+   ],
+   [
+    "pt",
+    49
+   ],
+   [
+    "Holds.add",
+    53
+   ],
+   [
+    "Holds.sub",
+    55
+   ],
+   [
+    "Holds.mul",
+    61
+   ],
+   [
+    "squaring",
+    74
+   ],
+   [
+    "Holds.exp",
+    82
+   ]
+  ]
+ },
+ "LeanCAP/Fold.lean": {
+  "status": "withheld",
+  "sha256": "60b1f712a535d69a7b8da370dcfcf76b8307099bb347aa8048e904aa5dd70bda",
+  "declaration_candidates": [
+   [
+    "Fold",
+    10
+   ],
+   [
+    "quantitativeFold",
+    18
+   ]
+  ]
+ },
+ "LeanCAP/FoldData.lean": {
+  "status": "withheld",
+  "sha256": "a460702c44174c8e353ad2d9624ebfb93edf434ffbef7c3bc91cb8bdc1051ef7",
+  "declaration_candidates": [
+   [
+    "center",
+    6
+   ],
+   [
+    "F",
+    7
+   ],
+   [
+    "T",
+    8
+   ],
+   [
+    "row0",
+    9
+   ],
+   [
+    "row1",
+    11
+   ],
+   [
+    "rows",
+    13
+   ],
+   [
+    "bridge",
+    17
+   ],
+   [
+    "validated",
+    45
+   ]
+  ]
+ },
+ "LeanCAP/Found3.lean": {
+  "status": "withheld",
+  "sha256": "e1cbe7639df764269c844e1d24b7dc84fa9e3567b5982d8dde19115d99a5df0e",
+  "declaration_candidates": [
+   [
+    "center",
+    6
+   ],
+   [
+    "F",
+    7
+   ],
+   [
+    "T",
+    8
+   ],
+   [
+    "row0",
+    9
+   ],
+   [
+    "row1",
+    11
+   ],
+   [
+    "row2",
+    13
+   ],
+   [
+    "rows",
+    15
+   ],
+   [
+    "bridge",
+    20
+   ],
+   [
+    "validated",
+    58
+   ]
+  ]
+ },
+ "LeanCAP/Fredholm.lean": {
+  "status": "withheld",
+  "sha256": "ce3fb1a77e16f4789e734efc817a47b3468324b140fc3a10c741223697ec7c4a",
+  "declaration_candidates": [
+   [
+    "SimpleData",
+    9
+   ],
+   [
+    "SimpleData.project",
+    21
+   ],
+   [
+    "SimpleData.border",
+    26
+   ],
+   [
+    "fredholmFold",
+    57
+   ]
+  ]
+ },
+ "LeanCAP/FullFold.lean": {
+  "status": "withheld",
+  "sha256": "1e366b804237c712f3ab5cded33626dd3e451384b832669b343eef76dbc1bc55",
+  "declaration_candidates": [
+   [
+    "fullFold",
+    7
+   ]
+  ]
+ },
+ "LeanCAP/Generated.lean": {
+  "status": "withheld",
+  "sha256": "5d036eb4915a87a3f84a36fc1e214a1927312d05a9a5402f9fa2bfcc40e69de5",
+  "declaration_candidates": [
+   [
+    "left",
+    5
+   ],
+   [
+    "leftPrevious",
+    8
+   ],
+   [
+    "right",
+    11
+   ],
+   [
+    "rightPrevious",
+    14
+   ],
+   [
+    "validated",
+    17
+   ]
+  ]
+ },
+ "LeanCAP/Geometry.lean": {
+  "status": "withheld",
+  "sha256": "861133616d907f9850aacf7a426e6c44a1352e1a970e46f38f701b041308e78b",
+  "declaration_candidates": [
+   [
+    "E",
+    5
+   ],
+   [
+    "X",
+    6
+   ],
+   [
+    "Y",
+    7
+   ],
+   [
+    "v",
+    8
+   ],
+   [
+    "F",
+    9
+   ],
+   [
+    "H",
+    10
+   ],
+   [
+    "J",
+    11
+   ],
+   [
+    "smooth",
+    14
+   ],
+   [
+    "jac",
+    16
+   ],
+   [
+    "baseJac",
+    21
+   ],
+   [
+    "hessian",
+    24
+   ],
+   [
+    "data",
+    41
+   ]
+  ]
+ },
+ "LeanCAP/GlobalBratu.lean": {
+  "status": "withheld",
+  "sha256": "65d19f140de2f5fc9312a7668501db6f5fac0906f621b288000d8994e307097d",
+  "declaration_candidates": [
+   [
+    "support",
+    7
+   ],
+   [
+    "trap",
+    17
+   ],
+   [
+    "allRoots",
+    44
+   ],
+   [
+    "globalFold",
+    54
+   ]
+  ]
+ },
+ "LeanCAP/GraphCount.lean": {
+  "status": "withheld",
+  "sha256": "84e36b71f88a6579b3ea63941dc8bbf1e799c85fb148457c3045df481afd5ccf",
+  "declaration_candidates": [
+   [
+    "critical_of_turn",
+    11
+   ],
+   [
+    "exhaust",
+    34
+   ]
+  ]
+ },
+ "LeanCAP/Grid.lean": {
+  "status": "withheld",
+  "sha256": "dceb2f0d0684b0193ccd2164fca1e41de093d18b139c8cb9be484dfd49ba0d07",
+  "declaration_candidates": [
+   [
+    "stencil16",
+    4
+   ],
+   [
+    "eq16",
+    9
+   ],
+   [
+    "null16",
+    12
+   ],
+   [
+    "grid",
+    15
+   ]
+  ]
+ },
+ "LeanCAP/GridCheck.lean": {
+  "status": "withheld",
+  "sha256": "992edbe61dd211795e25b8854d8d795b6a1f183e5893429ff2ee2b362fd7369c",
+  "declaration_candidates": [
+   [
+    "verified",
+    4
+   ]
+  ]
+ },
+ "LeanCAP/GridMaximum.lean": {
+  "status": "withheld",
+  "sha256": "71392c0f20324e4de5ee595f9cf6618e1cead163ce93c6246ab77d91fa7b692f",
+  "declaration_candidates": [
+   [
+    "prev",
+    6
+   ],
+   [
+    "next",
+    7
+   ],
+   [
+    "lap",
+    8
+   ],
+   [
+    "state",
+    9
+   ],
+   [
+    "sol",
+    10
+   ],
+   [
+    "cross",
+    12
+   ],
+   [
+    "green",
+    21
+   ],
+   [
+    "top",
+    34
+   ],
+   [
+    "equations",
+    70
+   ],
+   [
+    "maximum32",
+    86
+   ]
+  ]
+ },
+ "LeanCAP/Implicit.lean": {
+  "status": "withheld",
+  "sha256": "63905ab5146173f578ab7a1e950a6983df1cf69b60f3a3108eec2aa1128fa3b4",
+  "declaration_candidates": [
+   [
+    "Plane",
+    5
+   ],
+   [
+    "X",
+    6
+   ],
+   [
+    "Y",
+    7
+   ],
+   [
+    "eqn",
+    8
+   ],
+   [
+    "axis",
+    9
+   ],
+   [
+    "pre",
+    10
+   ],
+   [
+    "g",
+    12
+   ],
+   [
+    "center",
+    13
+   ],
+   [
+    "Check",
+    15
+   ],
+   [
+    "correction",
+    27
+   ],
+   [
+    "Check.tube",
+    33
+   ],
+   [
+    "Trace",
+    76
+   ],
+   [
+    "Check.run",
+    83
+   ]
+  ]
+ },
+ "LeanCAP/Ingestion.lean": {
+  "status": "withheld",
+  "sha256": "05bbe86eaec5ff0d3de79bf9ec46b237af3c7262ec68a1f6d8a8e894ba50c86b",
+  "declaration_candidates": [
+   [
+    "E",
+    4
+   ],
+   [
+    "value",
+    11
+   ],
+   [
+    "tangent",
+    18
+   ],
+   [
+    "sound",
+    25
+   ],
+   [
+    "digits",
+    35
+   ],
+   [
+    "natural",
+    40
+   ],
+   [
+    "integer",
+    44
+   ],
+   [
+    "read",
+    49
+   ],
+   [
+    "imported",
+    65
+   ]
+  ]
+ },
+ "LeanCAP/Interval.lean": {
+  "status": "withheld",
+  "sha256": "86e648ce93dd2be037440ed493bb2dd6915c7f1a2b8b7ea43ba8345419931b70",
+  "declaration_candidates": [
+   [
+    "Interval",
+    5
+   ],
+   [
+    "Has",
+    10
+   ],
+   [
+    "point",
+    11
+   ],
+   [
+    "plus",
+    12
+   ],
+   [
+    "times",
+    13
+   ],
+   [
+    "exponential",
+    16
+   ],
+   [
+    "exactPoint",
+    18
+   ],
+   [
+    "Has.plus",
+    20
+   ],
+   [
+    "Has.exponential",
+    23
+   ],
+   [
+    "Has.scale",
+    26
+   ],
+   [
+    "Has.times",
+    34
+   ]
+  ]
+ },
+ "LeanCAP/Inverse.lean": {
+  "status": "withheld",
+  "sha256": "981001eb1611a4aa191f7f099d6b6b6e196c73deeb3ffd26ea9da9d6a129dc75",
+  "declaration_candidates": [
+   [
+    "invert",
+    8
+   ],
+   [
+    "inverseBound",
+    13
+   ]
+  ]
+ },
+ "LeanCAP/Jet.lean": {
+  "status": "withheld",
+  "sha256": "e3a96bb0546cb795db9df6966ad032d5b4879b01c11cfdae0aa3cf871c67d81f",
+  "declaration_candidates": [
+   [
+    "Formula",
+    5
+   ],
+   [
+    "Space",
+    14
+   ],
+   [
+    "eval",
+    16
+   ],
+   [
+    "enclose",
+    23
+   ],
+   [
+    "diff",
+    30
+   ],
+   [
+    "encloses",
+    37
+   ],
+   [
+    "smooth",
+    46
+   ],
+   [
+    "deriv",
+    54
+   ],
+   [
+    "second",
+    76
+   ],
+   [
+    "jet",
+    85
+   ],
+   [
+    "axis",
+    93
+   ],
+   [
+    "system",
+    95
+   ]
+  ]
+ },
+ "LeanCAP/JetTests.lean": {
+  "status": "withheld",
+  "sha256": "1d28dc819361bc946fce504c4c9b389767e473ae947797c098f2c416cc92dd8b",
+  "declaration_candidates": [
+   [
+    "row",
+    10
+   ],
+   [
+    "row_eq",
+    13
+   ],
+   [
+    "row_bounds",
+    17
+   ],
+   [
+    "critical_row",
+    27
+   ],
+   [
+    "test",
+    39
+   ],
+   [
+    "box",
+    40
+   ],
+   [
+    "mixed",
+    41
+   ]
+  ]
+ },
+ "LeanCAP/Located.lean": {
+  "status": "withheld",
+  "sha256": "f88c7d2e057507d8c9bf9d9523af3e322ae1ec2e6b937b42e88ec30adee73a2a",
+  "declaration_candidates": [
+   [
+    "bounds",
+    6
+   ],
+   [
+    "located",
+    10
+   ],
+   [
+    "autoFold",
+    23
+   ]
+  ]
+ },
+ "LeanCAP/Location.lean": {
+  "status": "withheld",
+  "sha256": "c3a8d0e6fa434aa3a7f0c663f40441b37c9b382ba3779956932e88f9c08df789",
+  "declaration_candidates": [
+   [
+    "lo",
+    6
+   ],
+   [
+    "hi",
+    7
+   ],
+   [
+    "location",
+    9
+   ]
+  ]
+ },
+ "LeanCAP/Maximum.lean": {
+  "status": "withheld",
+  "sha256": "303ba5b8a31a0ab7cd8b711f892346788d8833ab8f13c9d8c50a06e2101074a6",
+  "declaration_candidates": [
+   [
+    "X",
+    6
+   ],
+   [
+    "prev",
+    7
+   ],
+   [
+    "next",
+    8
+   ],
+   [
+    "lap",
+    9
+   ],
+   [
+    "state",
+    10
+   ],
+   [
+    "sol",
+    11
+   ],
+   [
+    "cross",
+    13
+   ],
+   [
+    "green",
+    22
+   ],
+   [
+    "sol_iff",
+    33
+   ],
+   [
+    "nv",
+    41
+   ],
+   [
+    "null_eq",
+    42
+   ],
+   [
+    "positive",
+    51
+   ]
+  ]
+ },
+ "LeanCAP/Mixed.lean": {
+  "status": "withheld",
+  "sha256": "5159941a6cd48510b6820d09f225c078b6d236822e7d220ce61577dbb8d1d51f",
+  "declaration_candidates": [
+   [
+    "center",
+    6
+   ],
+   [
+    "F",
+    7
+   ],
+   [
+    "T",
+    8
+   ],
+   [
+    "row0",
+    9
+   ],
+   [
+    "row1",
+    11
+   ],
+   [
+    "row2",
+    13
+   ],
+   [
+    "rows",
+    15
+   ],
+   [
+    "bridge",
+    20
+   ],
+   [
+    "validated",
+    58
+   ]
+  ]
+ },
+ "LeanCAP/Models.lean": {
+  "status": "withheld",
+  "sha256": "2c783f38ab2c30991c741964416014dd16639aab745e930c5ccce96f4048174b",
+  "declaration_candidates": [
+   [
+    "cubic",
+    5
+   ],
+   [
+    "bratu",
+    11
+   ]
+  ]
+ },
+ "LeanCAP/NormalForms.lean": {
+  "status": "withheld",
+  "sha256": "3305e950784d5b6cd5aa0810a2898022b2ee168f116bcbe37d0f384344d504d0",
+  "declaration_candidates": [
+   [
+    "TC",
+    9
+   ],
+   [
+    "transcritical",
+    15
+   ],
+   [
+    "PF",
+    34
+   ],
+   [
+    "pitchfork",
+    41
+   ],
+   [
+    "Hopf",
+    75
+   ],
+   [
+    "hopf",
+    88
+   ]
+  ]
+ },
+ "LeanCAP/Pack.lean": {
+  "status": "withheld",
+  "sha256": "4f95f42c173a1c2ea389fa5d901953ec13b70e07fca7b3295c72a5dfbf09521d",
+  "declaration_candidates": [
+   [
+    "size",
+    8
+   ],
+   [
+    "left",
+    9
+   ],
+   [
+    "right",
+    10
+   ],
+   [
+    "par",
+    11
+   ],
+   [
+    "base",
+    12
+   ],
+   [
+    "vel",
+    15
+   ],
+   [
+    "unpack",
+    18
+   ],
+   [
+    "basel",
+    22
+   ],
+   [
+    "vell",
+    24
+   ],
+   [
+    "basep",
+    26
+   ],
+   [
+    "velp",
+    28
+   ],
+   [
+    "bij",
+    30
+   ],
+   [
+    "pack_lift",
+    48
+   ]
+  ]
+ },
+ "LeanCAP/Peak.lean": {
+  "status": "withheld",
+  "sha256": "c67a79608a8929b34ca0213758df712494db268cac0939493c3593ef7aacf806",
+  "declaration_candidates": [
+   [
+    "feasible",
+    5
+   ],
+   [
+    "low",
+    7
+   ],
+   [
+    "critical",
+    13
+   ],
+   [
+    "noThree",
+    43
+   ],
+   [
+    "roots",
+    52
+   ],
+   [
+    "two",
+    54
+   ]
+  ]
+ },
+ "LeanCAP/Polynomial.lean": {
+  "status": "withheld",
+  "sha256": "d83c6b84e830e8173cf208f542766edd7d115cb097e521c89781de9ecb2cc1fd",
+  "declaration_candidates": [
+   [
+    "poly",
+    6
+   ],
+   [
+    "slopeAt",
+    7
+   ],
+   [
+    "polyCheck",
+    9
+   ],
+   [
+    "polyRun",
+    33
+   ]
+  ]
+ },
+ "LeanCAP/RDCells.lean": {
+  "status": "withheld",
+  "sha256": "cf762696e07de3bb1b5575c8120577c19f6cd5499d406684a540045a80a12755",
+  "declaration_candidates": [
+   [
+    "agree",
+    6
+   ],
+   [
+    "c0",
+    8
+   ],
+   [
+    "c1",
+    9
+   ],
+   [
+    "c2",
+    10
+   ],
+   [
+    "c3",
+    11
+   ],
+   [
+    "c4",
+    12
+   ],
+   [
+    "c5",
+    13
+   ],
+   [
+    "c6",
+    14
+   ],
+   [
+    "c7",
+    15
+   ],
+   [
+    "c8",
+    16
+   ],
+   [
+    "c9",
+    17
+   ],
+   [
+    "c10",
+    18
+   ],
+   [
+    "c11",
+    19
+   ],
+   [
+    "c12",
+    20
+   ],
+   [
+    "c13",
+    21
+   ],
+   [
+    "c14",
+    22
+   ],
+   [
+    "c15",
+    23
+   ],
+   [
+    "c16",
+    24
+   ],
+   [
+    "c17",
+    25
+   ],
+   [
+    "c18",
+    26
+   ],
+   [
+    "c19",
+    27
+   ],
+   [
+    "c20",
+    28
+   ],
+   [
+    "cells",
+    29
+   ]
+  ]
+ },
+ "LeanCAP/RDData.lean": {
+  "status": "withheld",
+  "sha256": "7676f5492d638f03728279ca485d1bc7dc417fb79c0a346af2bea52630979f95",
+  "declaration_candidates": [
+   [
+    "b0",
+    5
+   ],
+   [
+    "b1",
+    6
+   ],
+   [
+    "b2",
+    7
+   ],
+   [
+    "b3",
+    8
+   ],
+   [
+    "b4",
+    9
+   ],
+   [
+    "b5",
+    10
+   ],
+   [
+    "b6",
+    11
+   ],
+   [
+    "b7",
+    12
+   ],
+   [
+    "b8",
+    13
+   ],
+   [
+    "b9",
+    14
+   ],
+   [
+    "b10",
+    15
+   ],
+   [
+    "b11",
+    16
+   ],
+   [
+    "b12",
+    17
+   ],
+   [
+    "b13",
+    18
+   ],
+   [
+    "b14",
+    19
+   ],
+   [
+    "b15",
+    20
+   ],
+   [
+    "b16",
+    21
+   ],
+   [
+    "b17",
+    22
+   ],
+   [
+    "b18",
+    23
+   ],
+   [
+    "b19",
+    24
+   ],
+   [
+    "b20",
+    25
+   ],
+   [
+    "data",
+    26
+   ]
+  ]
+ },
+ "LeanCAP/RDFold.lean": {
+  "status": "withheld",
+  "sha256": "f42386c5338d835bf22ef6de1413d929a98426a1bbd7e53adcc9dff549b58a31",
+  "declaration_candidates": [
+   [
+    "checked",
+    8
+   ],
+   [
+    "enclosure",
+    11
+   ],
+   [
+    "fold",
+    14
+   ]
+  ]
+ },
+ "LeanCAP/RDRows.lean": {
+  "status": "withheld",
+  "sha256": "c8f614e8e44b45948fef3a94c5d5cffe73e697ad62f9b6649cd2c1c62e608650",
+  "declaration_candidates": [
+   [
+    "pattern_ok",
+    7
+   ],
+   [
+    "r0",
+    8
+   ],
+   [
+    "r1",
+    9
+   ],
+   [
+    "r2",
+    10
+   ],
+   [
+    "r3",
+    11
+   ],
+   [
+    "r4",
+    12
+   ],
+   [
+    "r5",
+    13
+   ],
+   [
+    "r6",
+    14
+   ],
+   [
+    "r7",
+    15
+   ],
+   [
+    "r8",
+    16
+   ],
+   [
+    "r9",
+    17
+   ],
+   [
+    "r10",
+    18
+   ],
+   [
+    "r11",
+    19
+   ],
+   [
+    "r12",
+    20
+   ],
+   [
+    "r13",
+    21
+   ],
+   [
+    "r14",
+    22
+   ],
+   [
+    "r15",
+    23
+   ],
+   [
+    "r16",
+    24
+   ],
+   [
+    "r17",
+    25
+   ],
+   [
+    "r18",
+    26
+   ],
+   [
+    "r19",
+    27
+   ],
+   [
+    "r20",
+    28
+   ],
+   [
+    "rows",
+    29
+   ]
+  ]
+ },
+ "LeanCAP/RDTable.lean": {
+  "status": "withheld",
+  "sha256": "5f1e0e644707b7850ed7d6debe344478f908312b8ee379d1760897ac37f48661",
+  "declaration_candidates": [
+   [
+    "vals",
+    5
+   ],
+   [
+    "j0",
+    6
+   ],
+   [
+    "j1",
+    12
+   ],
+   [
+    "j2",
+    19
+   ],
+   [
+    "j3",
+    26
+   ],
+   [
+    "j4",
+    33
+   ],
+   [
+    "j5",
+    39
+   ],
+   [
+    "j6",
+    44
+   ],
+   [
+    "j7",
+    50
+   ],
+   [
+    "j8",
+    56
+   ],
+   [
+    "j9",
+    62
+   ],
+   [
+    "j10",
+    67
+   ],
+   [
+    "j11",
+    76
+   ],
+   [
+    "j12",
+    87
+   ],
+   [
+    "j13",
+    98
+   ],
+   [
+    "j14",
+    109
+   ],
+   [
+    "j15",
+    118
+   ],
+   [
+    "j16",
+    126
+   ],
+   [
+    "j17",
+    136
+   ],
+   [
+    "j18",
+    146
+   ],
+   [
+    "j19",
+    156
+   ],
+   [
+    "j20",
+    164
+   ],
+   [
+    "J",
+    167
+   ],
+   [
+    "cols",
+    168
+   ]
+  ]
+ },
+ "LeanCAP/Reaction.lean": {
+  "status": "withheld",
+  "sha256": "d54098bc5bfaff0f2285f6001206de71871e858dafcc1f01bba7047c995d7f00",
+  "declaration_candidates": [
+   [
+    "field",
+    5
+   ],
+   [
+    "u",
+    6
+   ],
+   [
+    "v",
+    7
+   ],
+   [
+    "lap",
+    9
+   ],
+   [
+    "model",
+    14
+   ],
+   [
+    "grid",
+    24
+   ]
+  ]
+ },
+ "LeanCAP/Rectangular.lean": {
+  "status": "withheld",
+  "sha256": "2a94c68966cf6ad3c0d2d2fb8b34d1f5cdc264704b07c1c0fbd84335e15554ab",
+  "declaration_candidates": [
+   [
+    "center",
+    6
+   ],
+   [
+    "F",
+    7
+   ],
+   [
+    "T",
+    8
+   ],
+   [
+    "row0",
+    9
+   ],
+   [
+    "row1",
+    11
+   ],
+   [
+    "rows",
+    13
+   ],
+   [
+    "bounds",
+    17
+   ]
+  ]
+ },
+ "LeanCAP/Regular.lean": {
+  "status": "withheld",
+  "sha256": "01463dd402999cb8839df3df66a12a7e89038fa92efbb1ec98f6be910e93afab",
+  "declaration_candidates": [
+   [
+    "nonsingular",
+    10
+   ],
+   [
+    "regularZero",
+    27
+   ]
+  ]
+ },
+ "LeanCAP/Robust.lean": {
+  "status": "withheld",
+  "sha256": "e928b137ffaeabe74db1e62bff65ad9e79aeeeba0f3b3fcdb3231a7921c185e6",
+  "declaration_candidates": [
+   [
+    "cubicBox",
+    9
+   ],
+   [
+    "cubicGrowth",
+    17
+   ],
+   [
+    "separatedGrowth",
+    24
+   ],
+   [
+    "quietBox",
+    36
+   ],
+   [
+    "lorenz",
+    42
+   ],
+   [
+    "lorenzOrigin",
+    47
+   ]
+  ]
+ },
+ "LeanCAP/Rows.lean": {
+  "status": "withheld",
+  "sha256": "f92dd53b0544fad9a67024fc77891251e6c04e409eba1ce4f7d916e3a3b5caa7",
+  "declaration_candidates": [
+   [
+    "row0",
+    7
+   ],
+   [
+    "row1",
+    8
+   ],
+   [
+    "row2",
+    9
+   ],
+   [
+    "row3",
+    10
+   ],
+   [
+    "row4",
+    11
+   ],
+   [
+    "row5",
+    12
+   ],
+   [
+    "row6",
+    13
+   ],
+   [
+    "row7",
+    14
+   ],
+   [
+    "row8",
+    15
+   ],
+   [
+    "row9",
+    16
+   ],
+   [
+    "row10",
+    17
+   ],
+   [
+    "row11",
+    18
+   ],
+   [
+    "row12",
+    19
+   ],
+   [
+    "row13",
+    20
+   ],
+   [
+    "row14",
+    21
+   ],
+   [
+    "row15",
+    22
+   ],
+   [
+    "row16",
+    23
+   ],
+   [
+    "row17",
+    24
+   ],
+   [
+    "row18",
+    25
+   ],
+   [
+    "row19",
+    26
+   ],
+   [
+    "row20",
+    27
+   ],
+   [
+    "row21",
+    28
+   ],
+   [
+    "row22",
+    29
+   ],
+   [
+    "row23",
+    30
+   ],
+   [
+    "row24",
+    31
+   ],
+   [
+    "row25",
+    32
+   ],
+   [
+    "row26",
+    33
+   ],
+   [
+    "row27",
+    34
+   ],
+   [
+    "row28",
+    35
+   ],
+   [
+    "row29",
+    36
+   ],
+   [
+    "row30",
+    37
+   ],
+   [
+    "row31",
+    38
+   ],
+   [
+    "row32",
+    39
+   ],
+   [
+    "rows",
+    40
+   ]
+  ]
+ },
+ "LeanCAP/Run.lean": {
+  "status": "withheld",
+  "sha256": "010033bd3ddb9d9dec3c51587091186e805e91e0427737cb5cc7e9ecf7b7b92c",
+  "declaration_candidates": [
+   [
+    "Accepted",
+    9
+   ],
+   [
+    "select",
+    13
+   ],
+   [
+    "Plan",
+    20
+   ],
+   [
+    "Plan.atStep",
+    36
+   ],
+   [
+    "Segment",
+    38
+   ],
+   [
+    "continueN",
+    44
+   ]
+  ]
+ },
+ "LeanCAP/Section.lean": {
+  "status": "withheld",
+  "sha256": "fe53c52ba78725d0c49cc0b3ced229cffbe379522737f31f084e5d1158421c97",
+  "declaration_candidates": [
+   [
+    "Piece",
+    5
+   ],
+   [
+    "shifted",
+    9
+   ],
+   [
+    "test",
+    11
+   ],
+   [
+    "link",
+    16
+   ],
+   [
+    "chain",
+    19
+   ],
+   [
+    "target",
+    24
+   ],
+   [
+    "span",
+    25
+   ],
+   [
+    "inBox",
+    26
+   ],
+   [
+    "estimates",
+    28
+   ]
+  ]
+ },
+ "LeanCAP/Shoot.lean": {
+  "status": "withheld",
+  "sha256": "bc635895dc16cff94607a8634cbbcb1aab68817b1eba2f24ee349e957654fc94",
+  "declaration_candidates": [
+   [
+    "step",
+    6
+   ],
+   [
+    "shoot",
+    12
+   ],
+   [
+    "R",
+    17
+   ],
+   [
+    "V",
+    18
+   ],
+   [
+    "W",
+    19
+   ],
+   [
+    "Z",
+    20
+   ],
+   [
+    "continuousU",
+    22
+   ],
+   [
+    "derivatives",
+    30
+   ],
+   [
+    "Interior",
+    51
+   ],
+   [
+    "stencil",
+    54
+   ],
+   [
+    "unique",
+    59
+   ]
+  ]
+ },
+ "LeanCAP/SmallFold.lean": {
+  "status": "withheld",
+  "sha256": "649923eaf204b36c646672ca20501faaf5ac42b6eba3bf1c4d45b2fe701331ab",
+  "declaration_candidates": [
+   [
+    "parabola",
+    5
+   ],
+   [
+    "smallData",
+    7
+   ],
+   [
+    "small_ok",
+    12
+   ],
+   [
+    "small_fold",
+    13
+   ]
+  ]
+ },
+ "LeanCAP/Sparse.lean": {
+  "status": "withheld",
+  "sha256": "0cf468de4c44bb318a4a7b08b8b4d8e77e3defd2e089b70223a399c7ba2008e5",
+  "declaration_candidates": [
+   [
+    "Code",
+    5
+   ],
+   [
+    "real",
+    15
+   ],
+   [
+    "deps",
+    22
+   ],
+   [
+    "partialAt",
+    28
+   ],
+   [
+    "box",
+    35
+   ],
+   [
+    "sound",
+    42
+   ],
+   [
+    "real_partial",
+    63
+   ],
+   [
+    "omitted",
+    71
+   ],
+   [
+    "support",
+    84
+   ],
+   [
+    "row",
+    86
+   ],
+   [
+    "jacobian",
+    89
+   ],
+   [
+    "jacobianRows",
+    102
+   ]
+  ]
+ },
+ "LeanCAP/SparseTest.lean": {
+  "status": "withheld",
+  "sha256": "924df5248be04bbb40f841afd46a7bd477f4769068a8f8d8b37f68a72534f7ad",
+  "declaration_candidates": [
+   [
+    "bratuRow",
+    4
+   ],
+   [
+    "pattern16",
+    11
+   ],
+   [
+    "entries",
+    12
+   ],
+   [
+    "smoke",
+    14
+   ],
+   [
+    "rejected",
+    17
+   ]
+  ]
+ },
+ "LeanCAP/Spectral.lean": {
+  "status": "withheld",
+  "sha256": "a53dbbab63504c149f0b04f58313b3b050b392ca4789d32043bdde8c69708c0f",
+  "declaration_candidates": [
+   [
+    "Quiet",
+    15
+   ],
+   [
+    "Stable",
+    16
+   ],
+   [
+    "quad",
+    17
+   ],
+   [
+    "cubic",
+    18
+   ],
+   [
+    "parts",
+    20
+   ],
+   [
+    "quadratic",
+    27
+   ],
+   [
+    "quadraticStrict",
+    51
+   ],
+   [
+    "crossing",
+    60
+   ],
+   [
+    "hurwitz",
+    77
+   ],
+   [
+    "Growing",
+    119
+   ],
+   [
+    "growth",
+    121
+   ],
+   [
+    "cubicStrict",
+    126
+   ],
+   [
+    "det2",
+    143
+   ],
+   [
+    "det3",
+    146
+   ],
+   [
+    "shift",
+    149
+   ]
+  ]
+ },
+ "LeanCAP/Stencil.lean": {
+  "status": "withheld",
+  "sha256": "3d58869760283e3e8dc9e8d3c1b9bf53981f8267938372e19b45aa8bb5135326",
+  "declaration_candidates": [
+   [
+    "Node",
+    5
+   ],
+   [
+    "State",
+    13
+   ],
+   [
+    "advance",
+    19
+   ],
+   [
+    "scan",
+    29
+   ],
+   [
+    "an",
+    34
+   ],
+   [
+    "pn",
+    35
+   ],
+   [
+    "den",
+    36
+   ],
+   [
+    "around",
+    37
+   ],
+   [
+    "center",
+    38
+   ],
+   [
+    "wide",
+    39
+   ],
+   [
+    "bounded",
+    40
+   ],
+   [
+    "tiny",
+    41
+   ],
+   [
+    "centerOK",
+    43
+   ],
+   [
+    "wideOK",
+    44
+   ]
+  ]
+ },
+ "LeanCAP/Stitch.lean": {
+  "status": "withheld",
+  "sha256": "c4cda13d31eef65236fd7470946ccf75aa1e4572c3e59dbb2ddbbd9709b7b670",
+  "declaration_candidates": [
+   [
+    "finish",
+    7
+   ],
+   [
+    "Covers",
+    11
+   ],
+   [
+    "Covers.inj",
+    17
+   ],
+   [
+    "joinBox",
+    22
+   ],
+   [
+    "Tracks.copy",
+    38
+   ],
+   [
+    "stitch",
+    41
+   ]
+  ]
+ },
+ "LeanCAP/Strict.lean": {
+  "status": "withheld",
+  "sha256": "15b9f8593497e1a5cd1d1eedb4d1c37bc377d5c319c509c675957fd211f19d48",
+  "declaration_candidates": [
+   [
+    "top",
+    5
+   ],
+   [
+    "maximum",
+    41
+   ]
+  ]
+ },
+ "LeanCAP/System.lean": {
+  "status": "withheld",
+  "sha256": "92275e7f652c7f1bfe0479a63ad448ed3dc2c5b70abd4de438f512d1eac198b4",
+  "declaration_candidates": [
+   [
+    "op",
+    6
+   ],
+   [
+    "verify",
+    27
+   ]
+  ]
+ },
+ "LeanCAP/Table.lean": {
+  "status": "withheld",
+  "sha256": "eefb104ce41447630a3fec7686134c7d61be89e28bfd9cdc97829b714ee7015e",
+  "declaration_candidates": [
+   [
+    "values",
+    4
+   ],
+   [
+    "J0",
+    5
+   ],
+   [
+    "J1",
+    10
+   ],
+   [
+    "J2",
+    16
+   ],
+   [
+    "J3",
+    22
+   ],
+   [
+    "J4",
+    28
+   ],
+   [
+    "J5",
+    34
+   ],
+   [
+    "J6",
+    40
+   ],
+   [
+    "J7",
+    46
+   ],
+   [
+    "J8",
+    52
+   ],
+   [
+    "J9",
+    58
+   ],
+   [
+    "J10",
+    64
+   ],
+   [
+    "J11",
+    70
+   ],
+   [
+    "J12",
+    76
+   ],
+   [
+    "J13",
+    82
+   ],
+   [
+    "J14",
+    88
+   ],
+   [
+    "J15",
+    94
+   ],
+   [
+    "J16",
+    99
+   ],
+   [
+    "J17",
+    105
+   ],
+   [
+    "J18",
+    112
+   ],
+   [
+    "J19",
+    119
+   ],
+   [
+    "J20",
+    126
+   ],
+   [
+    "J21",
+    133
+   ],
+   [
+    "J22",
+    140
+   ],
+   [
+    "J23",
+    147
+   ],
+   [
+    "J24",
+    154
+   ],
+   [
+    "J25",
+    161
+   ],
+   [
+    "J26",
+    168
+   ],
+   [
+    "J27",
+    175
+   ],
+   [
+    "J28",
+    182
+   ],
+   [
+    "J29",
+    189
+   ],
+   [
+    "J30",
+    196
+   ],
+   [
+    "J31",
+    203
+   ],
+   [
+    "J32",
+    209
+   ],
+   [
+    "slopes",
+    212
+   ]
+  ]
+ },
+ "LeanCAP/Through.lean": {
+  "status": "withheld",
+  "sha256": "5c788f3cdd1f35c849a776adb4fe92d9fa9eaedd9b4355f213da118f1515ed11",
+  "declaration_candidates": [
+   [
+    "xBox",
+    7
+   ],
+   [
+    "phaseBox",
+    8
+   ],
+   [
+    "computed",
+    12
+   ],
+   [
+    "bracket",
+    13
+   ],
+   [
+    "inclusion",
+    14
+   ],
+   [
+    "contained",
+    17
+   ],
+   [
+    "sectionEq",
+    39
+   ],
+   [
+    "through",
+    54
+   ]
+  ]
+ },
+ "LeanCAP/Track.lean": {
+  "status": "withheld",
+  "sha256": "81e37e97c4811a06d9a486bd20d0963bebeefb04ce63fe4ceb76cdc34c40a7bb",
+  "declaration_candidates": [
+   [
+    "Chart",
+    5
+   ],
+   [
+    "First",
+    6
+   ],
+   [
+    "chooseStep",
+    10
+   ],
+   [
+    "chart",
+    25
+   ],
+   [
+    "zero",
+    36
+   ],
+   [
+    "identify",
+    41
+   ],
+   [
+    "positive",
+    52
+   ],
+   [
+    "separate",
+    60
+   ]
+  ]
+ },
+ "LeanCAP/Translation8.lean": {
+  "status": "withheld",
+  "sha256": "53979a98384a9423ef1e75663f7133360488493e923ea2c326c37273350129b5",
+  "declaration_candidates": [
+   [
+    "Unary",
+    6
+   ],
+   [
+    "Binary",
+    7
+   ],
+   [
+    "Term",
+    8
+   ],
+   [
+    "Semantics",
+    15
+   ],
+   [
+    "lower",
+    22
+   ],
+   [
+    "eval",
+    29
+   ],
+   [
+    "scalar_preservation",
+    36
+   ],
+   [
+    "vector_preservation",
+    40
+   ],
+   [
+    "checkRows",
+    47
+   ],
+   [
+    "checked_shape",
+    50
+   ]
+  ]
+ },
+ "LeanCAP/Transport.lean": {
+  "status": "withheld",
+  "sha256": "5c28bab854948405193bfc3a4480e7c8314badf5735a178db2267b1a53884e2c",
+  "declaration_candidates": [
+   [
+    "Covers",
+    7
+   ],
+   [
+    "push",
+    10
+   ],
+   [
+    "transport",
+    21
+   ],
+   [
+    "tiny_le",
+    35
+   ],
+   [
+    "limits",
+    47
+   ],
+   [
+    "A",
+    54
+   ],
+   [
+    "P",
+    55
+   ],
+   [
+    "\u03b4",
+    56
+   ],
+   [
+    "\u03b5",
+    57
+   ],
+   [
+    "I",
+    58
+   ],
+   [
+    "J",
+    59
+   ],
+   [
+    "centerBound",
+    61
+   ],
+   [
+    "around_ok",
+    72
+   ],
+   [
+    "rectangle",
+    82
+   ]
+  ]
+ },
+ "LeanCAP/Tube.lean": {
+  "status": "withheld",
+  "sha256": "71813cffd31b6d34fbd5c312a1034bb343d829cb156dbc791d0b071263686bd5",
+  "declaration_candidates": [
+   [
+    "sectionRoot",
+    10
+   ],
+   [
+    "step",
+    13
+   ],
+   [
+    "Tube",
+    16
+   ],
+   [
+    "Branch",
+    28
+   ],
+   [
+    "Branch.injective",
+    36
+   ],
+   [
+    "Tube.validate",
+    40
+   ],
+   [
+    "jacobianTest",
+    91
+   ]
+  ]
+ },
+ "LeanCAP/Uniform.lean": {
+  "status": "withheld",
+  "sha256": "b6a6fc4d5364dc132d8b8227179482a084f369829e2b7eb498e647cf4d169ad6",
+  "declaration_candidates": [
+   [
+    "Tracks",
+    6
+   ],
+   [
+    "uniform",
+    11
+   ]
+  ]
+ },
+ "LeanCAP/Witness.lean": {
+  "status": "withheld",
+  "sha256": "3f92f152e0c69604c6d6c6a8825063cc26a990a10b41382af81a13464c362b46",
+  "declaration_candidates": [
+   [
+    "B0",
+    3
+   ],
+   [
+    "B1",
+    4
+   ],
+   [
+    "B2",
+    5
+   ],
+   [
+    "B3",
+    6
+   ],
+   [
+    "B4",
+    7
+   ],
+   [
+    "B5",
+    8
+   ],
+   [
+    "B6",
+    9
+   ],
+   [
+    "B7",
+    10
+   ],
+   [
+    "B8",
+    11
+   ],
+   [
+    "B9",
+    12
+   ],
+   [
+    "B10",
+    13
+   ],
+   [
+    "B11",
+    14
+   ],
+   [
+    "B12",
+    15
+   ],
+   [
+    "B13",
+    16
+   ],
+   [
+    "B14",
+    17
+   ],
+   [
+    "B15",
+    18
+   ],
+   [
+    "B16",
+    19
+   ],
+   [
+    "B17",
+    20
+   ],
+   [
+    "B18",
+    21
+   ],
+   [
+    "B19",
+    22
+   ],
+   [
+    "B20",
+    23
+   ],
+   [
+    "B21",
+    24
+   ],
+   [
+    "B22",
+    25
+   ],
+   [
+    "B23",
+    26
+   ],
+   [
+    "B24",
+    27
+   ],
+   [
+    "B25",
+    28
+   ],
+   [
+    "B26",
+    29
+   ],
+   [
+    "B27",
+    30
+   ],
+   [
+    "B28",
+    31
+   ],
+   [
+    "B29",
+    32
+   ],
+   [
+    "B30",
+    33
+   ],
+   [
+    "B31",
+    34
+   ],
+   [
+    "B32",
+    35
+   ],
+   [
+    "witness",
+    36
+   ]
+  ]
+ },
+ "Replay3.lean": {
+  "status": "withheld",
+  "sha256": "b0ee95f0da7894a990776fda2914a198a1d416fb45e726055989d2e67e0ac655",
+  "declaration_candidates": [
+   [
+    "pt",
+    9
+   ],
+   [
+    "row0",
+    10
+   ],
+   [
+    "tokens0",
+    11
+   ],
+   [
+    "parse0",
+    12
+   ],
+   [
+    "equilibrium0",
+    13
+   ],
+   [
+    "derivative0",
+    14
+   ],
+   [
+    "modeRow0",
+    20
+   ],
+   [
+    "row1",
+    27
+   ],
+   [
+    "tokens1",
+    28
+   ],
+   [
+    "parse1",
+    29
+   ],
+   [
+    "equilibrium1",
+    30
+   ],
+   [
+    "derivative1",
+    31
+   ],
+   [
+    "modeRow1",
+    37
+   ],
+   [
+    "mode",
+    51
+   ],
+   [
+    "mode0",
+    52
+   ],
+   [
+    "mode1",
+    58
+   ],
+   [
+    "mode2",
+    64
+   ],
+   [
+    "diffusionWitness",
+    70
+   ],
+   [
+    "criterion",
+    74
+   ],
+   [
+    "pt",
+    94
+   ],
+   [
+    "row0",
+    95
+   ],
+   [
+    "tokens0",
+    96
+   ],
+   [
+    "parse0",
+    97
+   ],
+   [
+    "equilibrium0",
+    98
+   ],
+   [
+    "derivative0",
+    99
+   ],
+   [
+    "modeRow0",
+    105
+   ],
+   [
+    "row1",
+    112
+   ],
+   [
+    "tokens1",
+    113
+   ],
+   [
+    "parse1",
+    114
+   ],
+   [
+    "equilibrium1",
+    115
+   ],
+   [
+    "derivative1",
+    116
+   ],
+   [
+    "modeRow1",
+    122
+   ],
+   [
+    "row2",
+    129
+   ],
+   [
+    "tokens2",
+    130
+   ],
+   [
+    "parse2",
+    131
+   ],
+   [
+    "equilibrium2",
+    132
+   ],
+   [
+    "derivative2",
+    133
+   ],
+   [
+    "modeRow2",
+    139
+   ],
+   [
+    "mobility0",
+    146
+   ],
+   [
+    "flux0",
+    147
+   ],
+   [
+    "mode",
+    157
+   ],
+   [
+    "mode0",
+    158
+   ],
+   [
+    "mode1",
+    164
+   ],
+   [
+    "criterion",
+    171
+   ],
+   [
+    "pt",
+    191
+   ],
+   [
+    "row0",
+    192
+   ],
+   [
+    "tokens0",
+    193
+   ],
+   [
+    "parse0",
+    194
+   ],
+   [
+    "equilibrium0",
+    195
+   ],
+   [
+    "derivative0",
+    196
+   ],
+   [
+    "modeRow0",
+    202
+   ],
+   [
+    "row1",
+    209
+   ],
+   [
+    "tokens1",
+    210
+   ],
+   [
+    "parse1",
+    211
+   ],
+   [
+    "equilibrium1",
+    212
+   ],
+   [
+    "derivative1",
+    213
+   ],
+   [
+    "modeRow1",
+    219
+   ],
+   [
+    "mode",
+    233
+   ],
+   [
+    "mode0",
+    234
+   ],
+   [
+    "mode1",
+    240
+   ],
+   [
+    "mode2",
+    246
+   ],
+   [
+    "criterion",
+    253
+   ],
+   [
+    "wrongCoefficient",
+    275
+   ]
+  ]
+ },
+ "Replay4.lean": {
+  "status": "withheld",
+  "sha256": "201d7433f851516fecdab14844fe0fa1cc4744b097d4e3ed20607c19338343ad",
+  "declaration_candidates": [
+   [
+    "pt",
+    12
+   ],
+   [
+    "row0",
+    13
+   ],
+   [
+    "tokens0",
+    14
+   ],
+   [
+    "parse0",
+    15
+   ],
+   [
+    "equilibrium0",
+    16
+   ],
+   [
+    "derivative0",
+    17
+   ],
+   [
+    "modeRow0",
+    23
+   ],
+   [
+    "row1",
+    30
+   ],
+   [
+    "tokens1",
+    31
+   ],
+   [
+    "parse1",
+    32
+   ],
+   [
+    "equilibrium1",
+    33
+   ],
+   [
+    "derivative1",
+    34
+   ],
+   [
+    "modeRow1",
+    40
+   ],
+   [
+    "mode",
+    54
+   ],
+   [
+    "mode0",
+    55
+   ],
+   [
+    "mode1",
+    61
+   ],
+   [
+    "mode2",
+    67
+   ],
+   [
+    "diffusionWitness",
+    73
+   ],
+   [
+    "criterion",
+    77
+   ],
+   [
+    "pt",
+    97
+   ],
+   [
+    "row0",
+    98
+   ],
+   [
+    "tokens0",
+    99
+   ],
+   [
+    "parse0",
+    100
+   ],
+   [
+    "equilibrium0",
+    101
+   ],
+   [
+    "derivative0",
+    102
+   ],
+   [
+    "modeRow0",
+    108
+   ],
+   [
+    "row1",
+    115
+   ],
+   [
+    "tokens1",
+    116
+   ],
+   [
+    "parse1",
+    117
+   ],
+   [
+    "equilibrium1",
+    118
+   ],
+   [
+    "derivative1",
+    119
+   ],
+   [
+    "modeRow1",
+    125
+   ],
+   [
+    "row2",
+    132
+   ],
+   [
+    "tokens2",
+    133
+   ],
+   [
+    "parse2",
+    134
+   ],
+   [
+    "equilibrium2",
+    135
+   ],
+   [
+    "derivative2",
+    136
+   ],
+   [
+    "modeRow2",
+    142
+   ],
+   [
+    "mobility0",
+    149
+   ],
+   [
+    "flux0",
+    150
+   ],
+   [
+    "mode",
+    160
+   ],
+   [
+    "mode0",
+    161
+   ],
+   [
+    "mode1",
+    167
+   ],
+   [
+    "criterion",
+    174
+   ],
+   [
+    "pt",
+    194
+   ],
+   [
+    "row0",
+    195
+   ],
+   [
+    "tokens0",
+    196
+   ],
+   [
+    "parse0",
+    197
+   ],
+   [
+    "equilibrium0",
+    198
+   ],
+   [
+    "derivative0",
+    199
+   ],
+   [
+    "modeRow0",
+    205
+   ],
+   [
+    "row1",
+    212
+   ],
+   [
+    "tokens1",
+    213
+   ],
+   [
+    "parse1",
+    214
+   ],
+   [
+    "equilibrium1",
+    215
+   ],
+   [
+    "derivative1",
+    216
+   ],
+   [
+    "modeRow1",
+    222
+   ],
+   [
+    "mode",
+    236
+   ],
+   [
+    "mode0",
+    237
+   ],
+   [
+    "mode1",
+    243
+   ],
+   [
+    "mode2",
+    249
+   ],
+   [
+    "criterion",
+    256
+   ],
+   [
+    "wrongCoefficient",
+    278
+   ],
+   [
+    "outside",
+    290
+   ],
+   [
+    "quiet_iff",
+    303
+   ],
+   [
+    "turingBand",
+    306
+   ],
+   [
+    "taxisBand",
+    317
+   ],
+   [
+    "threshold",
+    337
+   ],
+   [
+    "logisticEnergy",
+    341
+   ],
+   [
+    "hillDerivative",
+    347
+   ],
+   [
+    "analyticDerivative",
+    352
+   ],
+   [
+    "Term",
+    367
+   ],
+   [
+    "eval",
+    377
+   ],
+   [
+    "valid",
+    387
+   ],
+   [
+    "diff",
+    394
+   ],
+   [
+    "correct",
+    404
+   ]
+  ]
+ },
+ "Replay5.lean": {
+  "status": "withheld",
+  "sha256": "e193084cb3cc218454c34dc1062a36d1700c3726191adbdb1d8927cb633a849c",
+  "declaration_candidates": [
+   [
+    "spectralTail",
+    12
+   ],
+   [
+    "quadraticGap",
+    34
+   ],
+   [
+    "reproductionBound",
+    47
+   ]
+  ]
+ },
+ "Taxis.lean": {
+  "status": "withheld",
+  "sha256": "bd9c55f64496593b03848c462e72218555c9f7dc22895e59758c2d4aaaab20f8",
+  "declaration_candidates": [
+   [
+    "pt",
+    7
+   ],
+   [
+    "row0",
+    8
+   ],
+   [
+    "tokens0",
+    9
+   ],
+   [
+    "parse0",
+    10
+   ],
+   [
+    "equilibrium0",
+    11
+   ],
+   [
+    "derivative0",
+    12
+   ],
+   [
+    "modeRow0",
+    18
+   ],
+   [
+    "row1",
+    25
+   ],
+   [
+    "tokens1",
+    26
+   ],
+   [
+    "parse1",
+    27
+   ],
+   [
+    "equilibrium1",
+    28
+   ],
+   [
+    "derivative1",
+    29
+   ],
+   [
+    "modeRow1",
+    35
+   ],
+   [
+    "row2",
+    42
+   ],
+   [
+    "tokens2",
+    43
+   ],
+   [
+    "parse2",
+    44
+   ],
+   [
+    "equilibrium2",
+    45
+   ],
+   [
+    "derivative2",
+    46
+   ],
+   [
+    "modeRow2",
+    52
+   ],
+   [
+    "mobility0",
+    59
+   ],
+   [
+    "flux0",
+    60
+   ],
+   [
+    "mode",
+    70
+   ],
+   [
+    "mode0",
+    71
+   ],
+   [
+    "mode1",
+    77
+   ],
+   [
+    "criterion",
+    84
+   ]
+  ]
+ },
+ "Turing.lean": {
+  "status": "withheld",
+  "sha256": "62b03572865050e4b447587ced9fdd0b4fb1b66beef2d40d6d4603a3f61ad132",
+  "declaration_candidates": [
+   [
+    "pt",
+    7
+   ],
+   [
+    "row0",
+    8
+   ],
+   [
+    "tokens0",
+    9
+   ],
+   [
+    "parse0",
+    10
+   ],
+   [
+    "equilibrium0",
+    11
+   ],
+   [
+    "derivative0",
+    12
+   ],
+   [
+    "modeRow0",
+    18
+   ],
+   [
+    "row1",
+    25
+   ],
+   [
+    "tokens1",
+    26
+   ],
+   [
+    "parse1",
+    27
+   ],
+   [
+    "equilibrium1",
+    28
+   ],
+   [
+    "derivative1",
+    29
+   ],
+   [
+    "modeRow1",
+    35
+   ],
+   [
+    "mode",
+    49
+   ],
+   [
+    "mode0",
+    50
+   ],
+   [
+    "mode1",
+    56
+   ],
+   [
+    "mode2",
+    62
+   ],
+   [
+    "diffusionWitness",
+    68
+   ],
+   [
+    "criterion",
+    72
+   ]
+  ]
+ },
+ "VerifiedAD.lean": {
+  "status": "withheld",
+  "sha256": "f55cf11e70a98f8c6020370ea86642dc5384281706f5b3db7a7cf91183359568",
+  "declaration_candidates": [
+   [
+    "Term",
+    7
+   ],
+   [
+    "eval",
+    17
+   ],
+   [
+    "valid",
+    27
+   ],
+   [
+    "diff",
+    34
+   ],
+   [
+    "correct",
+    44
+   ]
+  ]
+ },
+ "adaptive11.py": {
+  "status": "withheld",
+  "sha256": "310f69d159f33d8b22378c9cb64446b0ef49264cdb200b0bad5dc207d7a88d04",
+  "declaration_candidates": []
+ },
+ "analysis4.py": {
+  "status": "withheld",
+  "sha256": "1aff9dd501b79359af029c30aa37d9461a2bc74f55dde228f0e7956e3c0e4a10",
+  "declaration_candidates": [
+   [
+    "pair",
+    8
+   ],
+   [
+    "fmt",
+    13
+   ],
+   [
+    "add",
+    14
+   ],
+   [
+    "mul",
+    15
+   ],
+   [
+    "mag",
+    18
+   ],
+   [
+    "power",
+    19
+   ],
+   [
+    "transcend",
+    29
+   ],
+   [
+    "evaluator",
+    31
+   ],
+   [
+    "field",
+    46
+   ],
+   [
+    "check_box",
+    55
+   ],
+   [
+    "threshold",
+    90
+   ],
+   [
+    "spatial",
+    104
+   ],
+   [
+    "bifurcation",
+    120
+   ],
+   [
+    "family",
+    171
+   ],
+   [
+    "algebraic",
+    202
+   ],
+   [
+    "analyze",
+    235
+   ]
+  ]
+ },
+ "analytic4.py": {
+  "status": "withheld",
+  "sha256": "9dd94244020770d3431388738d069b2970bd2bdb72136deb0bac1405a35455d8",
+  "declaration_candidates": [
+   [
+    "term",
+    5
+   ],
+   [
+    "generate",
+    35
+   ]
+  ]
+ },
+ "audit09.py": {
+  "status": "withheld",
+  "sha256": "b90cee7573343bab07935198dc032b2def4cbb7597e92e9ef3024fcb0b996480",
+  "declaration_candidates": [
+   [
+    "rd_polynomial",
+    8
+   ],
+   [
+    "shift",
+    21
+   ],
+   [
+    "column",
+    27
+   ],
+   [
+    "rd",
+    34
+   ],
+   [
+    "audit",
+    56
+   ]
+  ]
+ },
+ "audit170.py": {
+  "status": "withheld",
+  "sha256": "9fad6888f07095fa8850c4d1e7931c6c2155679730edf302346dd2183efdac1d",
+  "declaration_candidates": [
+   [
+    "require",
+    13
+   ],
+   [
+    "number",
+    18
+   ],
+   [
+    "expression",
+    25
+   ],
+   [
+    "interval",
+    82
+   ],
+   [
+    "analyze",
+    96
+   ],
+   [
+    "identities",
+    165
+   ],
+   [
+    "render",
+    207
+   ],
+   [
+    "audit",
+    216
+   ],
+   [
+    "main",
+    259
+   ]
+  ]
+ },
+ "audit5.py": {
+  "status": "withheld",
+  "sha256": "827e41e4a9f4fa6fac8c9de521e81b1bf55d830a2f2b6fad5c3c0906b880fa50",
+  "declaration_candidates": [
+   [
+    "require",
+    10
+   ],
+   [
+    "canonical",
+    12
+   ],
+   [
+    "sha",
+    13
+   ],
+   [
+    "signature",
+    14
+   ],
+   [
+    "identity",
+    17
+   ],
+   [
+    "route",
+    20
+   ],
+   [
+    "plan",
+    38
+   ],
+   [
+    "compute",
+    45
+   ],
+   [
+    "classify",
+    55
+   ],
+   [
+    "assess",
+    70
+   ],
+   [
+    "review_digest",
+    112
+   ],
+   [
+    "approve",
+    116
+   ],
+   [
+    "review_state",
+    124
+   ],
+   [
+    "validate",
+    135
+   ],
+   [
+    "provenance",
+    148
+   ],
+   [
+    "get_cache",
+    161
+   ],
+   [
+    "checkpoint",
+    163
+   ],
+   [
+    "load_cache",
+    168
+   ],
+   [
+    "execute",
+    173
+   ],
+   [
+    "table",
+    247
+   ],
+   [
+    "chart",
+    253
+   ],
+   [
+    "files",
+    261
+   ],
+   [
+    "pack",
+    282
+   ],
+   [
+    "replay",
+    292
+   ],
+   [
+    "main",
+    308
+   ]
+  ]
+ },
+ "audit_pal.py": {
+  "status": "withheld",
+  "sha256": "71bdf0737202b8e607807ce2d32700870ef222f2764d42811b5238ab021b20b7",
+  "declaration_candidates": [
+   [
+    "require",
+    10
+   ],
+   [
+    "exponential",
+    15
+   ],
+   [
+    "square",
+    25
+   ],
+   [
+    "audit",
+    29
+   ]
+  ]
+ },
+ "batch160.py": {
+  "status": "withheld",
+  "sha256": "1daaa0c328545d55985e7be1ff5cb8f4a5f9265ef4d88909f2def48dabf0924c",
+  "declaration_candidates": [
+   [
+    "batch",
+    7
+   ],
+   [
+    "main",
+    49
+   ]
+  ]
+ },
+ "benchmark3.py": {
+  "status": "withheld",
+  "sha256": "74f5be3e4aa379157e493fac31c72c31d9d92fb05fba5dcdcc751bbfa51ae4ee",
+  "declaration_candidates": [
+   [
+    "bench",
+    3
+   ]
+  ]
+ },
+ "binding5.py": {
+  "status": "withheld",
+  "sha256": "8604046d7bbb409e25a4ad62b2e2a28a5cf458ba5965026af8320c38b7e463e8",
+  "declaration_candidates": [
+   [
+    "check_source",
+    7
+   ],
+   [
+    "check_math_names",
+    17
+   ],
+   [
+    "cancellation",
+    24
+   ],
+   [
+    "has_offset",
+    61
+   ],
+   [
+    "polynomial_source",
+    68
+   ],
+   [
+    "check_names",
+    83
+   ],
+   [
+    "tex_assignment",
+    91
+   ],
+   [
+    "check_tex_rhs",
+    99
+   ]
+  ]
+ },
+ "bratu_check.py": {
+  "status": "withheld",
+  "sha256": "dea2d1428c448241d9034042338496fe1c2cb49979dedee3ece420586a1aadfb",
+  "declaration_candidates": [
+   [
+    "residual",
+    5
+   ],
+   [
+    "extended",
+    8
+   ],
+   [
+    "require",
+    11
+   ]
+  ]
+ },
+ "bridge2.py": {
+  "status": "withheld",
+  "sha256": "117bde8417b739b60763e21d00abbc85bcb8c4516197ea7de5cb9dc8deb80080",
+  "declaration_candidates": []
+ },
+ "build_wheel2.py": {
+  "status": "withheld",
+  "sha256": "3ab8e17b127aab96843d9cad60ca9d24347fa101f3d2b8cd840d08cff2183f01",
+  "declaration_candidates": []
+ },
+ "cache_table.py": {
+  "status": "withheld",
+  "sha256": "4dc50e34a19a264b26a35094e73d5c7d617111da5d62f982ea71e5cc78ed550f",
+  "declaration_candidates": []
+ },
+ "cap10.py": {
+  "status": "withheld",
+  "sha256": "020b2e50f340b393fb7add953efc2eeb56ea5b11a95892337ee7d24d43766bde",
+  "declaration_candidates": [
+   [
+    "require",
+    12
+   ],
+   [
+    "unique",
+    17
+   ],
+   [
+    "load",
+    22
+   ],
+   [
+    "digest",
+    26
+   ],
+   [
+    "number",
+    30
+   ],
+   [
+    "normalize",
+    36
+   ],
+   [
+    "parse",
+    59
+   ],
+   [
+    "evaluate",
+    71
+   ],
+   [
+    "discover",
+    81
+   ],
+   [
+    "I",
+    128
+   ],
+   [
+    "Jet",
+    156
+   ],
+   [
+    "validate",
+    173
+   ],
+   [
+    "code",
+    210
+   ],
+   [
+    "direct",
+    219
+   ],
+   [
+    "vec",
+    230
+   ],
+   [
+    "render",
+    234
+   ],
+   [
+    "replay",
+    285
+   ],
+   [
+    "main",
+    301
+   ]
+  ]
+ },
+ "cap11.py": {
+  "status": "withheld",
+  "sha256": "1c420a29d8354136db010e22c1829c53f534741156d68aeb109bdb6df76f51ae",
+  "declaration_candidates": [
+   [
+    "graph",
+    10
+   ],
+   [
+    "box",
+    18
+   ],
+   [
+    "inside",
+    22
+   ],
+   [
+    "check_chart",
+    28
+   ],
+   [
+    "check",
+    54
+   ],
+   [
+    "trace",
+    93
+   ],
+   [
+    "Cell",
+    214
+   ],
+   [
+    "cell",
+    233
+   ],
+   [
+    "table",
+    248
+   ],
+   [
+    "data",
+    259
+   ],
+   [
+    "emit",
+    263
+   ],
+   [
+    "verify",
+    342
+   ],
+   [
+    "main",
+    381
+   ]
+  ]
+ },
+ "certificate.py": {
+  "status": "withheld",
+  "sha256": "38f817bcd3e8e4b8d4b8814c021e05491e59cb5b0c80d93ff58ce6ab531ac040",
+  "declaration_candidates": [
+   [
+    "rat",
+    8
+   ],
+   [
+    "read_base",
+    13
+   ],
+   [
+    "search",
+    19
+   ],
+   [
+    "lit",
+    42
+   ],
+   [
+    "emit",
+    45
+   ]
+  ]
+ },
+ "certify160.py": {
+  "status": "withheld",
+  "sha256": "13d7bb60fc3cbe23958bee2b99cb2c0c8fd39d626e2a48856f19c8e13f291c91",
+  "declaration_candidates": [
+   [
+    "lookup",
+    6
+   ],
+   [
+    "enclosure",
+    15
+   ],
+   [
+    "family",
+    58
+   ],
+   [
+    "generate",
+    121
+   ],
+   [
+    "cubic_box",
+    142
+   ]
+  ]
+ },
+ "challengeB.py": {
+  "status": "withheld",
+  "sha256": "1c0a153f71c5e1eedfd7f2bb8f2254adb7f1a5d4fe974c81236cadbdf2687967",
+  "declaration_candidates": [
+   [
+    "cases",
+    9
+   ],
+   [
+    "observe",
+    31
+   ]
+  ]
+ },
+ "check1100.py": {
+  "status": "withheld",
+  "sha256": "41ca99f1b127c7d7cc38b0c23339505a3d80dba64be046651f5d260b0e41a76e",
+  "declaration_candidates": []
+ },
+ "check_exact.py": {
+  "status": "withheld",
+  "sha256": "1370e49669b9de53bb5a086940610c671cd1ebd153faee5d591dca059207153f",
+  "declaration_candidates": [
+   [
+    "determinant_at",
+    9
+   ],
+   [
+    "check",
+    31
+   ]
+  ]
+ },
+ "check_sources170.py": {
+  "status": "withheld",
+  "sha256": "242cc082e783f1ddfed247bc3d55dc47e02008219041328c76f42616c5f1e7b9",
+  "declaration_candidates": [
+   [
+    "check",
+    9
+   ]
+  ]
+ },
+ "classify.py": {
+  "status": "withheld",
+  "sha256": "463f98bf0d054f58c78b8c34ee605de7dc092606eab478fd0522db2eec31c346",
+  "declaration_candidates": [
+   [
+    "strict",
+    8
+   ],
+   [
+    "rational",
+    13
+   ],
+   [
+    "proposal",
+    18
+   ],
+   [
+    "verify",
+    69
+   ],
+   [
+    "main",
+    93
+   ]
+  ]
+ },
+ "comparison3.py": {
+  "status": "withheld",
+  "sha256": "2b79ab1560aeb51b961887a4fbdbef847d932f7ec90526b0046c376bce1407e9",
+  "declaration_candidates": [
+   [
+    "write",
+    5
+   ],
+   [
+    "read",
+    7
+   ],
+   [
+    "digest",
+    8
+   ],
+   [
+    "cases",
+    9
+   ],
+   [
+    "direct",
+    34
+   ],
+   [
+    "dog",
+    40
+   ],
+   [
+    "run",
+    50
+   ],
+   [
+    "score",
+    60
+   ]
+  ]
+ },
+ "continue_pal.py": {
+  "status": "withheld",
+  "sha256": "d7c2b98b797264506398ecb34d5f6858f115a4af7408fe69c8a396fbb990817f",
+  "declaration_candidates": [
+   [
+    "solve",
+    11
+   ],
+   [
+    "assess",
+    36
+   ],
+   [
+    "search",
+    72
+   ]
+  ]
+ },
+ "counting.py": {
+  "status": "withheld",
+  "sha256": "f115a3cd386c41710fb61e7cb78623715a35bdd0262c790ee264c80da6f2dc46",
+  "declaration_candidates": [
+   [
+    "polynomial",
+    5
+   ],
+   [
+    "supplement",
+    20
+   ],
+   [
+    "rat",
+    49
+   ],
+   [
+    "expression",
+    53
+   ],
+   [
+    "count_source",
+    64
+   ]
+  ]
+ },
+ "coverage.py": {
+  "status": "withheld",
+  "sha256": "6e21cb833b03910ec4754ce18494b5d450d35f7203e4057c5b079e7f04eb5865",
+  "declaration_candidates": []
+ },
+ "crosscheck.py": {
+  "status": "withheld",
+  "sha256": "c843f440a7c771e9d5479c2f7f50f719177e4105d609e2204e1f251966beed7e",
+  "declaration_candidates": [
+   [
+    "f",
+    3
+   ]
+  ]
+ },
+ "cycles1110.py": {
+  "status": "withheld",
+  "sha256": "dd486182372493f353677989bb8707b9fb62493cac353ece819b681cd7d7448d",
+  "declaration_candidates": [
+   [
+    "periodic",
+    6
+   ]
+  ]
+ },
+ "discover.py": {
+  "status": "withheld",
+  "sha256": "00c973279bb14100ea31e32860ee68dc4d4fdddcabff962bb557f60c0068b2b4",
+  "declaration_candidates": [
+   [
+    "candidates",
+    9
+   ],
+   [
+    "discover",
+    60
+   ]
+  ]
+ },
+ "edge3.py": {
+  "status": "withheld",
+  "sha256": "c5c13a0b3e679986f3a963741e5096b87a5c266d80413b62f68ea9b6f1acce33",
+  "declaration_candidates": [
+   [
+    "run",
+    3
+   ]
+  ]
+ },
+ "emit_pal.py": {
+  "status": "withheld",
+  "sha256": "f5bb2e52ad8e02dae6e67278c4724d42fde20391f5e228093eb141947877425c",
+  "declaration_candidates": [
+   [
+    "vector",
+    6
+   ]
+  ]
+ },
+ "engine_manifest.py": {
+  "status": "withheld",
+  "sha256": "296ca4e9b24a1b52bd29972a56079f29b4fd8eef4f4e5486b87423c952a1cb41",
+  "declaration_candidates": [
+   [
+    "engine_manifest",
+    9
+   ]
+  ]
+ },
+ "exact160.py": {
+  "status": "withheld",
+  "sha256": "e9975ccd0aacece90aee5484f85058aebe26e4f68f96e7377d789b9041cb82d2",
+  "declaration_candidates": [
+   [
+    "certificate",
+    3
+   ]
+  ]
+ },
+ "exact2.py": {
+  "status": "withheld",
+  "sha256": "a63f801bf88487478e59215f2a1c4f349f09691303bc68811362473ddd4142cf",
+  "declaration_candidates": [
+   [
+    "term",
+    4
+   ],
+   [
+    "generate",
+    8
+   ],
+   [
+    "replay",
+    54
+   ],
+   [
+    "planar_tail",
+    69
+   ],
+   [
+    "spectral",
+    93
+   ],
+   [
+    "support",
+    120
+   ]
+  ]
+ },
+ "examples3.py": {
+  "status": "withheld",
+  "sha256": "3120473a1701bf98ac024576fdf74a4eef957d53f5e032095999592e9998d358",
+  "declaration_candidates": [
+   [
+    "load",
+    3
+   ]
+  ]
+ },
+ "extra3.py": {
+  "status": "withheld",
+  "sha256": "5e83d6c3ed3d5915cdde1369df6865dc562705528f8e6d449d7c4c38de9d5c06",
+  "declaration_candidates": [
+   [
+    "render",
+    5
+   ],
+   [
+    "faces",
+    28
+   ],
+   [
+    "radial",
+    39
+   ]
+  ]
+ },
+ "extract5.py": {
+  "status": "withheld",
+  "sha256": "691313f3ccf83859cb93b4c2a32bc601254ea3a64bbac224f4405264573eaca0",
+  "declaration_candidates": [
+   [
+    "scan",
+    15
+   ],
+   [
+    "propose",
+    112
+   ]
+  ]
+ },
+ "family190.py": {
+  "status": "withheld",
+  "sha256": "78d2ed489ca50119e18e21ba43f08d9c094398c225b95f80698e74464dcfda10",
+  "declaration_candidates": [
+   [
+    "family",
+    6
+   ]
+  ]
+ },
+ "formal3.py": {
+  "status": "withheld",
+  "sha256": "5cba91f83c2116be89b1215020a160b31c1765f7a4a90f61318dcb8a9678fb00",
+  "declaration_candidates": [
+   [
+    "compile_row",
+    5
+   ],
+   [
+    "chars",
+    38
+   ],
+   [
+    "local",
+    40
+   ],
+   [
+    "bands",
+    80
+   ],
+   [
+    "continuous",
+    94
+   ]
+  ]
+ },
+ "full_bratu.py": {
+  "status": "withheld",
+  "sha256": "c8bd6352ca4045c0e8dec3128a16b8d4fdb9c0f9a9895d9ad1b3f46dbf36910d",
+  "declaration_candidates": [
+   [
+    "require",
+    10
+   ],
+   [
+    "scale",
+    15
+   ],
+   [
+    "plus",
+    20
+   ],
+   [
+    "mul",
+    24
+   ],
+   [
+    "expbox",
+    29
+   ],
+   [
+    "system",
+    39
+   ],
+   [
+    "check",
+    63
+   ]
+  ]
+ },
+ "gen_cells.py": {
+  "status": "withheld",
+  "sha256": "18b867fab03eab3cbac0fc6d1ae742d09033c5aa6ef4cf5bb0db00e77c63767a",
+  "declaration_candidates": []
+ },
+ "gen_data.py": {
+  "status": "withheld",
+  "sha256": "27bbe435433d716750a1e93466616521ae3e6601ad15a0cb9c4e274e0e8dc97e",
+  "declaration_candidates": [
+   [
+    "vector",
+    7
+   ]
+  ]
+ },
+ "gen_rows.py": {
+  "status": "withheld",
+  "sha256": "c38ae04cf010cf1202b5cbab5c766c3e30448601aae7449786da445b550ed2b3",
+  "declaration_candidates": []
+ },
+ "gen_table.py": {
+  "status": "withheld",
+  "sha256": "e46f3b5ce1e09a958a69a6a11ee713c5e6454d4796853e5e1e0d5a17e3424c03",
+  "declaration_candidates": []
+ },
+ "generate_full.py": {
+  "status": "withheld",
+  "sha256": "7de8311db3c359a34d1bc61b770ca264601975d377c83a34d4fd5de0f1699b18",
+  "declaration_candidates": [
+   [
+    "generate",
+    8
+   ]
+  ]
+ },
+ "graph_count.py": {
+  "status": "withheld",
+  "sha256": "049a4798ef18ec12b599addadb0c71d9deb8262351f6811a980c89b321ce2fd8",
+  "declaration_candidates": [
+   [
+    "reduce_graph",
+    8
+   ],
+   [
+    "degree_proof",
+    44
+   ]
+  ]
+ },
+ "grid1110.py": {
+  "status": "withheld",
+  "sha256": "735678bd79c2e23ab8d2c7001d3afe57a1334da862f8d615bf0bf21f6eb62c5d",
+  "declaration_candidates": [
+   [
+    "grid",
+    6
+   ]
+  ]
+ },
+ "higher190.py": {
+  "status": "withheld",
+  "sha256": "c7eeaaad961579daf427a009ca7d45b0d7b3e82758d6369e46479165260e1147",
+  "declaration_candidates": [
+   [
+    "count",
+    6
+   ],
+   [
+    "spectrum",
+    69
+   ]
+  ]
+ },
+ "import_full.py": {
+  "status": "withheld",
+  "sha256": "57c6369339452587851afbeb9bae32b981419944304985164816450068d51c70",
+  "declaration_candidates": [
+   [
+    "vector",
+    7
+   ]
+  ]
+ },
+ "independent.py": {
+  "status": "withheld",
+  "sha256": "665d2925bdc47fe6b00977636a3fda4e63bb1989fca56be16e1d134ebaed4b9f",
+  "declaration_candidates": [
+   [
+    "fold",
+    5
+   ],
+   [
+    "mixed",
+    33
+   ]
+  ]
+ },
+ "independent3.py": {
+  "status": "withheld",
+  "sha256": "98fb1d09cd89f1006a80fee0ea56149ba24f0f19a34205f83cdfd67f7515952e",
+  "declaration_candidates": [
+   [
+    "mat",
+    3
+   ]
+  ]
+ },
+ "independent4.py": {
+  "status": "withheld",
+  "sha256": "bcc365266a35275fc221cd80abc05c7c9651829aa38e9b4c069081c12f8db854",
+  "declaration_candidates": [
+   [
+    "decimal",
+    5
+   ]
+  ]
+ },
+ "independent5.py": {
+  "status": "withheld",
+  "sha256": "20701c7a2d3819eb69086e2b05d77c4fb25db460a39bae2f9f84c830461bb882",
+  "declaration_candidates": []
+ },
+ "independentA2.py": {
+  "status": "withheld",
+  "sha256": "18229f796f35f6ca6484c33479edc1ac4950a87a21f88ab6d94d9f84c99debde",
+  "declaration_candidates": [
+   [
+    "check",
+    5
+   ],
+   [
+    "FractionFloat",
+    17
+   ]
+  ]
+ },
+ "independentA3.py": {
+  "status": "withheld",
+  "sha256": "0b0ee7af22927d1aa3d79becbcef53aa2053d5ce62f5193792c9edef67307375",
+  "declaration_candidates": []
+ },
+ "ingest3.py": {
+  "status": "withheld",
+  "sha256": "2806ecc531f52d5f22b43298f1254160096a8a5caf98de80d7caa04719da3ac7",
+  "declaration_candidates": [
+   [
+    "ident",
+    6
+   ],
+   [
+    "mathml",
+    10
+   ],
+   [
+    "xml",
+    27
+   ],
+   [
+    "latex",
+    97
+   ],
+   [
+    "postfix",
+    109
+   ],
+   [
+    "power_groups",
+    137
+   ],
+   [
+    "source",
+    154
+   ]
+  ]
+ },
+ "interopBeta.py": {
+  "status": "withheld",
+  "sha256": "f42473575a77d4f7ca3811517d7e35f9bda9c7a2ae57e0d11101494900f72801",
+  "declaration_candidates": [
+   [
+    "main",
+    9
+   ]
+  ]
+ },
+ "investigate1100.py": {
+  "status": "withheld",
+  "sha256": "db436407f1fb46bd6d5374932840148f5f3869e640e45195e9a6bf5aa7d7d3e5",
+  "declaration_candidates": [
+   [
+    "extract",
+    9
+   ],
+   [
+    "process",
+    31
+   ],
+   [
+    "run",
+    61
+   ],
+   [
+    "main",
+    84
+   ]
+  ]
+ },
+ "kernel5.py": {
+  "status": "withheld",
+  "sha256": "7d6cf04102cb8f6d6ac4209f2d5a4e7facebff351e7b0050f5ab4342c5333098",
+  "declaration_candidates": [
+   [
+    "combine",
+    5
+   ],
+   [
+    "main",
+    35
+   ]
+  ]
+ },
+ "launch3.py": {
+  "status": "withheld",
+  "sha256": "3ce322c6ac2f035ade896fd06a71ae3e964253aae1455bee99258054003e0529",
+  "declaration_candidates": [
+   [
+    "serve",
+    6
+   ]
+  ]
+ },
+ "leandog/__init__.py": {
+  "status": "withheld",
+  "sha256": "f4cf1ab4da16ce2dc15536a5ce5fcd5306ffd8ff0b213e247815ce4569fa1f83",
+  "declaration_candidates": [
+   [
+    "_call",
+    11
+   ],
+   [
+    "_q",
+    17
+   ],
+   [
+    "_expr",
+    21
+   ],
+   [
+    "Result",
+    33
+   ],
+   [
+    "analyze",
+    106
+   ],
+   [
+    "certify_stability",
+    109
+   ],
+   [
+    "load_ipython_extension",
+    153
+   ]
+  ]
+ },
+ "math3.py": {
+  "status": "withheld",
+  "sha256": "cda57d87e78f1342b16da954989fbb8621b1a49d15e2696b07cd87752e7e89a6",
+  "declaration_candidates": [
+   [
+    "need",
+    7
+   ],
+   [
+    "Q",
+    10
+   ],
+   [
+    "simp",
+    16
+   ],
+   [
+    "deriv",
+    18
+   ],
+   [
+    "parse_expr",
+    20
+   ],
+   [
+    "model",
+    52
+   ],
+   [
+    "defined",
+    71
+   ],
+   [
+    "isolate",
+    74
+   ],
+   [
+    "matrix",
+    119
+   ],
+   [
+    "triples",
+    125
+   ],
+   [
+    "charblock",
+    127
+   ],
+   [
+    "characteristic",
+    129
+   ],
+   [
+    "hurwitz",
+    140
+   ],
+   [
+    "lyap",
+    167
+   ],
+   [
+    "checked_witness",
+    194
+   ],
+   [
+    "spectral",
+    201
+   ],
+   [
+    "cached_spectrum",
+    208
+   ],
+   [
+    "calculate",
+    211
+   ],
+   [
+    "bounds",
+    222
+   ],
+   [
+    "analyze",
+    251
+   ],
+   [
+    "proof",
+    308
+   ],
+   [
+    "main",
+    341
+   ]
+  ]
+ },
+ "modeproof.py": {
+  "status": "withheld",
+  "sha256": "ead292126c202713c51aee3ee9f93004160e77888433097d628256ea85e5f1b9",
+  "declaration_candidates": [
+   [
+    "generate",
+    3
+   ]
+  ]
+ },
+ "native3.py": {
+  "status": "withheld",
+  "sha256": "fd5a361faef05c10753e21ac2957b978d5fac11e0718fc870598d4503c7a4572",
+  "declaration_candidates": [
+   [
+    "run",
+    7
+   ]
+  ]
+ },
+ "newton190.py": {
+  "status": "withheld",
+  "sha256": "a6d3267fbab3cd2f9c37b0d4cc8aabd11d765a3e6470367990a68a7d7572b46b",
+  "declaration_candidates": [
+   [
+    "newton",
+    5
+   ]
+  ]
+ },
+ "nonlinear190.py": {
+  "status": "withheld",
+  "sha256": "87e32ba0fc1814886917ce69e9f59e244ad2779a27e71855fcb128ef2c85093b",
+  "declaration_candidates": [
+   [
+    "q",
+    9
+   ],
+   [
+    "lit",
+    14
+   ],
+   [
+    "poly",
+    18
+   ],
+   [
+    "plus",
+    29
+   ],
+   [
+    "mul",
+    36
+   ],
+   [
+    "value",
+    42
+   ],
+   [
+    "expr",
+    46
+   ],
+   [
+    "bernstein",
+    51
+   ],
+   [
+    "enclosure",
+    66
+   ],
+   [
+    "positive",
+    72
+   ],
+   [
+    "boxprops",
+    94
+   ],
+   [
+    "signs",
+    98
+   ],
+   [
+    "vector",
+    104
+   ],
+   [
+    "prepare",
+    108
+   ],
+   [
+    "search",
+    142
+   ],
+   [
+    "dual_bound",
+    183
+   ],
+   [
+    "subdivision",
+    215
+   ],
+   [
+    "square",
+    314
+   ],
+   [
+    "certificate",
+    352
+   ]
+  ]
+ },
+ "performance5.py": {
+  "status": "withheld",
+  "sha256": "fba60f023bc309c3810db4ca8203ac9125a927a61926a03e4ed2d8f9f520e44b",
+  "declaration_candidates": [
+   [
+    "main",
+    4
+   ]
+  ]
+ },
+ "piecewise.py": {
+  "status": "withheld",
+  "sha256": "546bed504b61be6ce92efcbb5d229daf42546526250f2319106bc9a9ea86fc0c",
+  "declaration_candidates": [
+   [
+    "read",
+    10
+   ],
+   [
+    "poly",
+    13
+   ],
+   [
+    "num",
+    18
+   ],
+   [
+    "expr",
+    21
+   ],
+   [
+    "sign",
+    24
+   ],
+   [
+    "changes",
+    27
+   ],
+   [
+    "positive",
+    31
+   ],
+   [
+    "solve",
+    51
+   ]
+  ]
+ },
+ "planar.py": {
+  "status": "withheld",
+  "sha256": "7f1acf1f3a74be87f3af68afa7b2417d610e3b9130e77acafe5487e848f0199b",
+  "declaration_candidates": [
+   [
+    "parse",
+    7
+   ],
+   [
+    "identity",
+    22
+   ],
+   [
+    "present",
+    40
+   ],
+   [
+    "xy",
+    65
+   ],
+   [
+    "outside",
+    68
+   ],
+   [
+    "generate",
+    82
+   ]
+  ]
+ },
+ "polynomial1100.py": {
+  "status": "withheld",
+  "sha256": "e0b2762834527259548544681ad3a6b65b6c4ae29a76acb3b585a4aec62eb063",
+  "declaration_candidates": [
+   [
+    "start",
+    8
+   ],
+   [
+    "finish",
+    13
+   ],
+   [
+    "read",
+    19
+   ],
+   [
+    "show",
+    29
+   ],
+   [
+    "asdict",
+    35
+   ],
+   [
+    "derivative",
+    39
+   ],
+   [
+    "linearsolve",
+    51
+   ],
+   [
+    "memberships",
+    60
+   ],
+   [
+    "partition",
+    79
+   ],
+   [
+    "roots_proof",
+    126
+   ],
+   [
+    "count",
+    194
+   ],
+   [
+    "orbit",
+    255
+   ],
+   [
+    "detect",
+    320
+   ]
+  ]
+ },
+ "predicates3.py": {
+  "status": "withheld",
+  "sha256": "638d593fd851de7989cb146c4a0042c158b1ea1a2f4063853185ca19d72fa840",
+  "declaration_candidates": [
+   [
+    "condition",
+    8
+   ],
+   [
+    "attach",
+    51
+   ]
+  ]
+ },
+ "profile09.py": {
+  "status": "withheld",
+  "sha256": "da71d07a31da468dfc41e59294c4909620f2a5fa1c684c5d79ae0c9b74aebb2c",
+  "declaration_candidates": []
+ },
+ "program7.py": {
+  "status": "withheld",
+  "sha256": "561fea8f8307d180b38af6505f0432ac3ca337d1ff137ef5722ecc05190eaf42",
+  "declaration_candidates": [
+   [
+    "Form",
+    27
+   ],
+   [
+    "Output",
+    36
+   ],
+   [
+    "Program",
+    45
+   ],
+   [
+    "_scalar",
+    115
+   ],
+   [
+    "_python",
+    176
+   ],
+   [
+    "_block",
+    226
+   ],
+   [
+    "parse",
+    293
+   ],
+   [
+    "discover",
+    304
+   ]
+  ]
+ },
+ "projection1110.py": {
+  "status": "withheld",
+  "sha256": "d5373b1f4118f6aa166fe837c777918c97f368e37fd2b39ac72b2799cad3f179",
+  "declaration_candidates": [
+   [
+    "project",
+    6
+   ],
+   [
+    "prove",
+    44
+   ]
+  ]
+ },
+ "reaction.py": {
+  "status": "withheld",
+  "sha256": "8694c35056ddb3812307a3ee6f89dc1e78df7ab6d2380a0b6e8336ad2b40ff66",
+  "declaration_candidates": [
+   [
+    "lap",
+    8
+   ],
+   [
+    "equations",
+    12
+   ],
+   [
+    "discover",
+    21
+   ]
+  ]
+ },
+ "reconcile180.py": {
+  "status": "withheld",
+  "sha256": "a1c786a3d0e712c1ca9ec80668f377661fe9e12ebd238028a6955c42e3b1424a",
+  "declaration_candidates": [
+   [
+    "constraints",
+    16
+   ],
+   [
+    "project",
+    84
+   ],
+   [
+    "rat",
+    121
+   ],
+   [
+    "polynomial",
+    125
+   ],
+   [
+    "audit_bridge",
+    131
+   ],
+   [
+    "certificate",
+    218
+   ],
+   [
+    "replay",
+    356
+   ],
+   [
+    "reconcile",
+    376
+   ],
+   [
+    "main",
+    397
+   ]
+  ]
+ },
+ "replayA2.py": {
+  "status": "withheld",
+  "sha256": "bb69cfc75ac7aa378723eeed414dca5d4fe991c81f61b9e1baac5475ef3dd5b6",
+  "declaration_candidates": [
+   [
+    "replay",
+    7
+   ]
+  ]
+ },
+ "replayFormal3.py": {
+  "status": "withheld",
+  "sha256": "927bd216bdeebcd9c326ceb9f88150b9d2d4e25a707b7385de888ccf2a4e92a2",
+  "declaration_candidates": [
+   [
+    "render",
+    5
+   ]
+  ]
+ },
+ "results121.py": {
+  "status": "withheld",
+  "sha256": "253ba3f7d9f1906a4ba2abf7d82d70c510804ed107c5555798f2df4c21899dc6",
+  "declaration_candidates": [
+   [
+    "report",
+    5
+   ]
+  ]
+ },
+ "review3.py": {
+  "status": "withheld",
+  "sha256": "5448e13544d9841b92c237b20a2524f6442ee26b15ad3f3596b934c5b1090e07",
+  "declaration_candidates": [
+   [
+    "require",
+    4
+   ],
+   [
+    "digest",
+    6
+   ],
+   [
+    "decode",
+    7
+   ],
+   [
+    "load",
+    13
+   ],
+   [
+    "put",
+    14
+   ],
+   [
+    "index",
+    16
+   ],
+   [
+    "validate",
+    20
+   ],
+   [
+    "lock",
+    44
+   ],
+   [
+    "reference",
+    49
+   ],
+   [
+    "score",
+    57
+   ]
+  ]
+ },
+ "science3.py": {
+  "status": "withheld",
+  "sha256": "8a1cb723b81b307a1c3be64d6930b65556c85956011aaeaa59acaf1156942424",
+  "declaration_candidates": [
+   [
+    "transport",
+    7
+   ],
+   [
+    "boundedness",
+    28
+   ],
+   [
+    "run",
+    46
+   ],
+   [
+    "bundle",
+    154
+   ]
+  ]
+ },
+ "scienceBeta.py": {
+  "status": "withheld",
+  "sha256": "76e445be9f87f540c1a796e9f5026e3a3ee7e3367540cc1ebc91c1d41d2aefb5",
+  "declaration_candidates": [
+   [
+    "compare",
+    13
+   ],
+   [
+    "main",
+    79
+   ]
+  ]
+ },
+ "scoreB.py": {
+  "status": "withheld",
+  "sha256": "3f143c2a56ad0e24ae3aed66591958cd3a0e08b1669b9badd5ef99ceca8f3d16",
+  "declaration_candidates": [
+   [
+    "reference",
+    6
+   ]
+  ]
+ },
+ "search10.py": {
+  "status": "withheld",
+  "sha256": "5a1af61ac730405dee459cd6064a27d35d88575c63c70d619ea19b3ef871bd8e",
+  "declaration_candidates": []
+ },
+ "sparse.py": {
+  "status": "withheld",
+  "sha256": "234bf877c88ffe546ec87b3d209422485f650a7c33d4c27e98977a26488ac885",
+  "declaration_candidates": [
+   [
+    "rational",
+    7
+   ],
+   [
+    "lit",
+    12
+   ],
+   [
+    "vec",
+    15
+   ],
+   [
+    "generate",
+    18
+   ]
+  ]
+ },
+ "spectrum.py": {
+  "status": "withheld",
+  "sha256": "99a45610bda49fa725460599187a217df0868257fdfe01093854de17a8549d8b",
+  "declaration_candidates": [
+   [
+    "rational",
+    11
+   ],
+   [
+    "vector",
+    17
+   ],
+   [
+    "parse",
+    23
+   ],
+   [
+    "evaluate",
+    50
+   ],
+   [
+    "coeffs",
+    63
+   ],
+   [
+    "row_source",
+    72
+   ],
+   [
+    "field_proof",
+    87
+   ],
+   [
+    "proposal",
+    120
+   ],
+   [
+    "main",
+    153
+   ]
+  ]
+ },
+ "studio/Branch.lean": {
+  "status": "withheld",
+  "sha256": "52d4878430c5df45b348d66d8bc60ce96ad2fc1d1e58eef8b4c3f4b7685b2281",
+  "declaration_candidates": [
+   [
+    "gain",
+    11
+   ],
+   [
+    "amp",
+    12
+   ],
+   [
+    "drift",
+    13
+   ],
+   [
+    "radius",
+    14
+   ],
+   [
+    "U",
+    15
+   ],
+   [
+    "V",
+    17
+   ],
+   [
+    "radialEquation",
+    21
+   ],
+   [
+    "orbit",
+    27
+   ],
+   [
+    "rate",
+    54
+   ],
+   [
+    "transverse",
+    55
+   ],
+   [
+    "branches",
+    73
+   ],
+   [
+    "doubleRoot",
+    74
+   ],
+   [
+    "splitRoots",
+    76
+   ]
+  ]
+ },
+ "studio/Flow.lean": {
+  "status": "withheld",
+  "sha256": "e72bfc12a0df357d497f7976108a999dda48524e11927a2ce9557b0acf8aea5a",
+  "declaration_candidates": [
+   [
+    "enclosed",
+    10
+   ],
+   [
+    "flipMap",
+    26
+   ],
+   [
+    "flipPair",
+    28
+   ],
+   [
+    "radiusMap",
+    46
+   ],
+   [
+    "invariantCircle",
+    48
+   ],
+   [
+    "defect",
+    64
+   ],
+   [
+    "basin",
+    67
+   ]
+  ]
+ },
+ "studio/Picard.lean": {
+  "status": "withheld",
+  "sha256": "d4cd1b9656d1b6f31a158e3ccdfa5f4bc38c3a04a2d0c03e883b7ea7f689e0a1",
+  "declaration_candidates": [
+   [
+    "Bound",
+    8
+   ],
+   [
+    "constantBound",
+    12
+   ],
+   [
+    "stateBound",
+    16
+   ],
+   [
+    "Bound.plus",
+    30
+   ],
+   [
+    "Bound.times",
+    39
+   ],
+   [
+    "Bound.relax",
+    53
+   ],
+   [
+    "step",
+    58
+   ]
+  ]
+ },
+ "studio/Segments.lean": {
+  "status": "withheld",
+  "sha256": "e648c548c7b514571eca6181ebf7e64bc2cc5df02e7eb2e29c2a174fee8340eb",
+  "declaration_candidates": [
+   [
+    "Vec",
+    6
+   ],
+   [
+    "Reach",
+    9
+   ],
+   [
+    "clockBound",
+    16
+   ],
+   [
+    "track",
+    21
+   ]
+  ]
+ },
+ "studio/Shoot.lean": {
+  "status": "withheld",
+  "sha256": "c38bb480f57cea551c2b6a81e4d6e2e255327ba513c16b8f659890b719df2c0d",
+  "declaration_candidates": [
+   [
+    "drive",
+    10
+   ],
+   [
+    "Sol",
+    12
+   ],
+   [
+    "enclosure",
+    15
+   ],
+   [
+    "dissipate",
+    37
+   ],
+   [
+    "closedShot",
+    61
+   ]
+  ]
+ },
+ "studio/__init__.py": {
+  "status": "withheld",
+  "sha256": "86e813d2837a87f01ffe6edd363783896fe969a48c7c31eb244a908b2392bfab",
+  "declaration_candidates": []
+ },
+ "studio/alpha3.py": {
+  "status": "withheld",
+  "sha256": "168bce0e6586434a0d8d925ee3a6a6b23ac77166558c556f6406e767eb3c47e6",
+  "declaration_candidates": [
+   [
+    "branch",
+    7
+   ],
+   [
+    "ricker",
+    67
+   ],
+   [
+    "cusp",
+    112
+   ]
+  ]
+ },
+ "studio/analytic.py": {
+  "status": "withheld",
+  "sha256": "9704c08a711f8656ba86b5ecb8a61a331b7cc8e6b84b34c1538998a0174ab881",
+  "declaration_candidates": [
+   [
+    "timed",
+    10
+   ],
+   [
+    "lifted",
+    32
+   ],
+   [
+    "normal_form",
+    93
+   ],
+   [
+    "hopf",
+    158
+   ],
+   [
+    "locate",
+    265
+   ]
+  ]
+ },
+ "studio/assist.py": {
+  "status": "withheld",
+  "sha256": "56858e6ec559e5d1703695c3068b968270021702bfd892b31b506d7a3f510f37",
+  "declaration_candidates": [
+   [
+    "guidance",
+    7
+   ],
+   [
+    "select",
+    44
+   ],
+   [
+    "automatic",
+    130
+   ],
+   [
+    "locate",
+    145
+   ]
+  ]
+ },
+ "studio/diffusion.py": {
+  "status": "withheld",
+  "sha256": "904e8bf12148dd267e321b87fea8a266ca9c957b335d6a306baff052d2c24640",
+  "declaration_candidates": [
+   [
+    "generate",
+    8
+   ]
+  ]
+ },
+ "studio/energy.py": {
+  "status": "withheld",
+  "sha256": "799ffca646cd61c5b2937b196c0cb89a283dfe1bd8858793d07d9352a18801a9",
+  "declaration_candidates": [
+   [
+    "energy",
+    6
+   ]
+  ]
+ },
+ "studio/exchange.py": {
+  "status": "withheld",
+  "sha256": "19b5d226926d70fc8511efbf62ec6a00d1c06c71f1cbf1e1e16f924d53811765",
+  "declaration_candidates": [
+   [
+    "extract",
+    9
+   ],
+   [
+    "exports",
+    94
+   ],
+   [
+    "tables",
+    174
+   ]
+  ]
+ },
+ "studio/floquet.py": {
+  "status": "withheld",
+  "sha256": "76d53eaf8f8ddae39f100e83c288b7a72c76b3adb872f97fd5fa591c72372d75",
+  "declaration_candidates": [
+   [
+    "modes",
+    8
+   ],
+   [
+    "floquet",
+    52
+   ]
+  ]
+ },
+ "studio/forced.py": {
+  "status": "withheld",
+  "sha256": "3a4751bd3d862a3d665262208f2e7b63d7ace895f5cc542184a502136cf0b3cf",
+  "declaration_candidates": [
+   [
+    "predict",
+    12
+   ],
+   [
+    "residual",
+    23
+   ],
+   [
+    "forced",
+    35
+   ]
+  ]
+ },
+ "studio/integrate.py": {
+  "status": "withheld",
+  "sha256": "f4e927e6a3ba63b8a0ae734b0ad9dc95037331754d858389905c56694bcf717e",
+  "declaration_candidates": [
+   [
+    "Taylor",
+    13
+   ],
+   [
+    "integrate",
+    248
+   ],
+   [
+    "exp_bounds",
+    269
+   ],
+   [
+    "shoot",
+    287
+   ],
+   [
+    "variational",
+    441
+   ],
+   [
+    "refine",
+    470
+   ]
+  ]
+ },
+ "studio/maps.py": {
+  "status": "withheld",
+  "sha256": "908c92042506382416b2641402216174dd833fa8fd67df3b4b994369162493cc",
+  "declaration_candidates": [
+   [
+    "itinerary",
+    8
+   ],
+   [
+    "cycle",
+    43
+   ]
+  ]
+ },
+ "studio/proofs.py": {
+  "status": "withheld",
+  "sha256": "82e1b22fbba6e9343935a69d4b8e8fbafcb6031ebf29b94fce1428410c703607",
+  "declaration_candidates": [
+   [
+    "discover",
+    11
+   ],
+   [
+    "generate",
+    82
+   ],
+   [
+    "picard",
+    186
+   ]
+  ]
+ },
+ "studio/research.py": {
+  "status": "withheld",
+  "sha256": "70b6d86b99bb3118eb26a05bfa83af1dc44c605be93bfa3752e34c306333d0d8",
+  "declaration_candidates": [
+   [
+    "encode",
+    23
+   ],
+   [
+    "reject_decimal",
+    29
+   ],
+   [
+    "parse",
+    32
+   ],
+   [
+    "load_example",
+    40
+   ],
+   [
+    "extract",
+    82
+   ],
+   [
+    "field",
+    111
+   ],
+   [
+    "reconcile_case",
+    145
+   ],
+   [
+    "explore",
+    162
+   ],
+   [
+    "sweep",
+    213
+   ],
+   [
+    "proofs",
+    302
+   ],
+   [
+    "compute",
+    316
+   ],
+   [
+    "trajectory_figure",
+    384
+   ],
+   [
+    "package",
+    432
+   ],
+   [
+    "review",
+    500
+   ]
+  ]
+ },
+ "studio/server.py": {
+  "status": "withheld",
+  "sha256": "d316b09d992a690af38eb0df236735d8b5cc5b9bbcaa8bb77994085acb41803c",
+  "declaration_candidates": [
+   [
+    "worker",
+    35
+   ],
+   [
+    "isolated",
+    86
+   ],
+   [
+    "batch",
+    119
+   ],
+   [
+    "Handler",
+    138
+   ],
+   [
+    "serve",
+    211
+   ],
+   [
+    "main",
+    219
+   ]
+  ]
+ },
+ "studio/track.py": {
+  "status": "withheld",
+  "sha256": "2735a4f9c2091a9e352210864e798a20c492d2b4a553e71b026b813adf03d9da",
+  "declaration_candidates": [
+   [
+    "vec",
+    9
+   ],
+   [
+    "arc",
+    13
+   ]
+  ]
+ },
+ "summarize09.py": {
+  "status": "withheld",
+  "sha256": "083979eb8c7bd55142c2958296c7de2f883323c691eb5971cfbc91ae7b778f81",
+  "declaration_candidates": []
+ },
+ "translation8.py": {
+  "status": "withheld",
+  "sha256": "b20033a294bf0b51682cd37cebe20a719e7faf36f8d368ec00c9a92be23195e4",
+  "declaration_candidates": [
+   [
+    "Token",
+    11
+   ],
+   [
+    "lex",
+    16
+   ],
+   [
+    "Row",
+    28
+   ],
+   [
+    "column",
+    33
+   ],
+   [
+    "check_column",
+    62
+   ],
+   [
+    "Scalar",
+    84
+   ],
+   [
+    "scalar",
+    96
+   ],
+   [
+    "validate",
+    140
+   ],
+   [
+    "confirm_outputs",
+    158
+   ]
+  ]
+ },
+ "tube1110.py": {
+  "status": "withheld",
+  "sha256": "673f3a79a818b5c006b5da2035ff2632e0bb0cf439d223530eb25788633f5663",
+  "declaration_candidates": [
+   [
+    "tube",
+    5
+   ]
+  ]
+ },
+ "verify3.py": {
+  "status": "withheld",
+  "sha256": "72eaeba1fc3d13d22fdc40748ec4845658aff008a9d34f61d5ff9e0cf325fe8c",
+  "declaration_candidates": []
+ },
+ "verify4.py": {
+  "status": "withheld",
+  "sha256": "d41d89daf62bbe4689071361a7aaeff605bd9a4bcde35ce518362f03c60db35c",
+  "declaration_candidates": [
+   [
+    "case",
+    4
+   ],
+   [
+    "run",
+    5
+   ]
+  ]
+ },
+ "verify5.py": {
+  "status": "withheld",
+  "sha256": "9714c693255d8300f91b9081bdcf68201f7961ccaac12b50ad76561ca3530730",
+  "declaration_candidates": [
+   [
+    "pdf",
+    7
+   ],
+   [
+    "checks",
+    16
+   ]
+  ]
+ },
+ "verifyA2.py": {
+  "status": "withheld",
+  "sha256": "4fc2647c2c0cf63130fc743631219835fe58f37c7d66517728c2e4e8a1096ad2",
+  "declaration_candidates": [
+   [
+    "spec",
+    4
+   ]
+  ]
+ },
+ "verifyA3.py": {
+  "status": "withheld",
+  "sha256": "f1374c1ecba842cfff000a2180e6ce0899dce78f201d50aeb4854a4b272d30d6",
+  "declaration_candidates": [
+   [
+    "case",
+    6
+   ]
+  ]
+ },
+ "verifyB2.py": {
+  "status": "withheld",
+  "sha256": "03871f852324cf9081887b5c69b52439f53376e1b7ddb9cc0e42397a218374a4",
+  "declaration_candidates": [
+   [
+    "rejects",
+    10
+   ],
+   [
+    "run",
+    15
+   ],
+   [
+    "controls",
+    20
+   ],
+   [
+    "api",
+    71
+   ],
+   [
+    "oracle",
+    81
+   ]
+  ]
+ },
+ "verifyB3.py": {
+  "status": "withheld",
+  "sha256": "93eae810369334864a386003b2412d3ce87065e6aefbc545ee071eb2ce5ed263",
+  "declaration_candidates": [
+   [
+    "study",
+    7
+   ],
+   [
+    "check",
+    8
+   ],
+   [
+    "model",
+    12
+   ],
+   [
+    "claim",
+    14
+   ],
+   [
+    "reject",
+    15
+   ],
+   [
+    "run",
+    19
+   ],
+   [
+    "exhaustive",
+    73
+   ]
+  ]
+ },
+ "verifyB4.py": {
+  "status": "withheld",
+  "sha256": "28ab5ba1763c72eb6bf359fed5763b928b7dbc4ef6f541aeab47131127a8e7ef",
+  "declaration_candidates": [
+   [
+    "main",
+    8
+   ]
+  ]
+ },
+ "verifyB5.py": {
+  "status": "withheld",
+  "sha256": "6042f84b4403fa6cae2b9a87fd7e92e1877b0ffd9ad22e0e875a269730b8cf09",
+  "declaration_candidates": [
+   [
+    "rejects",
+    11
+   ],
+   [
+    "spec",
+    16
+   ],
+   [
+    "auto",
+    18
+   ],
+   [
+    "run",
+    20
+   ]
+  ]
+ },
+ "verifyB6.py": {
+  "status": "withheld",
+  "sha256": "007173778e67f6229825d56effcb186019f19c7e82ebe6e8925a5ccd954d9830",
+  "declaration_candidates": [
+   [
+    "case",
+    8
+   ],
+   [
+    "claim",
+    10
+   ],
+   [
+    "run",
+    23
+   ]
+  ]
+ },
+ "verifyB7.py": {
+  "status": "withheld",
+  "sha256": "fd037839655f1436a3670f1a895722c5383ca82fdc6f6c67d8fb7cf833294bcf",
+  "declaration_candidates": [
+   [
+    "item",
+    15
+   ],
+   [
+    "block",
+    18
+   ],
+   [
+    "run",
+    25
+   ]
+  ]
+ },
+ "verifyB8.py": {
+  "status": "withheld",
+  "sha256": "a1233224de7296673eeb47cdea317afa18d7623cc6fb9728fe1af89dcca758c9",
+  "declaration_candidates": [
+   [
+    "run",
+    14
+   ]
+  ]
+ },
+ "verifyKernel2.py": {
+  "status": "withheld",
+  "sha256": "6904fe996080807c087f91adf1afe32303317fafabb831b8d72145ab3a140835",
+  "declaration_candidates": [
+   [
+    "check",
+    5
+   ]
+  ]
+ },
+ "verifyReceipt8.py": {
+  "status": "withheld",
+  "sha256": "632563a144bb212964508e08c341bacc63d9c930f4019398a1c29810e68b55f6",
+  "declaration_candidates": [
+   [
+    "check",
+    6
+   ]
+  ]
+ },
+ "witness160.py": {
+  "status": "withheld",
+  "sha256": "e44fb1c38f3c64d9fd836f2389efbe5c0d4e55fbe25033df0a0712d189c198d1",
+  "declaration_candidates": [
+   [
+    "propose",
+    2
+   ]
+  ]
+ }
+}

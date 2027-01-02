@@ -1,207 +1,133 @@
-# LeanCAP 1.11.0
+# LeanDog 3.0 RC1
 
-*Dedicated to Mosche and Mitzie.*
+Release candidate for testing. Install alongside older versions in a fresh directory and virtual environment. Preserve original studies and receipts with their old version for reproduction. The RC1 reader deliberately refuses legacy studies. Do not relabel a historical result.
 
-Given a finite system F(x,p) = 0 and an approximate point, LeanCAP can isolate a simple fold or certify a connected union of solution arcs. Python proposes certificates. Lean checks the mathematics of each accepted certificate. See [the v1.0 methods manuscript](manuscript/LeanCAP.pdf) and [the public contract](API.md).
+## RC1 source review
+## Audit 31 corrections
 
-## New in 1.11
+Every command option can appear once. A repeated flag is an error even if its values are identical. Omit --target when deliberately reviewing without an independent target. Explicit target and context files require JSON objects. A target needs a nonempty locator, an ordered list of state names, matching exact coordinate strings and a parameter object. A malformed request exits with a nonzero status and no result. Valid reviews can report blocked or mismatch with exit status zero. Check the comparison field before accepting a match. Only a separate Core verification can issue a mathematical certificate.
 
-The [mathematical guide](MATH1110.md) gives runnable examples for periodic orbits, return maps, finite equilibrium counts and nonlinear least-squares reconciliation. It identifies the hypotheses that remain for a general differential equation. Exact integer subdivision accelerates scalar root search.
+For a one-element state vector, both x, = u and (x,) = u are supported. Run python test_rc1.py to replay the permanent regressions.
 
-The [reproducibility study](manuscript/Study1110.md) tracks numerical settings in [100 papers](study1110/papers.csv) and examines two forecast discrepancies in a separate R case study. The paired benchmark covers search time and checks 1,000 inputs against the previous algorithm and SymPy.
+## Independent Python grammar
 
-## Investigations and dynamical certificates in 1.10
+The second reader scans ASCII source directly, checks indentation and brackets and builds expressions with a precedence parser. It consumes the original bytes without using ast, tokenize or the first reader's rendered expressions. Profiled functions compare the selected name, argument names, defaults, assignments, subscripts, operations and returned coordinates before numerical substitution. The two paths also compare the final exact trees. Legacy Python association requires independent tree agreement. Numeric exports require a second read of all entries. Tabs, explicit backslash continuations, semicolon statements and general Python can be withheld. Run test20.py for injected disagreement tests.
 
-Run `leancap investigate investigations1100 reports` after installation. The [guide](MATH1100.md) explains source extraction, automatic generation of reconciliation problems, global counts for coupled polynomial systems, planar crossing and focus tests, and exact periodic trajectories. See the [research manuscript](manuscript/Study1100.md) and [343 recorded comparisons across 105 journal papers](study1100/comparisons.csv). These are static parameter comparisons. The two reduced dynamical cases are separate. Consult the guide for mathematical limits and independent reproduction commands.
+Choose a top-level function or a plain single-method class using the function key, for example "Sim._rhs". Restricted modules may contain several such definitions. Only a literal from dysts.base import staticjit declaration is recognized for static import evidence. Runtime import resolution, dispatch and caller overrides remain unverified.
 
-## Nonlinear certificates in 1.9
+Use --parameters params.json with --context bindings.json on worksheet or review, or choose the optional Studio parameter file. In Python call ld.bind_parameters(context, raw_bytes). Use a UTF-8 JSON object with unique parameter names. The exact bytes are included in the review snapshot and hashed. Reload after any disk change. A snapshot cannot monitor external edits. Avoid private data in this file.
 
-Run `leancap certify examples190/cubic.json cubic-evidence` after installation. The [mathematical guide](MATH190.md) covers nonlinear reconciliation with certified cost bounds, scalar interval Newton, triangular equilibrium counts, rational Jordan bases and moving bifurcation families. These procedures have specific domain and proof limits. An inconclusive search gives no exclusion result.
+Optional point uses exact canonical strings in slot order. A matrix declared as a linearization requires an operating point. Optional units have the form {"time":"s","states":{"x":"m","y":"m"}}. When supplying an independent field target, repeat the units and parameter_sha256 if present, and preserve the locator. These checks compare metadata only. A unit conversion, a physical dimension check and a derivation of the linearized matrix remain the researcher's responsibility.
 
-## Reconcile model parameters in 1.8
+Use **Inspect layout** before **Prepare worksheet**. Source recognition identifies a possible layout, without checking that it is valid. Confirm the state order, time convention and parameter origin separately. Any changed input requires a fresh worksheet. CLI inspection reads original bytes without importing user code.
 
-Run `leancap reconcile examples180/gray-exact.json results` after installation. The [reconciliation guide](RECONCILE180.md) explains the real parameter domain, weighted minimum, robustness, identifiability and exclusion certificates. Supported constraints reduce to affine inequalities in up to three parameters.
+    python -m leandog inspect python field.py
+    python -m leandog worksheet python field.py x y --context bindings.json
+    python -m leandog review model.ld stable --dynamics continuous python field.py x y --context bindings.json
 
-## Compare paper and code in 1.7
+For the Python API use the same JSON object as the context keyword. In Studio choose the convention from the menu and omit profile from the bindings box. Supplying a profile replaces the original Python reader with a restricted static reader.
 
-After installation, run `leancap audit examples170/chemotaxis.json results` with a new output path. Read `results/report.md` and inspect `results/verified/GlobalCheck.lean`. The [audit guide](AUDIT170.md) covers expression syntax, claims, the two paired examples and 23 benchmark models. The command accepts explicitly transcribed scalar equations. It cannot establish that the source was transcribed faithfully.
+| Profile | Supported layout | Example bindings file |
+|---|---|---|
+| time-first | f(t, vector, ...) with constant indexing or ordered unpacking | {"profile":"time-first"} |
+| state-first | f(vector, t, ...) | {"profile":"state-first","parameters":{"gain":"1/2"}} |
+| dysts | Isolated _rhs method with named coordinates, then t, then sorted parameters | {"profile":"dysts","decorator":"staticjit","parameters":{"a":"1.4","b":4}} |
+| matrix | Explicit numeric A assignment, optionally B, C, D with matching dimensions | {"profile":"matrix","role":"open-loop","timebase":"continuous"} |
 
-## Mathematical verification in 1.6
+For dysts, explicitly provide every parameter even when the method has defaults. The calling class may override them. Vector callbacks retain their labeled defaults unless overridden.
 
-See [ENGINE160.md](ENGINE160.md) for exact nominal spectra and spectral bounds in up to eight variables, coefficient uncertainty, three exact bifurcation families and batch verification. After installing, run `leancap batch examples160/published results` to check twelve published systems.
+Example embedded in a notebook or Python session
 
-## Jacobians and spectral stability
-
-After installation, try `leancap spectrum examples150/decay.json`. Lean checks an exact equilibrium, derivatives in every direction and a claim about all complex roots of the characteristic determinant. See [the spectral guide](SPECTRUM.md) for two and three variables, optional spatial modes and worked examples.
-
-## Two-equation equilibrium counts
-
-Version 1.4 adds automatic elimination for supported pairs of polynomial equations. The [worked competition example](PLANAR.md) has four real equilibria. A box requiring both populations to be between 0.1 and 1 leaves exactly one. See [PLANAR.md](PLANAR.md) for the input grammar, mathematical scope and limits.
-
-## Quick start
-
-Use an **x86-64 Linux** machine. The commands below assume Ubuntu 24.04, Bash and internet access. The first build downloads Lean, Python packages and Mathlib, then builds the LeanCAP engine. You can leave your system Python unchanged.
-
-### Windows with WSL
-
-If you already have Ubuntu in WSL, open its terminal and continue below. Otherwise, run this once in **PowerShell as Administrator**, restart if prompted, then open Ubuntu and finish creating your Linux account.
-
-```powershell
-wsl --install -d Ubuntu-24.04
+```python
+import leandog as ld
+source = b"def f(t,u,k=2):\n a=-u[0]\n b=-k*u[1]\n return a,b"
+sheet = ld.worksheet(source, "python", ["x","y"], context={"profile":"time-first"})
+raw = b"0 1 0 1 : x c -1 1 * ; y c -2 1 *"
+review = ld.compare_model(sheet, raw, "stable", dynamics="continuous")
+print(review["comparison"], review["blocks"])
 ```
 
-Run all remaining commands in **Ubuntu**, including the download. This avoids copying a ZIP from Windows Downloads or building under `/mnt/c`.
+The new profiles handle 1–10 ordered states. Use plain decimal numeric constants, exact parameter strings or integers. A parameter list must use constant indices. A declared value overrides the corresponding signature default. Local scalar names may be assigned once. The final list or tuple determines output order. Unused expressions, branches, arbitrary calls, mutation and ambiguous bindings are withheld. Diagnostics include original lines and parameter origins. The reverse reader walks every returned coordinate back to the original state or parameter. Both readers use Python syntax and share the declared context. They cannot disprove an incorrect user declaration.
 
-### Install and verify on Ubuntu or WSL
+A decorated excerpt is reviewed only as a mathematical body. Confirm staticmethod or staticjit explicitly. The reader does not authenticate decorator imports, class inheritance, JIT behavior or a parameter file. Supply an isolated function or an unambiguous single-method class. Preserve the containing file separately and identify it using the optional locator. Do not remove a decorator or reorder an expression merely to obtain a match.
 
-This block downloads the tagged release and assumes a fresh installation. If you already have the verified source ZIP, extract it and follow the existing checkout instructions below.
+For numeric exports use A = [[-1,0],[0,-2]] or a literal list wrapped by np.array, array or Matrix. The matching scope is the numeric A array. Roles are open-loop, closed-loop and linearization. The supplied matrix already needs to incorporate any controller or linearization. Values in B, C and D are checked for layout only. State order and timebase are supplied declarations. No feedback calculation, converter, descriptor model, delay or discrete proof is included. MATLAB A assignments get dependency diagnostics only. Inspect missing parameters before entering an independent numeric export. A locator or declaration cannot establish the MATLAB source.
 
-```bash
-(
-  set -euo pipefail
-  cd "$HOME"
-  mkdir LeanCAP-1.11.0
-  cd LeanCAP-1.11.0
-  sudo apt-get update
-  sudo apt-get install -y ca-certificates curl git unzip zstd python3.12 python3.12-venv
-  export PATH="$HOME/.elan/bin:$HOME/.local/bin:$PATH"
-  if ! command -v elan >/dev/null; then
-    curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
-    sh elan-init.sh -y --default-toolchain none
-  fi
-  git clone --depth 1 --branch v1.11.0 https://github.com/marchonmarchon/LeanCAP.git
-  cd LeanCAP
-  sha256sum -c SHA256SUMS
-  elan toolchain install "$(cat lean-toolchain)"
-  lean --version
-  bash install.sh
-  source .venv/bin/activate
-  leancap --version
-  leancap classify examples140/competition.json
-  leancap classify examples140/coexistence.json
-  leancap classify examples130/stommel.json
-  bash examples/outbreak/run.sh preview
-  bash examples/outbreak/run.sh verify
-)
-```
+Run python verifyrc.py, python test_integrity.py, python test18.py and python test19.py in app with assertions enabled.
 
-Expect Lean **4.28.0** and **LeanCAP 1.11.0**. The [population model](examples/outbreak/README.md) has two starting guesses. Preview should print approximately
+## Before comparing any source
 
-```text
-Candidate x = 1.137805201614, r = 0.559525012446
-Candidate x = 4.781283795978, r = 0.383970731627
-```
+Select the original dynamics explicitly. Unknown and discrete models stay detached from continuous-time ODE claims. The default for existing API calls is unknown. A source match is a transcription aid. The review only checks the declared exact interpretation. Check language conventions, time direction, parameter values, units and ordered slots yourself. If you rewrite a model, preserve both versions and label the transcription.
 
-Preview only finds candidates. The verification run generates fresh certificates and checks them in Lean. Look for **both** `up verified` and `down verified`. These are local results. They do not establish that the model has exactly two folds.
+Julia review requires julia on PATH and R review requires Rscript. They are external, including on Windows. The readers parse the complete source without executing it and compare ordered scalar trees. Only a narrow arithmetic subset is eligible. Prefer indexed outputs in order, integer literals and explicit products. Julia uses du and u, R uses list(c(...)) with state indexing. Python uses the Python AST and checks compilation. In the original wrapped Python reader supply time first, then the state vector. Multiple statements, aliases and general code can be withheld. MATLAB, SBML and CellML remain worksheet-only. A missing native reader blocks association. Do not bypass a refusal by renaming the language.
 
-### Use LeanCAP again
+RC1 screens large constants, constant folding, offset cancellation and signs at finitely many binary64 perturbations. These checks can miss discrepancies or reject benign inputs. They do not model the actual runtime. Prior simplification of a SymPy object can permanently erase holes. An exact Jacobian and Hurwitz precheck can veto a label but cannot issue a certificate. Core checks still take only the .ld bytes and a requested claim.
 
-The setup block runs in a subshell. After it finishes, or whenever you open a new Ubuntu terminal, run
+For a research target, enter an independent record in Studio or pass target= to compare_model or --target path.json to the review command before the language. For example
 
-```bash
-export PATH="$HOME/.elan/bin:$HOME/.local/bin:$PATH"
-cd "$HOME/LeanCAP-1.11.0/LeanCAP" &&
-  source .venv/bin/activate &&
-  leancap --version
-```
+    {"locator":"Equation 3, origin","states":["x","y"],"point":["0","0"],"parameters":{}}
 
-Keep this directory in place. Reinstall after moving it.
+Use ordered coordinates and reduced rational strings. The record must agree with the literal and parsed parameters. It is user-supplied context. The optional locator cannot establish paper provenance. Without a record, a point chosen only in the literal is marked as such. Recapture original input after edits. Imported JSON and reconstructed snapshots have no standing for review.
 
-### Troubleshooting
+## Studio
 
-| Symptom | What to do |
-| --- | --- |
-| Directory already exists | For an existing installation, use the commands above. For an interrupted installation, resume at the failed step inside the existing directory. |
-| ZIP missing or checksum failed | Check that you downloaded `LeanCAP-v1.11.0.zip` and the matching checksum file. Stop on a mismatch and download a fresh copy before continuing. |
-| Python 3.12 unavailable | On other Ubuntu versions, install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run `uv python install 3.12`. The installer checks `python3`, then `python3.12`, then uv. |
-| Lean or Lake missing | Check [elan](https://github.com/leanprover/elan#installation) and the PATH command above. From the project root, rerun `elan toolchain install "$(cat lean-toolchain)"` and check `lean --version`. |
-| No activation script or `leancap` command | Check the first error from `bash install.sh`. Once installation succeeds, activate the environment from the project root. |
+Use Python 3.12 with pip install -r requirements.txt followed by python launch3.py. The Windows archive includes Python and the worksheet dependencies. Extract the entire folder before using Start LeanDog.cmd. Stop the server with Ctrl+C. Use trusted local files and a trusted machine.
 
-## Install from an existing checkout and reproduce
+For proofs install elan and Git and follow Core/README.md from app/Core first. Lean 4.28.0 and the pinned mathlib build are external dependencies on every platform. They require an initial download or a prepared environment. To pass the project environment to Studio, run lake env python ../launch3.py from Core. Without this toolchain you can review worksheets but cannot verify models.
 
-Use the v1.11.0 checkout or the extracted release archive. From the project root with the prerequisites above installed, run
+## Migrate one model
 
-    elan toolchain install "$(cat lean-toolchain)"
-    lean --version
+1. Identify the exact matrix, expression or state equations, signs, parameter values, units, time direction, equilibrium and variable order independently. A Translator worksheet can help locate these. Review assumptions and omitted branches against the original scientific model. A second reader should compare the transcription against the original independently.
+2. Enter an explicit .ld model as specified in Core/README.md. Unsupported constructs and unknown data require stopping. A dimension reduction is a separate mathematical claim. Never truncate a larger system to fit.
+3. Select the matching claim and request verification. Compare the final literal or rendered MODEL line with the reviewed input and replay the downloaded Certificate.lean with lake env lean. Preserve the literal, proof, compiler log and receipt together. Treat failures as unknown.
+4. Report only the exact model, domain and verified statement. No source agreement, nonlinear behavior, boundedness, experimental validity or paper discrepancy follows automatically.
 
-Expect Lean 4.28.0. Then run
+## Python
 
-    sha256sum -c SHA256SUMS &&
-    bash install.sh &&
-    source .venv/bin/activate &&
-    leancap --version
+Install the wheel into an isolated environment with pip. For notebooks also install ipykernel and use that environment as the kernel. Launch Jupyter under lake env from the prepared Core directory. See LeanDog-Start.ipynb. From the same Core directory with the wheel installed try
 
-Expect LeanCAP 1.11.0. In a new shell, run `source .venv/bin/activate` from the project root. To check reproducibility run
+    lake env python -m leandog verify examples/complete.ld stable fresh-proof
+    python -m leandog worksheet julia ../Translator/sample.jl x y
 
-    bash rc/reproduce.sh
+The historical analyze and certify_stability adapters stop explicitly. Other old adapters and batch paths are absent. sympy_worksheet describes already constructed expressions. SymPy may have lost domain constraints during simplification. No automatic conversion or inheritance of a label is supported.
 
-The installer builds 28 Lean modules sequentially, tests a coupled fold and leaves a project-local executable. Keep this directory in place. Reinstall after moving it. The reproduction script uses a temporary working directory, compares public signatures, regenerates two certificates and two Lean files for the rational fixture, checks failure modes and replays the exported proofs.
+## Admission
 
-For a preinstalled Lean 4.28.0 and cached Mathlib v4.28.0, set LEAN_PATH to absolute colon-separated library directories for Mathlib and its eight dependencies. Exclude all previous LeanCAP builds. With both wheels in an absolute directory WHEELS, replace the install command with
+admission.json records the inventory and deferred obligations. Only the pinned Core theorems for an explicit planar polynomial or a continuous-time rational matrix of order one through three or triangular form of any positive finite order, plus all three spectral claims for rational orders four through ten and literal polynomial linearization for orders three through ten, together with the three Beta 16 routes below, are admitted. Historical schema names and Lean files identify material for review. They do not count distinct theorems. No historical route has permission to certify. To reproduce the smoke checks run python verifyrc.py. To build a wheel install setuptools and wheel and run python build.py dist.
 
-    PIP_NO_INDEX=1 PIP_FIND_LINKS="$WHEELS" bash install.sh --cached
+The optional CI template assumes app is the repository root.
 
-The cached route avoids direct GitHub dependency downloads. See RELEASE.md for test results and limitations.
+legacy-index.json keys the withheld Beta 8 Python and Lean files by path and SHA-256. Declaration hints come from top-level Python syntax and a Lean text scan. Each file is withheld in full, including any unnamed or missed declarations. Reusing a helper in a worksheet confers no mathematical authority.
 
-## Count equilibria in 1.4.0
+## Existing rational and interval routes
 
-After installation run
+The existing verify command and Studio accept these three kinds of proof request. Each example file lives under Core/examples. Run from the prepared Core folder with a fresh output directory.
 
-    leancap classify examples130/stommel.json --emit StommelCheck.lean
-    leancap classify examples130/pieces.json
+    lake env python -m leandog verify examples/rational.ld stable rational-proof
+    lake env python -m leandog verify examples/interval.ld enclosed interval-proof
+    lake env python -m leandog verify examples/roots.ld isolated roots-proof
+    lake env lean -s65536 roots-proof/Certificate.lean
 
-The first command checks the two-box Stommel equations for every real forcing value. The second counts distinct solutions of a piecewise rational equation on a closed interval at one fixed level. See [equations, assumptions and output](GLOBAL.md). Use --preview only for unverified exploration.
+The first checks a rational system at (1,0), the second bounds x/y + 1/3, and the third isolates both zeros of x² − 2 on [−2,2]. See Core/README.md for the grammar and proof limits. Enter the original divisions before symbolic simplification. A lost restriction cannot be reconstructed from the simplified expression. Verification covers the submitted literal only.
 
-## Verification changes in 1.2.1
+## RC1 input integrity
 
-All three verification commands now require --model. Keep a separate copy of your original input. Add --json to obtain machine-readable verification results. See [the output contract](API.md).
+The mathematical admission list is frozen. Public proof requests now run Lean twice. The parent regenerates the proof suffix with the installed template code, checks the pinned prefix, compares the full receipt to typed evidence and replays the approved proof. Use a fresh evidence directory. To recheck a historical proof, independently confirm the literal and label, then use verify again. Keep the original evidence separate.
 
-    leancap verify rc/rational.fold.json --model rc/rational.json --json
-    leancap check-path examples110/hidden.path.json --model examples110/hidden.json --json
-    leancap count-path examples110/hidden.path.json --model examples110/hidden.json --json
+The worksheet format is leandog.untrusted-proposal/2. Capture a new worksheet for each edit. Preserve exact source bytes. A copied JSON dictionary is historical data. Use a fresh in-memory snapshot for review and IPython display. Never infer an empty domain from an empty list of known restrictions.
 
-The last two commands use the same chart with zero attached boxes. Only the last proves a count of two on that chart.
+In the app directory, compare a literal to a source with
 
-## Irrational and coupled folds
+    python -m leandog review Core/examples/complete.ld stable --dynamics continuous julia Translator/sample.jl x y
 
-    leancap count-path examples120/mixed.path.json --model examples120/mixed.json -o Mixed.lean
-    bash test120.sh
+In Studio, prepare a worksheet, open the Core view, enter a literal and choose Review literal and compare worksheet. Inspect each derivative, the original equation, units, state order, point, parameters and domain. You may acknowledge a match separately. Editing an input clears the current proof and review. The downloadable certificate covers the literal only. The review is session-local.
 
-The two coupled equations have two irrational critical coordinates. Read [the worked examples](examples120/README.md) and [the conditions for exact counting](RELEASE.md).
+For Python and Jupyter use ld.compare_model(sheet, literal_bytes, label, dynamics='continuous'). ld.acknowledge(comparison) records an unverified acknowledgment only for a matching snapshot. Rerun worksheet preparation after changes. A saved notebook can retain historical outputs. Never use a saved output as a current verdict.
 
-## Count both turns in a single chart
+- SymPy accepts ordered lists or tuples for equations, states and coordinates. Provide exact rationals. Use a dictionary or duplicate-free pairs for parameters only. Supply expressions polynomial before substitution. Symbols declared with unsupported assumptions are refused. The snapshot covers already constructed objects. Simplified denominators, overwritten keys and the provenance of a rational can be lost before the call.
+- Planar x,y comparisons use bounded exact polynomial coefficients when no source guards are lost. P and R also compare bounded exact polynomial coefficients. Variable divisors require identical R trees. Algebraically equivalent rewrites can produce a mismatch. A source with no point leaves point selection entirely to the literal. A structural match is an aid to review and cannot prove correspondence.
+- M and I have independent previews. Association with a source field is blocked. Interval enclosure can overestimate range. The polynomial fallback allows division by a literal one and rationally split quadratics. Failed isolation gives no root count. Only a verified empty list establishes zero roots on the supplied interval.
+- Use explicit derivative notation, single-letter variables, explicit products and grouped exponents in TeX. Use plain decimal literals in source programs, and exact numerator denominator pairs in .ld files. Retain original line endings. Non-ASCII programs and unsupported wrappers require manual transcription.
+- SBML Level 3 versions 1 and 2 and CellML 2.0 have limited namespace-aware snapshot readers. All XML associations remain blocked pending native format and unit validation. Preserve initialization separately. For MATLAB use a literal column when orientation matters. Indexed writes alone cannot establish a column.
 
-    leancap trace examples110/hidden.json --charts 1 --step 0.02 -o two.json
-    leancap count-path two.json --model examples110/hidden.json -o Two.lean
-
-Expect two certified local boxes and an exact critical point count of two. This additional proof is available for [supported polynomial graphs](RELEASE.md). The ordinary check-path command makes no completeness claim. See [worked examples](examples110/README.md) for a harvesting model and an exclusion proof.
-
-## First experiment
-
-Find two folds of a [population model](examples/outbreak/README.md). The preview gives candidates. The verification step checks each proof in Lean.
-
-    source .venv/bin/activate
-    bash examples/outbreak/run.sh preview
-    bash examples/outbreak/run.sh verify
-
-## Try a continuation
-
-    source .venv/bin/activate
-    leancap trace examples10/coupled.json --charts 5 --step 0.02 -o result.json
-    leancap check-path result.json --model examples10/coupled.json
-    leancap export-path result.json --model examples10/coupled.json -o MyPath.lean
-    LEAN_PATH="$PWD:$(cat .venv/lean-path)" lean -o MyPath.olean MyPath.lean
-
-Use fresh output paths. Compare the generated original equations to the intended model. For a single fold use discover followed by verify. See MODEL.md for the grammar, CONTINUATION.md for the numerical algorithm, and V11.md for prior examples.
-
-## Full historical suite
-
-With the environment activated, run **lake env bash verify.sh** after normal installation. For the cached route use **LEAN_PATH="$(cat .venv/lean-path)" bash verify.sh**. This rebuilds 99 modules and runs the audits and regressions, including the dedicated large-system benchmarks. Allow substantially more time and memory than the default engine installation. CI runs this suite on main, tags and manual dispatch.
-
-## Citation and verification
-
-Cite March Delfin, *LeanCAP*, version 1.11.0, and give the commit and model or certificate you used. See [CITATION.cff](CITATION.cff), [release notes](RELEASE.md) and [hosted checks](https://github.com/marchonmarchon/LeanCAP/actions/workflows/verify.yml).
-
-## License
-
-The original LeanCAP software is licensed under [Apache 2.0](LICENSE). This grant excludes the [manuscript](manuscript/LeanCAP.pdf). Third-party dependencies retain their own licenses. See [NOTICE](NOTICE).
+Run python verifyrc.py and python test_integrity.py with assertions enabled to check the admission inventory and Audit 24 controls. The tests require SymPy. Full proof checks require the prepared Lean environment.

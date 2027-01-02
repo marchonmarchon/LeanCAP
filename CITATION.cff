@@ -1,18 +1,15 @@
 cff-version: 1.2.0
-message: "If using LeanCAP, cite this software version and identify the certificate checked."
-title: "LeanCAP"
-version: "1.11.0"
+message: "If using LeanDog, cite this software version and identify the certificate checked."
+title: "LeanDog"
+version: "3.0.0-rc.1"
 authors:
   - family-names: Delfin
     given-names: March
 type: software
-repository-code: "https://github.com/marchonmarchon/LeanCAP"
-abstract: >-
-  LeanCAP generates certificates for folds, continuation, equilibrium counts and spectra
-  in finite nonlinear systems and checks them in Lean 4.
+repository-code: "https://github.com/marchonmarchon/LeanDog"
+abstract: Exact matrix and planar polynomial spectral certification and separate source review.
 keywords:
   - Lean 4
   - validated numerics
-  - bifurcation theory
-  - pseudo-arclength continuation
 license: Apache-2.0
+

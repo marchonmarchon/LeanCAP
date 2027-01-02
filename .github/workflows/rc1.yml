@@ -1,0 +1,69 @@
+name: LeanDog RC1 native qualification
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python native_check.py
+      - run: python test_rc1.py
+      - run: python verifyrc.py
+      - run: python test_integrity.py
+      - run: python test18.py
+      - run: python test19.py
+      - run: python test20.py
+      - run: python -m pip install setuptools wheel
+      - run: python build.py dist
+      - run: python -m pip install --no-deps --no-index --find-links dist leandog==3.0.0rc1
+      - run: python -I test_rc1.py
+  proof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          lake-package-directory: Core
+      - run: |
+          cd Core
+          lake env lean Smoke.lean
+          lake env python3 -I verify.py examples/rational.ld stable rational-proof
+          lake env lean -s65536 rational-proof/Certificate.lean
+          lake env python3 -I verify.py examples/interval.ld enclosed interval-proof
+          lake env lean -s65536 interval-proof/Certificate.lean
+          lake env python3 -I verify.py examples/roots.ld isolated roots-proof
+          lake env lean -s65536 roots-proof/Certificate.lean
+          lake env python3 -I verify.py examples/expanded.ld isolated repeated-proof
+          lake env lean -s65536 repeated-proof/Certificate.lean
+          lake env python3 -I verify.py examples/axis.ld neutral axis-proof
+          lake env lean -s65536 axis-proof/Certificate.lean
+          lake env python3 -I verify.py examples/poly.ld neutral poly-proof
+          lake env lean -s65536 poly-proof/Certificate.lean
+          lake env python3 -I verify.py examples/growth.ld growing growth-proof
+          lake env lean -s65536 growth-proof/Certificate.lean
+          lake env python3 -I verify.py examples/lyapunov.ld stable lyap-proof
+          lake env lean -s65536 lyap-proof/Certificate.lean
+          lake env python3 -I verify.py examples/complete.ld stable evidence
+          lake env lean evidence/Certificate.lean
+          lake env python3 -I verify.py examples/matrix.ld stable matrix-proof
+          lake env lean matrix-proof/Certificate.lean
+          lake env python3 -I verify.py examples/triangular.ld stable tri-proof
+          lake env lean -s65536 tri-proof/Certificate.lean
+          python3 -c "from pathlib import Path; n=100; Path('large.ld').write_bytes(('M : '+' ; '.join(' '.join('-1 1' if i==j else '0 1' if i>j else '2 1' for j in range(n)) for i in range(n))).encode())"
+          lake env python3 -I verify.py large.ld stable scaled-proof > large.json
+          lake env lean -s65536 scaled-proof/Certificate.lean > replay.log
+          python3 -c "from pathlib import Path as P; assert [x for x in P('replay.log').read_bytes().splitlines() if x.startswith(b'MODEL ')] == [b'MODEL '+P('large.ld').read_bytes()]"
